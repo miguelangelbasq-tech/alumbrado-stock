@@ -1,0 +1,358 @@
+v189 · medidas (06/12/2026, máquina de pruebas, Administración, datosGrande = 250 obras, todo prendido, stub con
+__stubPorColeccion + __stubSoloCambios = como Firestore). Script: herramientas/v189/medir.js
+  APP=<index> REAL=1 TOP=8 node medir.js ancho   (1916×1000)   ·   … node medir.js cel   (390×844)   ·   sin nada: 1280×860
+Cada escena dura 15 s. «mutaciones» = cambios en la página (MutationObserver de todo el documento); «geometría» = botones
+del menú / del tablero que cambiaron de lugar, tamaño u opacidad cuadro a cuadro; «reemplazados» = botones del tablero
+que desaparecieron y volvieron a crearse.
+
+Resumen                                    v188 1916×1000   v189 1916×1000   v188 celu   v189 celu
+Menú abierto, quieto 15 s: mutaciones          181               27              206          12
+                          geometría            24                0               47           0
+Órdenes › tablero quieto: mutaciones           168               19              168          19
+Tablero moviendo el mouse: mutaciones          152               8               152          8
+Tablero, la cuadrilla cambia una orden cada 2 s (8 cambios):
+                          mutaciones           9.740             4.180           12.164       4.180
+                          botones reemplazados 320               0               320          0
+(Lo que queda en el último: 4.112 son la tabla del Historial de Órdenes, escondida, que renderOt rearma con cada cambio
+y «⭐ Puntos» completa: no se ve ni salta; queda anotado como pendiente.)
+
+Cajas de subíndices del menú colgadas (v188, m/subs.js): 5 → 9 → 13 → 17 cada 10 s (1.440 por hora); v189: 3 fijas.
+Costo por cambio de una orden con la oficina en Órdenes (v188, m/costo.js, 6 cambios): renderRegistros ≈ 62 ms (renderOt 31 +
+renderHistorialEtapasTabla 31, las dos escondidas), renderPlanGrid ≈ 54 ms (escondida: en la v189 queda pendiente hasta
+abrir Planificación), __tbSubHtml ≈ 62 ms (__obraFin / calcularAvanceEtapasPct; plazaYaRegistrada ≈ 5.500 llamadas).
+
+t_v189 (datos155, PC 1280×860) contra la v188 (ANTES=1): menú 30 cambios de la lista en 15 s → 0; caja de la sesión y menú
+84 reescrituras → 0; cajas de subíndices 10 → 3; con «Plazas · Barrios · Otras» desplegados 6 saltos → 0; tablero con 7
+cambios moviendo el mouse 13 saltos → 0 y 20 botones reemplazados → 0; cuadros con la tarjeta sin la verificación 137 → 0;
+Cerradas sin «⭐ Puntos» 353 → 0; el Inicio aparece en 1.771 / 1.613 ms (v189) contra 1.766 / 1.532 ms (__v189No).
+
+=============== salida completa ===============
+
+##### med_188_ancho
+
+=== Inicio quieto: 1803 mutaciones
+  514  childList tbody#otBody>tr>td.no-print
+  202  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza @class
+  101  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza @data-tipo
+  101  childList div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza
+  101  childList div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza>div.pt-cab
+  92  attributes tr>td.qty>div.ctr-cel>input.ctr-precio @inputmode
+  82  attributes tbody#ctrTablaBody>tr>td.qty>input.ctr-civil @inputmode
+  74  attributes tbody#clTablaBody>tr>td.qty>input.cl-precio @inputmode
+  escrituras {"configEquipo/salud":4,"configEquipo/precios":1,"adjuntos":1,"auditoria":3,"ordenesTrabajo":2,"avisosPush":1} 
+  avisos {"configEquipo/baremo":3,"configEquipo/precios":1,"configEquipo/alias":3,"configEquipo/guias":3,"configEquipo/reinicios":3,"configEquipo/ubicacion":3,"ordenesTrabajo":1}
+  geometría (0):
+
+=== Menú abierto: 181 mutaciones
+  31  childList div#menuLista.menu-lista
+  26  childList div#menuSesion>div.ses-caja.dentro
+  15  childList div#i186Cd.i6-cd.seg>div>b
+  13  childList div#menuSesion>div.ses-caja.dentro>div.ses-mail
+  13  childList div#menuSesion>div.ses-caja.dentro>div.ses-hint
+  13  childList div#ngBannerStock.ng-banner.no-print
+  13  childList div#ngBannerInicio.ng-banner.ng-inicio
+  13  childList div#menuLista.menu-lista>button.menu-item>span.tb-menu-n.ng-menu-n
+  escrituras {} 
+  avisos {}
+  geometría (24):
+   1  button#menuGuardian.menu-item🛡Guardián de dato 11,442,298,46,1→11,488,298,46,1
+   1  button#menuChat.menu-item💬Chat interno 11,488,298,46,1→11,534,298,46,1
+   1  div#menuLista.menu-lista>button.menu-item📝Registrar obra 11,534,298,48,1→11,580,298,48,1
+   1  div#menuLista.menu-lista>button.menu-item.con-subs📁Obras (legajos)▸ 11,582,298,56,1→11,628,298,56,1
+   1  div#menuLista.menu-lista>button.menu-item📘Guías (cómo se h 11,638,298,48,1→11,684,298,48,1
+   1  div#menuLista.menu-lista>button.menu-item🧮Cálculo de mater 11,686,298,48,1→11,732,298,48,1
+   1  div#menuLista.menu-lista>button.menu-item📋Órdenes de traba 11,734,298,48,1→11,780,298,48,1
+   1  div#menuLista.menu-lista>button.menu-item📅Planificación se 11,782,298,48,1→11,828,298,48,1
+   1  div#menuLista.menu-lista>button.menu-item.con-subs📊Avance de obra▸ 11,830,298,56,1→11,876,298,56,1
+   1  button#menuItemizado186.menu-item📋Itemizado 11,886,298,46,1→11,932,298,46,1
+   1  button#menuGantt186.menu-item.con-subs📅Gantt▸ 11,932,298,56,1→11,978,298,56,1
+   1  div#menuLista.menu-lista>button.menu-item🗺Mapa de plazas 11,988,298,48,1→11,1034,298,48,1
+   1  div#menuLista.menu-lista>button.menu-item📦Pañol / Stock1📦 11,1036,298,48,1→11,1082,298,48,1
+   1  div#menuLista.menu-lista>button.menu-item📄Informes 11,1084,298,48,1→11,1130,298,48,1
+   1  button#menuCert.menu-item📑Certificación de 11,1132,298,46,1→11,1178,298,46,1
+
+=== Órdenes › tablero quieto: 168 mutaciones
+  31  childList div#menuLista.menu-lista
+  26  childList div#menuSesion>div.ses-caja.dentro
+  13  childList div#menuSesion>div.ses-caja.dentro>div.ses-mail
+  13  childList div#menuSesion>div.ses-caja.dentro>div.ses-hint
+  13  childList div#ngBannerStock.ng-banner.no-print
+  13  childList div#ngBannerInicio.ng-banner.ng-inicio
+  13  childList div#menuLista.menu-lista>button.menu-item>span.tb-menu-n.ng-menu-n
+  13  childList div#menuLista.menu-lista>button.menu-item>span.tb-menu-n.rs-menu-n
+  escrituras {} 
+  avisos {}
+  geometría (0):
+  tareas largas hasta acá: 22 · total 3137 ms · máx 422
+
+=== Órdenes › tablero moviendo el mouse: 152 mutaciones
+  30  childList div#menuLista.menu-lista
+  24  childList div#menuSesion>div.ses-caja.dentro
+  12  childList div#menuSesion>div.ses-caja.dentro>div.ses-mail
+  12  childList div#menuSesion>div.ses-caja.dentro>div.ses-hint
+  12  childList div#ngBannerStock.ng-banner.no-print
+  12  childList div#ngBannerInicio.ng-banner.ng-inicio
+  12  childList div#menuLista.menu-lista>button.menu-item>span.tb-menu-n.ng-menu-n
+  12  childList div#menuLista.menu-lista>button.menu-item>span.tb-menu-n.rs-menu-n
+  escrituras {} 
+  avisos {}
+  geometría (0):
+  tareas largas mouse: 4 · total 283 ms · máx 87
+  botones del tablero 40
+
+=== tablero con la cuadrilla cambiando una orden cada 2 s: 9740 mutaciones · botones reemplazados 320
+  4112  childList tbody#otBody>tr>td.no-print
+  1616  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza @class
+  808  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza @data-tipo
+  808  childList div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza
+  808  childList div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza>div.pt-cab
+  576  attributes div#planGrid.plan-grid>div.plan-day>div.plan-ot.tipo-plaza @class
+  288  attributes div#planGrid.plan-grid>div.plan-day>div.plan-ot.tipo-plaza @data-tipo
+  288  childList div#planGrid.plan-grid>div.plan-day>div.plan-ot.tipo-plaza
+  avisos {"ordenesTrabajo":8}
+   geo 24  div.hv-tbw.no-print>div.hv-tb>div.hv-acc>button.btn-primary.hv-ok✅ Está bien (sacado)
+   geo 24  div.hv-tbw.no-print>div.hv-tb>div.hv-acc>button.btn-ghostCerrar con esto (sacado)
+   geo 24  div.hv-tbw.no-print>div.hv-tb>div.hv-acc>button.btn-ghostVer (sacado)
+   geo 24  div.hv-tbw.no-print>div.hv-tb>div.hv-acc>button.btn-ghost✨ Que lo revise el (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-primaryRevisar y cerrar (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-ghost↩ Sigue en obra (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-ghost✏ Editar (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-ghost👁 (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-ghost📸 Avance (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-ghost.rs-otbtn📦 Reservar materi (sacado)
+   geo 8  button#otNuevaBtn.btn-primary+ Nueva orden (sacado)
+   geo 8  div#otTbCols.ot-tb-cols.tb-sub-on>div.tb-subs>button🔧 Hoy 1 (sacado)
+  tareas largas cambios: 25 · total 2102 ms · máx 180
+  estados distintos del tablero (cuadro a cuadro): 17
+   t85545 (+179 ms) 30 cambian: ✅ Está bie@57,629 → Revisar y @46,571 ; Cerrar con@160,629 → ↩ Sigue en@166,571 ; Ver@285,629 → ✏ Editar@295,571 | H 454
+   t85846 (+301 ms) 30 cambian: Revisar y @46,571 → ✅ Está bie@57,629 ; ↩ Sigue en@166,571 → Cerrar con@160,629 ; ✏ Editar@295,571 → Ver@285,629 | H 590
+   t87675 (+1829 ms) 30 cambian: ✅ Está bie@57,629 → Revisar y @46,571 ; Cerrar con@160,629 → ↩ Sigue en@166,571 ; Ver@285,629 → ✏ Editar@295,571 | H 454
+   t87918 (+243 ms) 30 cambian: Revisar y @46,571 → ✅ Está bie@57,629 ; ↩ Sigue en@166,571 → Cerrar con@160,629 ; ✏ Editar@295,571 → Ver@285,629 | H 590
+   t89923 (+2005 ms) 30 cambian: ✅ Está bie@57,629 → Revisar y @46,571 ; Cerrar con@160,629 → ↩ Sigue en@166,571 ; Ver@285,629 → ✏ Editar@295,571 | H 454
+   t90040 (+117 ms) 30 cambian: Revisar y @46,571 → ✅ Está bie@57,629 ; ↩ Sigue en@166,571 → Cerrar con@160,629 ; ✏ Editar@295,571 → Ver@285,629 | H 590
+   t91988 (+1948 ms) 30 cambian: ✅ Está bie@57,629 → Revisar y @46,571 ; Cerrar con@160,629 → ↩ Sigue en@166,571 ; Ver@285,629 → ✏ Editar@295,571 | H 454
+   t92081 (+93 ms) 30 cambian: Revisar y @46,571 → ✅ Está bie@57,629 ; ↩ Sigue en@166,571 → Cerrar con@160,629 ; ✏ Editar@295,571 → Ver@285,629 | H 590
+   t94128 (+2047 ms) 30 cambian: ✅ Está bie@57,629 → Revisar y @46,571 ; Cerrar con@160,629 → ↩ Sigue en@166,571 ; Ver@285,629 → ✏ Editar@295,571 | H 454
+   t94830 (+702 ms) 30 cambian: Revisar y @46,571 → ✅ Está bie@57,629 ; ↩ Sigue en@166,571 → Cerrar con@160,629 ; ✏ Editar@295,571 → Ver@285,629 | H 590
+   t96213 (+1383 ms) 30 cambian: ✅ Está bie@57,629 → Revisar y @46,571 ; Cerrar con@160,629 → ↩ Sigue en@166,571 ; Ver@285,629 → ✏ Editar@295,571 | H 454
+   t96862 (+649 ms) 30 cambian: Revisar y @46,571 → ✅ Está bie@57,629 ; ↩ Sigue en@166,571 → Cerrar con@160,629 ; ✏ Editar@295,571 → Ver@285,629 | H 590
+   t98280 (+1418 ms) 30 cambian: ✅ Está bie@57,629 → Revisar y @46,571 ; Cerrar con@160,629 → ↩ Sigue en@166,571 ; Ver@285,629 → ✏ Editar@295,571 | H 454
+
+##### med_189_ancho
+
+=== Inicio quieto: 995 mutaciones
+  514  childList tbody#otBody>tr>td.no-print
+  92  attributes tr>td.qty>div.ctr-cel>input.ctr-precio @inputmode
+  82  attributes tbody#ctrTablaBody>tr>td.qty>input.ctr-civil @inputmode
+  74  attributes tbody#clTablaBody>tr>td.qty>input.cl-precio @inputmode
+  36  attributes div#hechasLista>details.hech-fila>div.hint.ayuda-larga @data-ayuda
+  36  attributes div#hechasLista>details.hech-fila>div.hint.ayuda-larga @class
+  36  childList div#hechasLista>details.hech-fila
+  15  childList div#i186Cd.i6-cd.seg>div>b
+  escrituras {"configEquipo/salud":4,"configEquipo/precios":1,"adjuntos":1,"auditoria":5,"ordenesTrabajo":2,"avisosPush":1} 
+  avisos {"configEquipo/baremo":3,"configEquipo/precios":1,"configEquipo/alias":3,"configEquipo/guias":3,"configEquipo/reinicios":3,"configEquipo/ubicacion":3,"ordenesTrabajo":1}
+  geometría (0):
+
+=== Menú abierto: 27 mutaciones
+  15  childList div#i186Cd.i6-cd.seg>div>b
+  12  childList 
+  escrituras {} 
+  avisos {}
+  geometría (0):
+
+=== Órdenes › tablero quieto: 19 mutaciones
+  12  childList 
+  2  childList button#menuParaResolver.menu-item
+  2  childList div#menuSesion>div.ses-caja.dentro
+  1  childList div#menuLista.menu-lista
+  1  childList div#menuSesion>div.ses-caja.dentro>div.ses-mail
+  1  childList div#menuSesion>div.ses-caja.dentro>div.ses-hint
+  escrituras {} 
+  avisos {}
+  geometría (0):
+  tareas largas hasta acá: 17 · total 2937 ms · máx 503
+
+=== Órdenes › tablero moviendo el mouse: 8 mutaciones
+  8  childList 
+  escrituras {} 
+  avisos {}
+  geometría (0):
+  tareas largas mouse: 0 · total 0 ms · máx 0
+  botones del tablero 40
+
+=== tablero con la cuadrilla cambiando una orden cada 2 s: 4180 mutaciones · botones reemplazados 0
+  4112  childList tbody#otBody>tr>td.no-print
+  12  childList 
+  8  childList tbody#historialEtapasBody
+  8  childList div#historialEtapasNota.hint
+  8  childList tbody#otBody
+  8  childList div#otNota.hint
+  8  childList span#otHistCuenta.hint
+  8  attributes div#otTbCols.ot-tb-cols.tb-sub-on @class
+  avisos {"ordenesTrabajo":8}
+  tareas largas cambios: 11 · total 823 ms · máx 176
+  estados distintos del tablero (cuadro a cuadro): 1
+
+##### med_188_cel
+
+=== Inicio quieto: 2092 mutaciones
+  514  childList tbody#otBody>tr>td.no-print
+  202  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza @class
+  101  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza @data-tipo
+  101  childList div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza
+  101  childList div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza>div.pt-cab
+  101  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza>input @data-sug-list
+  101  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza>input @list
+  101  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza>input @autocomplete
+  escrituras {"configEquipo/salud":4,"configEquipo/precios":1,"adjuntos":1,"auditoria":5,"ordenesTrabajo":2,"avisosPush":1} 
+  avisos {"configEquipo/baremo":3,"configEquipo/precios":1,"configEquipo/alias":3,"configEquipo/guias":3,"configEquipo/reinicios":3,"configEquipo/ubicacion":3,"ordenesTrabajo":1}
+  geometría (0):
+
+=== Menú abierto: 206 mutaciones
+  37  childList div#menuLista.menu-lista
+  32  childList div#menuSesion>div.ses-caja.dentro
+  16  childList div#menuSesion>div.ses-caja.dentro>div.ses-mail
+  16  childList div#menuSesion>div.ses-caja.dentro>div.ses-hint
+  16  childList div#ngBannerStock.ng-banner.no-print
+  16  childList div#ngBannerInicio.ng-banner.ng-inicio
+  16  childList div#menuLista.menu-lista>button.menu-item>span.tb-menu-n.ng-menu-n
+  16  childList div#menuLista.menu-lista>button.menu-item>span.tb-menu-n.rs-menu-n
+  escrituras {} 
+  avisos {}
+  geometría (47):
+   1  button#menuGastos.menu-item.con-subs💰Gastos de obra▸ 11,1130,298,56,1→11,1176,298,56,1
+   1  button#menuProduccion.menu-item🏅Producción del p 11,1186,298,48,1→11,1232,298,48,1
+   1  button#menuAprende.menu-item🧠Lo que aprende l 11,1234,298,46,1→11,1280,298,46,1
+   1  div#menuLista.menu-lista>button.menu-item📚Normas y planos 11,1280,298,48,1→11,1326,298,48,1
+   1  button#menuTablero.menu-item🗒Mi tablero 11,1328,298,48,1→11,1374,298,48,1
+   1  button#menuCamara.menu-item📷Cámara 11,1376,298,48,1→11,1422,298,48,1
+   1  button#menuProyectista.menu-item📐Proyectista 11,1424,298,46,1→11,1470,298,46,1
+   1  button#menuUsuarios.menu-item👥Usuarios y permi 11,1487,298,48,1→11,1533,298,48,1
+   1  button#menuFuentes.menu-item📚Fuentes y criter 11,1535,298,48,1→11,1581,298,48,1
+   1  button#menuGantt186.menu-item.con-subs📅Gantt▸ 11,940,298,46,1→11,940,298,56,1
+   1  div#menuLista.menu-lista>button.menu-item🗺Mapa de plazas 11,986,298,48,1→11,996,298,48,1
+   1  div#menuLista.menu-lista>button.menu-item📦Pañol / Stock1📦 11,1034,298,48,1→11,1044,298,48,1
+   1  div#menuLista.menu-lista>button.menu-item📄Informes 11,1082,298,48,1→11,1092,298,48,1
+   1  button#menuCert.menu-item📑Certificación de 11,1130,298,46,1→11,1140,298,46,1
+   1  button#menuGastos.menu-item.con-subs💰Gastos de obra▸ 11,1176,298,56,1→11,1186,298,56,1
+
+=== Órdenes › tablero quieto: 168 mutaciones
+  31  childList div#menuLista.menu-lista
+  26  childList div#menuSesion>div.ses-caja.dentro
+  13  childList div#menuSesion>div.ses-caja.dentro>div.ses-mail
+  13  childList div#menuSesion>div.ses-caja.dentro>div.ses-hint
+  13  childList div#ngBannerStock.ng-banner.no-print
+  13  childList div#ngBannerInicio.ng-banner.ng-inicio
+  13  childList div#menuLista.menu-lista>button.menu-item>span.tb-menu-n.ng-menu-n
+  13  childList div#menuLista.menu-lista>button.menu-item>span.tb-menu-n.rs-menu-n
+  escrituras {} 
+  avisos {}
+  geometría (0):
+  tareas largas hasta acá: 18 · total 2884 ms · máx 563
+
+=== Órdenes › tablero moviendo el mouse: 152 mutaciones
+  30  childList div#menuLista.menu-lista
+  24  childList div#menuSesion>div.ses-caja.dentro
+  12  childList div#menuSesion>div.ses-caja.dentro>div.ses-mail
+  12  childList div#menuSesion>div.ses-caja.dentro>div.ses-hint
+  12  childList div#ngBannerStock.ng-banner.no-print
+  12  childList div#ngBannerInicio.ng-banner.ng-inicio
+  12  childList div#menuLista.menu-lista>button.menu-item>span.tb-menu-n.ng-menu-n
+  12  childList div#menuLista.menu-lista>button.menu-item>span.tb-menu-n.rs-menu-n
+  escrituras {} 
+  avisos {}
+  geometría (0):
+  tareas largas mouse: 4 · total 221 ms · máx 60
+  botones del tablero 40
+
+=== tablero con la cuadrilla cambiando una orden cada 2 s: 12164 mutaciones · botones reemplazados 320
+  4112  childList tbody#otBody>tr>td.no-print
+  1616  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza @class
+  808  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza @data-tipo
+  808  childList div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza
+  808  childList div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza>div.pt-cab
+  808  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza>input @data-sug-list
+  808  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza>input @list
+  808  attributes div#planGrid.plan-grid>div.plan-day.is-today>div.plan-entry.tipo-plaza>input @autocomplete
+  avisos {"ordenesTrabajo":8}
+   geo 24  div.hv-tbw.no-print>div.hv-tb>div.hv-acc>button.btn-primary.hv-ok✅ Está bien (sacado)
+   geo 24  div.hv-tbw.no-print>div.hv-tb>div.hv-acc>button.btn-ghostCerrar con esto (sacado)
+   geo 24  div.hv-tbw.no-print>div.hv-tb>div.hv-acc>button.btn-ghostVer (sacado)
+   geo 24  div.hv-tbw.no-print>div.hv-tb>div.hv-acc>button.btn-ghost✨ Que lo revise el (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-primaryRevisar y cerrar (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-ghost↩ Sigue en obra (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-ghost✏ Editar (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-ghost👁 (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-ghost📸 Avance (sacado)
+   geo 24  div.tb-grid>div.ot-tb-card>div.acc>button.btn-ghost.rs-otbtn📦 Reservar materi (sacado)
+   geo 8  button#otNuevaBtn.btn-primary+ Nueva orden (sacado)
+   geo 8  div#otTbCols.ot-tb-cols.tb-sub-on>div.tb-subs>button🔧 Hoy 1 (sacado)
+  tareas largas cambios: 26 · total 2586 ms · máx 412
+  estados distintos del tablero (cuadro a cuadro): 17
+   t85070 (+243 ms) 30 cambian: ✅ Está bie@39,851 → Revisar y @28,775 ; Cerrar con@155,851 → ↩ Sigue en@148,775 ; Ver@292,851 → ✏ Editar@277,775 | H 1347
+   t85785 (+715 ms) 30 cambian: Revisar y @28,775 → ✅ Está bie@39,851 ; ↩ Sigue en@148,775 → Cerrar con@155,851 ; ✏ Editar@277,775 → Ver@292,851 | H 1909
+   t87063 (+1278 ms) 30 cambian: ✅ Está bie@39,851 → Revisar y @28,775 ; Cerrar con@155,851 → ↩ Sigue en@148,775 ; Ver@292,851 → ✏ Editar@277,775 | H 1347
+   t87518 (+455 ms) 30 cambian: Revisar y @28,775 → ✅ Está bie@39,851 ; ↩ Sigue en@148,775 → Cerrar con@155,851 ; ✏ Editar@277,775 → Ver@292,851 | H 1909
+   t89161 (+1643 ms) 30 cambian: ✅ Está bie@39,851 → Revisar y @28,775 ; Cerrar con@155,851 → ↩ Sigue en@148,775 ; Ver@292,851 → ✏ Editar@277,775 | H 1347
+   t89524 (+363 ms) 30 cambian: Revisar y @28,775 → ✅ Está bie@39,851 ; ↩ Sigue en@148,775 → Cerrar con@155,851 ; ✏ Editar@277,775 → Ver@292,851 | H 1909
+   t91374 (+1850 ms) 30 cambian: ✅ Está bie@39,851 → Revisar y @28,775 ; Cerrar con@155,851 → ↩ Sigue en@148,775 ; Ver@292,851 → ✏ Editar@277,775 | H 1347
+   t91574 (+200 ms) 30 cambian: Revisar y @28,775 → ✅ Está bie@39,851 ; ↩ Sigue en@148,775 → Cerrar con@155,851 ; ✏ Editar@277,775 → Ver@292,851 | H 1909
+   t93396 (+1822 ms) 30 cambian: ✅ Está bie@39,851 → Revisar y @28,775 ; Cerrar con@155,851 → ↩ Sigue en@148,775 ; Ver@292,851 → ✏ Editar@277,775 | H 1347
+   t93526 (+130 ms) 30 cambian: Revisar y @28,775 → ✅ Está bie@39,851 ; ↩ Sigue en@148,775 → Cerrar con@155,851 ; ✏ Editar@277,775 → Ver@292,851 | H 1909
+   t95491 (+1965 ms) 30 cambian: ✅ Está bie@39,851 → Revisar y @28,775 ; Cerrar con@155,851 → ↩ Sigue en@148,775 ; Ver@292,851 → ✏ Editar@277,775 | H 1347
+   t95656 (+165 ms) 30 cambian: Revisar y @28,775 → ✅ Está bie@39,851 ; ↩ Sigue en@148,775 → Cerrar con@155,851 ; ✏ Editar@277,775 → Ver@292,851 | H 1909
+   t97647 (+1991 ms) 30 cambian: ✅ Está bie@39,851 → Revisar y @28,775 ; Cerrar con@155,851 → ↩ Sigue en@148,775 ; Ver@292,851 → ✏ Editar@277,775 | H 1347
+
+##### med_189_cel
+
+=== Inicio quieto: 981 mutaciones
+  514  childList tbody#otBody>tr>td.no-print
+  92  attributes tr>td.qty>div.ctr-cel>input.ctr-precio @inputmode
+  82  attributes tbody#ctrTablaBody>tr>td.qty>input.ctr-civil @inputmode
+  74  attributes tbody#clTablaBody>tr>td.qty>input.cl-precio @inputmode
+  36  attributes div#hechasLista>details.hech-fila>div.hint.ayuda-larga @data-ayuda
+  36  attributes div#hechasLista>details.hech-fila>div.hint.ayuda-larga @class
+  36  childList div#hechasLista>details.hech-fila
+  13  childList 
+  escrituras {"configEquipo/salud":4,"configEquipo/precios":1,"adjuntos":1,"auditoria":4,"ordenesTrabajo":2,"avisosPush":1} 
+  avisos {"configEquipo/baremo":3,"configEquipo/precios":1,"configEquipo/alias":3,"configEquipo/guias":3,"configEquipo/reinicios":3,"configEquipo/ubicacion":3,"ordenesTrabajo":1}
+  geometría (0):
+
+=== Menú abierto: 12 mutaciones
+  12  childList 
+  escrituras {} 
+  avisos {}
+  geometría (0):
+
+=== Órdenes › tablero quieto: 19 mutaciones
+  12  childList 
+  2  childList button#menuParaResolver.menu-item
+  2  childList div#menuSesion>div.ses-caja.dentro
+  1  childList div#menuLista.menu-lista
+  1  childList div#menuSesion>div.ses-caja.dentro>div.ses-mail
+  1  childList div#menuSesion>div.ses-caja.dentro>div.ses-hint
+  escrituras {} 
+  avisos {}
+  geometría (0):
+  tareas largas hasta acá: 13 · total 2148 ms · máx 387
+
+=== Órdenes › tablero moviendo el mouse: 8 mutaciones
+  8  childList 
+  escrituras {} 
+  avisos {}
+  geometría (0):
+  tareas largas mouse: 0 · total 0 ms · máx 0
+  botones del tablero 40
+
+=== tablero con la cuadrilla cambiando una orden cada 2 s: 4180 mutaciones · botones reemplazados 0
+  4112  childList tbody#otBody>tr>td.no-print
+  12  childList 
+  8  childList tbody#historialEtapasBody
+  8  childList div#historialEtapasNota.hint
+  8  childList tbody#otBody
+  8  childList div#otNota.hint
+  8  childList span#otHistCuenta.hint
+  8  attributes div#otTbCols.ot-tb-cols.tb-sub-on @class
+  avisos {"ordenesTrabajo":8}
+  tareas largas cambios: 11 · total 1204 ms · máx 382
+  estados distintos del tablero (cuadro a cuadro): 1

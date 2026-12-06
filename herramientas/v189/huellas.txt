@@ -1,0 +1,4 @@
+8baefe5ca7091e4f5d6e307cf0be766c8d0463686f43a41f3942098ffc0fbad1  189_2026-12-06_app-EMA_ORIGINAL.html
+7a7c7c4153faf9f8057b4ffb5300f51db3154d8ca9ad066edde04222f0e020e1  fijo/index.html
+sello 2026-12-06 10:13 · 1e0221 (hash6 = SHA-256 del ORIGINAL antes de poner el sello, como los parches anteriores)
+ecd05c06bbfebf36c1b94ccc6e3bdb2df53df84a1875c9fcfd914bf8692fee08  188r_2026-11-27_app-EMA_ORIGINAL.html

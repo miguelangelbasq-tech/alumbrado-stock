@@ -1,9 +1,10 @@
 // Utilidades de prueba: abre la app con el stub de Firebase en http://app.test/
 const fs = require('fs');
 const { chromium } = require('playwright');
-const STUB = fs.readFileSync(__dirname + '/firebase_stub.js', 'utf8');
+const STUB = fs.readFileSync(process.env.STUB || __dirname + '/firebase_stub.js', 'utf8');   // STUB=otra copia del Firebase de mentira (para comparar)
 const APP = process.env.APP || '/tmp/claude-0/-home-user-alumbrado-stock/fe896edf-889c-50c7-8615-83acf3badc27/scratchpad/t/app/index.html';
 const DOM = 'ema-alumbrado.app';
+const LEAF = process.env.LEAFLET_DIR || '/tmp/claude-0/-home-user-alumbrado-stock/fe896edf-889c-50c7-8615-83acf3badc27/scratchpad/t/lib/package/dist/';   // carpeta con leaflet.js y leaflet.css 1.9.4 (npm i leaflet@1.9.4 → node_modules/leaflet/dist/)
 const TESELA = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mN4+vQpAAWuAtWnU9yRAAAAAElFTkSuQmCC', 'base64');   // tesela gris clara (mapa sin internet)
 function baseDatos() {
   const ahora = Date.now(), hoy = new Date(ahora - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -49,8 +50,8 @@ async function abrir(op = {}) {
       if (/^https?:\/\/app\.test\//.test(u)) return r.fulfill({ body: html, contentType: 'text/html; charset=utf-8' });
       if (/firebase-app-compat/.test(u)) return r.fulfill({ body: STUB, contentType: 'application/javascript' });
       if (/firebase-.*\.js/.test(u)) return r.fulfill({ body: '', contentType: 'application/javascript' });
-      if (op.leaflet && /leaflet.*\.js/.test(u)) return r.fulfill({ body: fs.readFileSync('/tmp/claude-0/-home-user-alumbrado-stock/fe896edf-889c-50c7-8615-83acf3badc27/scratchpad/t/lib/package/dist/leaflet.js'), contentType: 'application/javascript' });
-      if (op.leaflet && /leaflet.*\.css/.test(u)) return r.fulfill({ body: fs.readFileSync('/tmp/claude-0/-home-user-alumbrado-stock/fe896edf-889c-50c7-8615-83acf3badc27/scratchpad/t/lib/package/dist/leaflet.css'), contentType: 'text/css' });
+      if (op.leaflet && /leaflet.*\.js/.test(u)) return r.fulfill({ body: fs.readFileSync(LEAF + 'leaflet.js'), contentType: 'application/javascript' });
+      if (op.leaflet && /leaflet.*\.css/.test(u)) return r.fulfill({ body: fs.readFileSync(LEAF + 'leaflet.css'), contentType: 'text/css' });
       if (op.leaflet && /tile|arcgisonline|cartocdn|\/\d+\/\d+\/\d+(\.png|$)/.test(u)) return r.fulfill({ body: TESELA, contentType: 'image/png' });
       if (/leaflet.*\.js/.test(u)) return r.fulfill({ body: 'window.L=undefined;', contentType: 'application/javascript' });
       if (/\.css(\?|$)/.test(u)) return r.fulfill({ body: '', contentType: 'text/css' });
@@ -125,6 +126,7 @@ async function abrir(op = {}) {
   if (!op.v186) await page.addInitScript(() => { window.__v186No = true; });   // v186: las pruebas viejas siguen con el Inicio de antes (sin el contador, sin Órdenes › «Mañana», sin «📋 Itemizado» ni «📅 Gantt» en el menú); v186:true lo prueba
   if (!op.v187) await page.addInitScript(() => { window.__v187No = true; });   // v187: las pruebas viejas siguen sin los planos en la pantalla nueva de la cuadrilla y con el «Enviar» de Mis tareas de antes (fin = inicio en el mismo minuto); v187:true lo prueba
   if (!op.v188 && !process.env.V188) await page.addInitScript(() => { window.__v188No = true; });   // v188: las pruebas viejas siguen con la caja de sugerencias del celu de antes (z 9500, debajo de las ventanas como la reserva); v188:true (o V188=1) lo prueba
+  if (!op.v189 && !process.env.V189) await page.addInitScript(() => { window.__v189No = true; });   // v189: las pruebas viejas siguen con el menú y el tablero de antes (Itemizado entre «Avance» y sus subíndices, el menú que se rearma al abrirlo, el tablero que se reescribe entero y la verificación que llega al segundo); v189:true (o V189=1) lo prueba
   if (op.antes) await page.addInitScript(op.antes, op.antesArg === undefined ? null : op.antesArg);   // v109: preparar la página (p. ej. simular la app de Android)
   if (op.sesion) await page.addInitScript(e => { if (!sessionStorage.getItem('stub.sesion0')) { sessionStorage.setItem('stub.sesion', e); sessionStorage.setItem('stub.sesion0', '1'); } }, op.sesion + '@' + DOM);
   const errores = [];
