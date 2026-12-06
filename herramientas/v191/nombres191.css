@@ -102,3 +102,7 @@ html.v191 #lgSubir .lg-subir-acc .ng-nota{display:none}
 @media print{#nmBar,.nm-ov,#nmToast,.nm-tf-acc{display:none!important}}
 #nmOv .nm-inw input#nmIn{border:0!important;box-shadow:none!important;background:transparent!important;outline:none!important;border-radius:0!important;padding:0!important;margin:0!important}
 .nm-inw:focus-within{box-shadow:0 0 0 3px #1e6f9133}
+
+/* sin mínimo ni máximo: la ayuda sin cuentas */
+.nm-ay .fl-cuenta,.nm-ay .fl-barra,.nm-ay .fl-obra,.nm-ay .fl-ayuda,.nm-ay .fl-nf,.nm-ay .eq-nota,.nm-ay .tm-opc{display:none!important}
+.nm-tf-cab .nm-cero{font-size:12.5px;font-weight:700;color:var(--text-3,#6E7C93);background:rgba(110,124,147,.12);border-radius:999px;padding:3px 10px}

@@ -414,8 +414,8 @@ ${pend ? `<button type="button" class="btn-primary ng-ok" data-ng="agregar"${G.c
   function bloqueTarea(o, tarea, tomas) {
     if (off() || !o || !tarea) return "";
     const l = fotosTarea(o, tarea.k), n = l.length, ab = !cerrada(o);
-    return `<div class="nm-tf" data-nmk="${esc(tarea.k)}"><div class="nm-tf-cab"><b>📷 Fotos de la tarea</b><span class="${n ? "nm-ok" : "nm-falta"}">${n ? "✓ " + n + " foto" + (n === 1 ? "" : "s") : "falta 1 foto"}</span></div>`
-      + (n ? `<div class="nm-tf-minis">${l.slice(-4).map((f) => `<figure>${f.mini ? `<img src="${esc(f.mini)}" data-ver="${esc(f.id)}" alt="${esc(f.num || "foto")}">` : `<img data-adj="${esc(f.id)}" alt="${esc(f.num || "foto")}">`}<figcaption>${esc(f.num || catTxt(f.cat))}</figcaption></figure>`).join("")}${n > 4 ? `<span class="nm-mas">+${n - 4}</span>` : ""}</div>` : `<div class="nm-tf-ay">Sacá aunque sea una. La que quieras, con el nombre que quieras.</div>`)
+    return `<div class="nm-tf" data-nmk="${esc(tarea.k)}"><div class="nm-tf-cab"><b>📷 Fotos de la tarea</b><span class="${n ? "nm-ok" : "nm-cero"}">${n ? n + " foto" + (n === 1 ? "" : "s") : "sin fotos todavía"}</span></div>`
+      + (n ? `<div class="nm-tf-minis">${l.slice(-4).map((f) => `<figure>${f.mini ? `<img src="${esc(f.mini)}" data-ver="${esc(f.id)}" alt="${esc(f.num || "foto")}">` : `<img data-adj="${esc(f.id)}" alt="${esc(f.num || "foto")}">`}<figcaption>${esc(f.num || catTxt(f.cat))}</figcaption></figure>`).join("")}${n > 4 ? `<span class="nm-mas">+${n - 4}</span>` : ""}</div>` : `<div class="nm-tf-ay">Sacá las que quieras, cuantas quieras, con el nombre que quieras.</div>`)
       + (ab ? `<div class="nm-tf-acc"><button type="button" class="btn-primary" data-nm191="sacar">📷 Sacar</button><button type="button" class="btn-ghost" data-nm191="galeria">🖼 Galería</button></div>` : "")
       + `</div>`;
   }
@@ -424,20 +424,21 @@ ${pend ? `<button type="button" class="btn-primary ng-ok" data-ng="agregar"${G.c
     const nf = function (t, a) {
       const h = o0.apply(this, arguments);
       if (off() || !h || !t || !a) return h;
-      const key = t.id + "|" + a.k, ab = OPEN[key] != null ? OPEN[key] : !tomas;
-      return bloqueTarea(t, a, tomas) + `<details class="nm-ay" data-nmay="${esc(key)}"${ab ? " open" : ""}><summary>📘 ${tomas ? "Qué conviene sacar (ayuda, no obliga)" : "Por columna (ayuda, no obliga)"}</summary>${h}</details>`;
+      const key = t.id + "|" + a.k, ab = OPEN[key] != null ? OPEN[key] : false;
+      const h2 = String(h).replace(/📸 Una foto por cada [^<]*/, "📸 Ideas").replace("📸 Fotos de esta tarea", "📸 Ideas");
+      return bloqueTarea(t, a, tomas) + `<details class="nm-ay" data-nmay="${esc(key)}"${ab ? " open" : ""}><summary>📘 Ideas de qué sacar (no obliga)</summary>${h2}</details>`;
     };
     window.__heredar && window.__heredar(nf, o0); nf.__n191 = 1; window[nombre] = nf;
   }
   document.addEventListener("toggle", (e) => { const d = e.target; if (d && d.dataset && d.dataset.nmay) OPEN[d.dataset.nmay] = d.open; }, true);
   function envolverFaltan() {
     const F = window.mtFotosFaltan, T = window.mtFotosFaltaTxt;
-    if (typeof F == "function" && !F.__n191) { const nf = function (o, p) { if (off() || !o || !p) return F.apply(this, arguments); return fotosTarea(o, p.k).length ? 0 : 1; }; window.__heredar && window.__heredar(nf, F); nf.__n191 = 1; window.mtFotosFaltan = nf; }
+    if (typeof F == "function" && !F.__n191) { const nf = function (o, p) { if (off() || !o || !p) return F.apply(this, arguments); return 0; }; window.__heredar && window.__heredar(nf, F); nf.__n191 = 1; window.mtFotosFaltan = nf; }
     if (typeof T == "function" && !T.__n191) { const nt = function () { return off() ? T.apply(this, arguments) : ""; }; window.__heredar && window.__heredar(nt, T); nt.__n191 = 1; window.mtFotosFaltaTxt = nt; }
     const P = window.__fotosFaltanPop;
     if (typeof P == "function" && !P.__n191) { const np = function (o, p) { if (!off()) C.ffp = { o, p }; return P.apply(this, arguments); }; window.__heredar && window.__heredar(np, P); np.__n191 = 1; window.__fotosFaltanPop = np; }
   }
-  const instalar = () => { envolverTarea("mtFotosLista", false); envolverTarea("mtTomasHtml", true); envolverFaltan(); };
+  const instalar = () => { if (!off()) window.__equipoMaxFotos = 1e6; envolverTarea("mtFotosLista", false); envolverTarea("mtTomasHtml", true); envolverFaltan(); };
   instalar(); setTimeout(instalar, 1500);
   function sacarEnTarea(otId, k) {
     const o = otDe(otId); if (!o) return;
@@ -466,7 +467,7 @@ ${pend ? `<button type="button" class="btn-primary ng-ok" data-ng="agregar"${G.c
   function obraHtml(a, t) {
     if (off() || !a || !t || !t.p || t.fase === "llegue") return "";
     const l = fotosTarea(a, t.p.k), n = l.length;
-    return `<div class="nm-tf nm-tf-obra"><div class="nm-tf-cab"><b>📷 Fotos de la tarea</b><span class="${n ? "nm-ok" : "nm-falta"}">${n ? "✓ " + n + " foto" + (n === 1 ? "" : "s") : "falta 1 foto"}</span></div>${n ? `<div class="nm-tf-minis">${l.slice(-4).map((f) => `<figure>${f.mini ? `<img src="${esc(f.mini)}" data-ver="${esc(f.id)}" alt="">` : `<img data-adj="${esc(f.id)}" alt="">`}<figcaption>${esc(f.num || catTxt(f.cat))}</figcaption></figure>`).join("")}${n > 4 ? `<span class="nm-mas">+${n - 4}</span>` : ""}</div>` : ""}<div class="nm-tf-acc"><button type="button" class="btn-ghost" data-nm191="galeria" data-ot="${esc(a.id)}" data-k="${esc(t.p.k)}">🖼 Galería</button></div></div>`;
+    return `<div class="nm-tf nm-tf-obra"><div class="nm-tf-cab"><b>📷 Fotos de la tarea</b><span class="${n ? "nm-ok" : "nm-cero"}">${n ? n + " foto" + (n === 1 ? "" : "s") : "sin fotos todavía"}</span></div>${n ? `<div class="nm-tf-minis">${l.slice(-4).map((f) => `<figure>${f.mini ? `<img src="${esc(f.mini)}" data-ver="${esc(f.id)}" alt="">` : `<img data-adj="${esc(f.id)}" alt="">`}<figcaption>${esc(f.num || catTxt(f.cat))}</figcaption></figure>`).join("")}${n > 4 ? `<span class="nm-mas">+${n - 4}</span>` : ""}</div>` : ""}<div class="nm-tf-acc"><button type="button" class="btn-ghost" data-nm191="galeria" data-ot="${esc(a.id)}" data-k="${esc(t.p.k)}">🖼 Galería</button></div></div>`;
   }
 
   // ==================================================================================== cambiar el nombre de una foto ya sacada

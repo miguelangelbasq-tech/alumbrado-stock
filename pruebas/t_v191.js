@@ -214,7 +214,7 @@ function jpegExif(fecha, lat, lng) {
     c(/✓ 3 fotos agregadas/.test(dlg), 'dice «✓ 3 fotos agregadas»');
     await toque(p, '#ngOv [data-ng="x"]'); await p.waitForTimeout(1200);
     const cnt = await p.evaluate(() => (document.querySelector('#mtApp .mt-tarea[data-k="excavacion"] .nm-tf-cab span') || {}).textContent || '');
-    c(/✓ 3 fotos/.test(cnt), 'la tarea dice «✓ 3 fotos» · ' + cnt);
+    c(/3 fotos/.test(cnt), 'la tarea dice «3 fotos» · ' + cnt);
     c(errsJs(A).length === 0, 'sin errores' + (errsJs(A).length ? ': ' + errsJs(A).slice(0, 2).join(' | ') : ''));
     await A.ctx.close();
     // sin señal: la oficina desde el legajo, una foto queda en el celu
@@ -263,17 +263,17 @@ function jpegExif(fecha, lat, lng) {
     const A = await sesion('juan', { v165: false, v166: false }, true); const p = A.page;
     await p.evaluate(() => window.mostrarVista('mistareas')); await p.waitForTimeout(2500);
     const t0 = await p.evaluate(() => { const t = document.querySelector('#mtApp .mt-tarea[data-k="zanjeo"]') || document.querySelector('#mtApp .mt-tarea[data-k]'); return t ? { k: t.dataset.k, cab: (t.querySelector('.nm-tf-cab') || {}).textContent || '', ay: !!t.querySelector('details.nm-ay summary') } : null; });
-    c(t0 && /falta 1 foto/.test(t0.cab) && t0.ay, 'la tarea sin fotos dice «falta 1 foto» y la lista de antes es «📘 … (ayuda, no obliga)» · ' + JSON.stringify(t0));
+    c(t0 && /sin fotos/.test(t0.cab) && !/falta/.test(t0.cab) && t0.ay, 'la tarea sin fotos dice «sin fotos todavía» (sin mínimo) y las ideas van en «📘 … (no obliga)» · ' + JSON.stringify(t0));
     await foto(p, '5_tarea', '#mtApp .mt-tarea.mtc-on .nm-tf');
     const r = await p.evaluate(() => { const o = ordenesTrabajo.find((x) => x.id === 'ot165'); const ts = window.__mtAPI.tareas(o); const ex = ts.find((x) => x.k === 'excavacion'); const z = ts.find((x) => x.k === 'zanjeo'); return [window.mtFotosFaltan(o, z, {}, []), window.mtFotosFaltan(o, ex, {}, [])]; });
-    c(r[0] === 1, 'con 0 fotos pide (mtFotosFaltan = 1)');
+    c(r[0] === 0, 'con 0 fotos no pide nada: sin mínimo (mtFotosFaltan = 0)');
     // una foto suelta de la zanja (de la tarea, sin toma) → ya no falta nada
     await p.evaluate(() => { const o = ordenesTrabajo.find((x) => x.id === 'ot165'); window.__mtAPI.guardar(o, { 'campo.fotos.fz1': { por: 'Juan Pérez', ts: Date.now(), cat: 'zanja', num: 'Zanja frente', mini: '', otra171: 1, kx: 'zanjeo' } }); });
     await p.waitForTimeout(1500);
     const r2 = await p.evaluate(() => { const o = ordenesTrabajo.find((x) => x.id === 'ot165'); const z = window.__mtAPI.tareas(o).find((x) => x.k === 'zanjeo'); return window.mtFotosFaltan(o, z, {}, window.__mtAPI.fotos(o, 'zanjeo')); });
     c(r2 === 0, 'con 1 foto (cualquiera, con el nombre que sea) no pide más');
     const cab = await p.evaluate(() => (document.querySelector('#mtApp .mt-tarea[data-k="zanjeo"] .nm-tf-cab') || {}).textContent || '');
-    c(/✓ 1 foto/.test(cab), 'la tarea dice «✓ 1 foto» · ' + cab);
+    c(/1 foto/.test(cab), 'la tarea dice «1 foto» · ' + cab);
     // «📷 Sacar» abre la hoja del nombre y después la cámara
     await p.evaluate(() => { const b = document.querySelector('#mtApp .mt-tarea[data-k="zanjeo"] [data-nm191="sacar"]'); b && b.click(); });
     const hs = await A.esperar(() => !!document.getElementById('nmIn'), null, 5000);

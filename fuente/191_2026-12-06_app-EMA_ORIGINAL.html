@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="ema-version" content="2026-12-06 19:19 · 58fb80">
+<meta name="ema-version" content="2026-12-06 19:37 · 055523">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="relojitosAhorro">
 (function () {
@@ -11552,7 +11552,7 @@ html,body{
 <div class="header-divider"></div>
 <div class="header-text">
 <h1>Alumbrado Público</h1>
-<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-06 19:19 · 58fb80</span></div>
+<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-06 19:37 · 055523</span></div>
 <p>Calculadora de materiales y gestión de cuadrillas · EMA Servicios</p>
 </div>
 </div>
@@ -117446,7 +117446,7 @@ No se puede deshacer.`)
         if (!i || !o) return;
         const s = p().find((r) => r.id === i.dataset.ot);
         if (!s) return;
-        if (Object.values(E(s)).filter((r) => r && r.k === o.dataset.k && l(r.num) === l(a.dataset.fln)).length >= 4) {
+        if (Object.values(E(s)).filter((r) => r && r.k === o.dataset.k && l(r.num) === l(a.dataset.fln)).length >= (window.__equipoMaxFotos || 4)) {
           (e.preventDefault(), e.stopPropagation());
           try {
             window.__emaAvisos &&
@@ -174358,8 +174358,7 @@ tr.hv-cie>td{padding-top:0!important}
           const q = Q(t).fotos[p];
           return q && !q.borrada && (q.k === e || q.k === st(e) || (!window.__v191No && q.kx === e));
         }) &&
-        T.push("hecho según la cuadrilla, sin detalle por columna ni foto"),
-      window.__nom191 && !window.__v191No && n.length && !n.some((p) => p.foto) && !window.__nom191.fotosTarea(t, e).length && T.push("sin ninguna foto"));
+        T.push("hecho según la cuadrilla, sin detalle por columna ni foto"));
     let N = u ? (r > 0 && i >= r ? "ok" : i > 0 ? "parcial" : "nada") : "pend";
     T.length && i > 0 && (N = "duda");
     const j = n.filter((p) => p.foto).length,
@@ -197574,6 +197573,10 @@ html.v191 #lgSubir .lg-subir-acc .ng-nota{display:none}
 @media print{#nmBar,.nm-ov,#nmToast,.nm-tf-acc{display:none!important}}
 #nmOv .nm-inw input#nmIn{border:0!important;box-shadow:none!important;background:transparent!important;outline:none!important;border-radius:0!important;padding:0!important;margin:0!important}
 .nm-inw:focus-within{box-shadow:0 0 0 3px #1e6f9133}
+
+/* sin mínimo ni máximo: la ayuda sin cuentas */
+.nm-ay .fl-cuenta,.nm-ay .fl-barra,.nm-ay .fl-obra,.nm-ay .fl-ayuda,.nm-ay .fl-nf,.nm-ay .eq-nota,.nm-ay .tm-opc{display:none!important}
+.nm-tf-cab .nm-cero{font-size:12.5px;font-weight:700;color:var(--text-3,#6E7C93);background:rgba(110,124,147,.12);border-radius:999px;padding:3px 10px}
 </style>
 <script id="nombres191">
 (function () {
@@ -197992,8 +197995,8 @@ ${pend ? `<button type="button" class="btn-primary ng-ok" data-ng="agregar"${G.c
   function bloqueTarea(o, tarea, tomas) {
     if (off() || !o || !tarea) return "";
     const l = fotosTarea(o, tarea.k), n = l.length, ab = !cerrada(o);
-    return `<div class="nm-tf" data-nmk="${esc(tarea.k)}"><div class="nm-tf-cab"><b>📷 Fotos de la tarea</b><span class="${n ? "nm-ok" : "nm-falta"}">${n ? "✓ " + n + " foto" + (n === 1 ? "" : "s") : "falta 1 foto"}</span></div>`
-      + (n ? `<div class="nm-tf-minis">${l.slice(-4).map((f) => `<figure>${f.mini ? `<img src="${esc(f.mini)}" data-ver="${esc(f.id)}" alt="${esc(f.num || "foto")}">` : `<img data-adj="${esc(f.id)}" alt="${esc(f.num || "foto")}">`}<figcaption>${esc(f.num || catTxt(f.cat))}</figcaption></figure>`).join("")}${n > 4 ? `<span class="nm-mas">+${n - 4}</span>` : ""}</div>` : `<div class="nm-tf-ay">Sacá aunque sea una. La que quieras, con el nombre que quieras.</div>`)
+    return `<div class="nm-tf" data-nmk="${esc(tarea.k)}"><div class="nm-tf-cab"><b>📷 Fotos de la tarea</b><span class="${n ? "nm-ok" : "nm-cero"}">${n ? n + " foto" + (n === 1 ? "" : "s") : "sin fotos todavía"}</span></div>`
+      + (n ? `<div class="nm-tf-minis">${l.slice(-4).map((f) => `<figure>${f.mini ? `<img src="${esc(f.mini)}" data-ver="${esc(f.id)}" alt="${esc(f.num || "foto")}">` : `<img data-adj="${esc(f.id)}" alt="${esc(f.num || "foto")}">`}<figcaption>${esc(f.num || catTxt(f.cat))}</figcaption></figure>`).join("")}${n > 4 ? `<span class="nm-mas">+${n - 4}</span>` : ""}</div>` : `<div class="nm-tf-ay">Sacá las que quieras, cuantas quieras, con el nombre que quieras.</div>`)
       + (ab ? `<div class="nm-tf-acc"><button type="button" class="btn-primary" data-nm191="sacar">📷 Sacar</button><button type="button" class="btn-ghost" data-nm191="galeria">🖼 Galería</button></div>` : "")
       + `</div>`;
   }
@@ -198002,20 +198005,21 @@ ${pend ? `<button type="button" class="btn-primary ng-ok" data-ng="agregar"${G.c
     const nf = function (t, a) {
       const h = o0.apply(this, arguments);
       if (off() || !h || !t || !a) return h;
-      const key = t.id + "|" + a.k, ab = OPEN[key] != null ? OPEN[key] : !tomas;
-      return bloqueTarea(t, a, tomas) + `<details class="nm-ay" data-nmay="${esc(key)}"${ab ? " open" : ""}><summary>📘 ${tomas ? "Qué conviene sacar (ayuda, no obliga)" : "Por columna (ayuda, no obliga)"}</summary>${h}</details>`;
+      const key = t.id + "|" + a.k, ab = OPEN[key] != null ? OPEN[key] : false;
+      const h2 = String(h).replace(/📸 Una foto por cada [^<]*/, "📸 Ideas").replace("📸 Fotos de esta tarea", "📸 Ideas");
+      return bloqueTarea(t, a, tomas) + `<details class="nm-ay" data-nmay="${esc(key)}"${ab ? " open" : ""}><summary>📘 Ideas de qué sacar (no obliga)</summary>${h2}</details>`;
     };
     window.__heredar && window.__heredar(nf, o0); nf.__n191 = 1; window[nombre] = nf;
   }
   document.addEventListener("toggle", (e) => { const d = e.target; if (d && d.dataset && d.dataset.nmay) OPEN[d.dataset.nmay] = d.open; }, true);
   function envolverFaltan() {
     const F = window.mtFotosFaltan, T = window.mtFotosFaltaTxt;
-    if (typeof F == "function" && !F.__n191) { const nf = function (o, p) { if (off() || !o || !p) return F.apply(this, arguments); return fotosTarea(o, p.k).length ? 0 : 1; }; window.__heredar && window.__heredar(nf, F); nf.__n191 = 1; window.mtFotosFaltan = nf; }
+    if (typeof F == "function" && !F.__n191) { const nf = function (o, p) { if (off() || !o || !p) return F.apply(this, arguments); return 0; }; window.__heredar && window.__heredar(nf, F); nf.__n191 = 1; window.mtFotosFaltan = nf; }
     if (typeof T == "function" && !T.__n191) { const nt = function () { return off() ? T.apply(this, arguments) : ""; }; window.__heredar && window.__heredar(nt, T); nt.__n191 = 1; window.mtFotosFaltaTxt = nt; }
     const P = window.__fotosFaltanPop;
     if (typeof P == "function" && !P.__n191) { const np = function (o, p) { if (!off()) C.ffp = { o, p }; return P.apply(this, arguments); }; window.__heredar && window.__heredar(np, P); np.__n191 = 1; window.__fotosFaltanPop = np; }
   }
-  const instalar = () => { envolverTarea("mtFotosLista", false); envolverTarea("mtTomasHtml", true); envolverFaltan(); };
+  const instalar = () => { if (!off()) window.__equipoMaxFotos = 1e6; envolverTarea("mtFotosLista", false); envolverTarea("mtTomasHtml", true); envolverFaltan(); };
   instalar(); setTimeout(instalar, 1500);
   function sacarEnTarea(otId, k) {
     const o = otDe(otId); if (!o) return;
@@ -198044,7 +198048,7 @@ ${pend ? `<button type="button" class="btn-primary ng-ok" data-ng="agregar"${G.c
   function obraHtml(a, t) {
     if (off() || !a || !t || !t.p || t.fase === "llegue") return "";
     const l = fotosTarea(a, t.p.k), n = l.length;
-    return `<div class="nm-tf nm-tf-obra"><div class="nm-tf-cab"><b>📷 Fotos de la tarea</b><span class="${n ? "nm-ok" : "nm-falta"}">${n ? "✓ " + n + " foto" + (n === 1 ? "" : "s") : "falta 1 foto"}</span></div>${n ? `<div class="nm-tf-minis">${l.slice(-4).map((f) => `<figure>${f.mini ? `<img src="${esc(f.mini)}" data-ver="${esc(f.id)}" alt="">` : `<img data-adj="${esc(f.id)}" alt="">`}<figcaption>${esc(f.num || catTxt(f.cat))}</figcaption></figure>`).join("")}${n > 4 ? `<span class="nm-mas">+${n - 4}</span>` : ""}</div>` : ""}<div class="nm-tf-acc"><button type="button" class="btn-ghost" data-nm191="galeria" data-ot="${esc(a.id)}" data-k="${esc(t.p.k)}">🖼 Galería</button></div></div>`;
+    return `<div class="nm-tf nm-tf-obra"><div class="nm-tf-cab"><b>📷 Fotos de la tarea</b><span class="${n ? "nm-ok" : "nm-cero"}">${n ? n + " foto" + (n === 1 ? "" : "s") : "sin fotos todavía"}</span></div>${n ? `<div class="nm-tf-minis">${l.slice(-4).map((f) => `<figure>${f.mini ? `<img src="${esc(f.mini)}" data-ver="${esc(f.id)}" alt="">` : `<img data-adj="${esc(f.id)}" alt="">`}<figcaption>${esc(f.num || catTxt(f.cat))}</figcaption></figure>`).join("")}${n > 4 ? `<span class="nm-mas">+${n - 4}</span>` : ""}</div>` : ""}<div class="nm-tf-acc"><button type="button" class="btn-ghost" data-nm191="galeria" data-ot="${esc(a.id)}" data-k="${esc(t.p.k)}">🖼 Galería</button></div></div>`;
   }
 
   // ==================================================================================== cambiar el nombre de una foto ya sacada

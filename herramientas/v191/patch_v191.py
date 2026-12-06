@@ -74,9 +74,8 @@ R('''${window.__pasosTarea ? window.__pasosTarea.botonObra(a, t.p) : ""}''', '''
 # ---------------------------------------------------------------- verificación v150: con nombre libre no pide una foto por columna; sí al menos una
 R('''(Gt(e) &&''', '''(Gt(e) && !(window.__nom191 && !window.__v191No) &&''')
 R('''return q && !q.borrada && (q.k === e || q.k === st(e));''', '''return q && !q.borrada && (q.k === e || q.k === st(e) || (!window.__v191No && q.kx === e));''')
-R('''        T.push("hecho según la cuadrilla, sin detalle por columna ni foto"));''',
-  '''        T.push("hecho según la cuadrilla, sin detalle por columna ni foto"),
-      window.__nom191 && !window.__v191No && n.length && !n.some((p) => p.foto) && !window.__nom191.fotosTarea(t, e).length && T.push("sin ninguna foto"));''')
+R('''if (Object.values(E(s)).filter((r) => r && r.k === o.dataset.k && l(r.num) === l(a.dataset.fln)).length >= 4) {''',
+  '''if (Object.values(E(s)).filter((r) => r && r.k === o.dataset.k && l(r.num) === l(a.dataset.fln)).length >= (window.__equipoMaxFotos || 4)) {''')
 
 # ---------------------------------------------------------------- módulo
 CSS = open(os.path.join(SRC, 'nombres191.css'), encoding='utf-8').read()
