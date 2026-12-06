@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v191 — 06/12/2026 (sin publicar) · Fotos con el nombre que quieras
+## v191 — 06/12/2026 (publicada en GitHub 06/12, junto con la v190) · Fotos con el nombre que quieras
 **Pedido (Ángel, 06/12):** fotos con nombre libre y todas las que quieran; cada tarea pide al menos una foto (los pasos quedan como ayuda, no obligan); editar el nombre rápido (T1 · C2 · Col 4, «Cambio VPN tablero»); sacar rápido; volver a poder agregar fotos ya sacadas (con el logo); la oficina también escribe el nombre en la cámara; la foto se ata a la tarea / columna por el nombre reconocido (aunque esté escrito distinto); el legajo ordenado.
 
 **Cambios (módulo `nombres191`, `window.__nom191`; `herramientas/v191/patch_v191.py` sobre el ORIGINAL 190):**
@@ -22,7 +22,7 @@ Sin reglas nuevas. Apagado con `__v191No` (las pruebas viejas lo ponen salvo `v1
 
 **Huellas:** ORIGINAL `e8fe3188a33968c9ded239d9290af98c53b4336c9a61cdbcb28a72960d04c0a5` · index `f076b788468c5b8521312f4ab55c73a81adf66a8f59c4baf56cfd1f591f3b580` · sello `2026-12-06 20:41 · b590de`.
 
-## v190 — 06/12/2026 (sin publicar) · Una sola tarea de cada cosa
+## v190 — 06/12/2026 (publicada en GitHub 06/12 con la v191) · Una sola tarea de cada cosa
 **Pedido (Ángel, 06/12):** «Hay varias cosas repetidas, como acometidas, tengo 2 acometidas… no tendría que tener 2 tareas que son de acometida y diferentes puntajes. Deja uno solo… que te quede uno solo de cada tarea. Cuando hago nuevas tareas es complicado… crear rápido la tarea y sea exacto los puntos.» «Arranca con todo lo que decís.»
 
 **La causa:** el catálogo de la v001 (10 tareas «grandes»: acometida, tablero, fundaciones, galpón, vínculo + luminaria, BPN, limpieza y pintura, verificación, inspección, cierre y documentación) siguió vivo cuando el diccionario de la v108 las reemplazó por tareas más claras: en Llenar orden, la tabla de puntos y el asistente había dos «acometidas» con puntajes distintos. Y las tareas propias (v112/v159) podían repetir otra sin que nadie avisara.
