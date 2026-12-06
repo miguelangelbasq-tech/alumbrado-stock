@@ -2,6 +2,23 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v191 — 06/12/2026 (sin publicar) · Fotos con el nombre que quieras
+**Pedido (Ángel, 06/12):** fotos con nombre libre y todas las que quieran; cada tarea pide al menos una foto (los pasos quedan como ayuda, no obligan); editar el nombre rápido (T1 · C2 · Col 4, «Cambio VPN tablero»); sacar rápido; volver a poder agregar fotos ya sacadas (con el logo); la oficina también escribe el nombre en la cámara; la foto se ata a la tarea / columna por el nombre reconocido (aunque esté escrito distinto); el legajo ordenado.
+
+**Cambios (módulo `nombres191`, `window.__nom191`; `herramientas/v191/patch_v191.py` sobre el ORIGINAL 190):**
+1. **Barra del nombre en todas las cámaras** (barra, Modo obra, cámara C): «‹ Col 4 ›», «✎ Escribir», atajos (Columna · Tablero · Caja · PAT · Zanja · Luminaria · Acometida) y «🖼 Galería». ✎ abre la hoja «Nombre de la foto» (`#nmOv`): «Del plano» (T1 · C1 · Col N de la obra), «Los últimos que usaste» y lo que se reconoce mientras se escribe. El nombre sigue para las fotos siguientes (30 min por obra).
+2. **Reconocer el nombre** (`__nom191.reconocer`): «col4», «c 4», «T1 C2 col 4», «tab T1», «bpn», «jabalina»… → columna / tablero / caja / PAT / zanja / luminaria / acometida con el nombre del plano; una columna que no está en el plano no se toma como reconocida. Si es una unidad de una tarea de la orden, cuenta para esa tarea; si no, va suelta (como «＋ Otra foto» v171) y la oficina la ve.
+3. **🖼 Galería** en la cámara, Mis tareas, Modo obra y el legajo: elegir varias fotos ya sacadas (hasta 30), nombre para todas o una por una, «Agregar las N fotos»; llevan el logo y la marca de siempre, con la fecha y el GPS de la foto si los tiene.
+4. **Cambiar el nombre** de una foto ya guardada: ✎ en el visor y en el legajo → la misma hoja → `__moverFoto.mover` (v152), con historial; la cuadrilla solo las suyas de su orden abierta. La marca quemada en la imagen no se vuelve a dibujar.
+5. **Cada tarea pide al menos una foto** en Mis tareas: «📷 Fotos de la tarea» con «Sacar» y «Galería»; lo de antes (una por columna, tomas) queda plegado como «📘 Qué conviene sacar (ayuda, no obliga)». La verificación v150 ya no marca «menos fotos que columnas»: marca «sin ninguna foto».
+6. **Legajo › Fotos** con pestañas Por columna · Por tarea · Por día; en naranja las de nombre que no se reconoce, con ✎ para decir qué columna es.
+
+Sin reglas nuevas. Apagado con `__v191No` (las pruebas viejas lo ponen salvo `v191:true` o `V191=1`).
+
+**Pruebas:** `t_v191` (grupos 0–7: reconocer, cámara de la oficina, cuadrilla en Modo obra y C, Galería con EXIF, cambiar nombre, Mis tareas con una foto, legajo, `__v191No`) PC 87/87 · celu 87/87 · `REGLAS=1` 87/87 · 87/87 (una corrida en PC dio 86/87 con la batería corriendo al lado; repetida sola, 87/87). Batería (con `__v191No`, como corren las viejas): `t_circuito` 16/16 · 16/16, `t_v190` 60/60 · 60/60, `t_v165` 59/59 · 59/59, `t_v166` 38/38 · 38/38, `t_v167` 76/76 · 76/76, `t_v171` 36/36 · 36/36, `t_v172` 74/74 · 74/74, `t_v173` 51/51 · 51/51, `t_v152` 73/73 · 73/73 (PC · celu). `t_v157` 42/43 y `t_v164` 65–68/70 fallan **igual con la v190** en esta máquina (sin señal con el stub de la v189 y tiempos con CPU ×6). `t_v150` no corre en domingo (el parte de las 18:00). Con `V191=1`: `t_circuito` 16/16 · 16/16, `t_v152` 72/73 (espera el grupo «Columna Col 6» del legajo de antes: con la v191 el legajo va por pestañas, es el cambio pedido), `t_v157` igual que arriba.
+
+**Huellas:** ORIGINAL `537aa0eae813356fc63c333c28e3923811ee0fa5ce7333aa316a86968d0f18d8` · index `19eafe3439412f2c6fa622c5db39201b8d69cb55441686570cbd0800d29609c4` · sello `2026-12-06 17:57 · ee4185`.
+
 ## v190 — 06/12/2026 (sin publicar) · Una sola tarea de cada cosa
 **Pedido (Ángel, 06/12):** «Hay varias cosas repetidas, como acometidas, tengo 2 acometidas… no tendría que tener 2 tareas que son de acometida y diferentes puntajes. Deja uno solo… que te quede uno solo de cada tarea. Cuando hago nuevas tareas es complicado… crear rápido la tarea y sea exacto los puntos.» «Arranca con todo lo que decís.»
 
