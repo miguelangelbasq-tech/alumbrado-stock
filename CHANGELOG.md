@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v189 — 06/12/2026 (armada, sin publicar) · La app que titila: el menú y el tablero de Órdenes quietos
+## v189 — 06/12/2026 (publicada en GitHub) · La app que titila: el menú y el tablero de Órdenes quietos
 **Pedido (Ángel, 06/12):** «la app se tilda mucho. Cuando entro, las partes del menú empiezan a titilar y las cosas tardan en cargar. Lo mismo con las órdenes de trabajo en el tablero, para todos los de la oficina: empieza a titilar, tenés que perseguir el botón con el mouse para apretarlo».
 
 **Antes de arreglar: el ORIGINAL 188 no estaba en el repo.** Se rearmó desde el `index.html` publicado (v188, sello `2026-11-27 11:00 · babe09`) como `fuente/188r_2026-11-27_app-EMA_ORIGINAL.html`: cada `<script>`/`<style>` de primer nivel con sangría (los `text/plain` y `<script src>` tal cual); 83 módulos se recuperaron tal cual de las fuentes legibles de `herramientas/vNNN/` (comprobado: compactados dan exactamente el bloque publicado) y el resto está «desarmado» desde lo compactado: **se perdieron los comentarios y los nombres de las variables internas** de esos módulos (las funciones globales `window.*`, los ids, las clases y los textos están). Cada bloque del 188r compactado da el mismo código que el publicado (los JS byte a byte; los CSS salvo `@media (` / `@media(`). El sello del 188r sigue diciendo `babe09` (el de la v188), que no es el hash de este archivo. También faltaban `herramientas/compactar80.js` y `pruebas/firebase_stub.js`: se hicieron de nuevo (ver abajo).
