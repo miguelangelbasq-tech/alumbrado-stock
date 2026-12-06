@@ -15,6 +15,7 @@
 const fs = require('fs');
 const { abrir, prueba } = require('./h');
 const { datos191 } = require('./datos191');
+const { datos154 } = require('./datos154');
 const CAP = process.env.CAP || '';
 const SOLO = (x) => !process.env.SOLO || process.env.SOLO.split(',').indexOf(String(x)) >= 0;
 const CEL = process.argv[2] === 'cel';
@@ -295,7 +296,7 @@ function jpegExif(fecha, lat, lng) {
   if (SOLO(8)) {
     const A = await sesion('juan', { v165: false, v166: false }, true); const p = A.page;
     const nav = await p.evaluate(() => [...document.querySelectorAll('#navN1 [data-n1]')].map((b) => b.dataset.n1));
-    c(nav.indexOf('panol') < 0 && nav.indexOf('galeria') >= 0, 'la barra de la cuadrilla: sin Pañol, con Galería · ' + nav.join(','));
+    c(nav.join(',') === 'hoy,camara,puntos,galeria,perfil', 'la barra de la cuadrilla: Hoy · Cámara · Puntos · Galería · Perfil (sin Pañol) · ' + nav.join(','));
     const menu = await p.evaluate(() => { const m = document.querySelector('#menuLista .menu-item[data-vista="stock"]'); return m ? getComputedStyle(m).display : 'none'; });
     c(menu === 'none', 'el menú no muestra el Pañol');
     await p.evaluate(() => window.mostrarVista('mistareas')); await p.waitForTimeout(2500);
@@ -338,6 +339,35 @@ function jpegExif(fecha, lat, lng) {
     const nb = await q.evaluate(() => [...document.querySelectorAll('#navN1 [data-n1]')].map((b) => b.dataset.n1));
     c(nb.indexOf('panol') >= 0 && nb.indexOf('galeria') < 0, 'la oficina sigue con Pañol · ' + nb.join(','));
     await B.ctx.close();
+  }
+  // ================================================================= 9) los puntos de la cuadrilla: Inicio y barra
+  if (SOLO(9)) {
+    const A = await sesion('juan', { v165: false, v166: false, v154: true, pisoReal: true, datos: datos154() }, true); const p = A.page;
+    await p.evaluate(() => window.__cuadrillaDia && window.__cuadrillaDia.ir('hoy')); await p.waitForTimeout(1500);
+    const esp = await p.evaluate(() => { const Q = window.__quincenas; const q = Q.qInfo(Q.qDe(fechaAISO(new Date()))); const pe = (Q.calcular(q.desde, q.hasta).personas || []).find((x) => /juan p/i.test(x.nombre)); return { apr: pe ? pe.pts : 0, d: window.__pt191.datos(false) }; });
+    const ini = await p.evaluate(() => { const c = document.querySelector('#cdApp .pt9-card'); return c ? { big: c.querySelector('.pt9-big').textContent, dias: [...c.querySelectorAll('.pt9-dia b')].map((x) => x.textContent), primero: c === document.querySelector('#cdApp .cd-cu').firstElementChild } : null; });
+    c(ini && ini.primero && /pts/.test(ini.big), 'el Inicio «Hoy» arranca con «Tus puntos» · ' + JSON.stringify(ini));
+    c(esp.d && Math.abs(esp.d.tA - esp.apr) < 0.05, 'lo aprobado es lo mismo que cuenta Producción (' + esp.apr + ' = ' + (esp.d && esp.d.tA) + ')');
+    c(ini && ini.dias.length >= 1, 'abajo, los últimos días con su obra · ' + JSON.stringify(ini && ini.dias));
+    await foto(p, '9_inicio', '#cdApp .pt9-card');
+    await toque(p, '#navN1 [data-n1="puntos"]');
+    const ok = await A.esperar(() => !!document.querySelector('#pt191Ov .pt9-ob'), null, 8000);
+    const li = await p.evaluate(() => ({ obras: [...document.querySelectorAll('#pt191Ov .pt9-ob .pt9-obh b')].map((x) => x.textContent), on: !!document.querySelector('#navN1 [data-n1="puntos"].on'), hoyOn: !!document.querySelector('#navN1 [data-n1="hoy"].on'), sc: document.documentElement.scrollWidth <= innerWidth + 1 }));
+    c(ok && li.obras.some((x) => /LOS PINOS/i.test(x)) && li.on && !li.hoyOn && li.sc, '«Puntos» en la barra: por obra · ' + JSON.stringify(li));
+    await foto(p, '9_puntos');
+    await p.evaluate(() => [...document.querySelectorAll('#pt191Ov .pt9-ob')].find((x) => /LOS PINOS/i.test(x.textContent)).click()); await p.waitForTimeout(500);
+    const de = await p.evaluate(() => [...document.querySelectorAll('#pt191Ov .pt9-ta')].map((x) => x.innerText.replace(/\s+/g, ' ')));
+    c(de.some((x) => /Zanjeo troncal/.test(x) && /hiciste 20 de 30/.test(x) && /aprobado/.test(x) && /\b8\b/.test(x)), 'cada tarea con la cuenta: «Zanjeo troncal … hiciste 20 de 30 → 8 · ✓ aprobado» · ' + JSON.stringify(de.slice(0, 3)));
+    c(de.every((x) => !/\$/.test(x)), 'sin plata');
+    c(await p.evaluate(() => !!document.querySelector('#pt191Ov [data-pt191="reclamo"]')), '«¿Te falta algo? Avisale a la oficina»');
+    await foto(p, '9_obra');
+    await p.evaluate(() => document.querySelector('#pt191Ov [data-pt191q]') ? null : document.querySelector('#pt191Ov [data-pt191="volver"]').click()); await p.waitForTimeout(300);
+    await p.evaluate(() => document.querySelector('#pt191Ov [data-pt191q="1"]').click()); await p.waitForTimeout(400);
+    c(await p.evaluate(() => /anterior/i.test((document.querySelector('#pt191Ov .subtab.activo') || {}).textContent || '')), 'la quincena anterior');
+    await toque(p, '#navN1 [data-n1="galeria"]'); await p.waitForTimeout(500);
+    const gc = await p.evaluate(() => ({ pt: !!document.getElementById('pt191Ov'), g: !!document.getElementById('g191Ov'), est: window.__pt191.estado(), ga: window.__gal191.estado(), nav: [...document.querySelectorAll('#navN1 [data-n1]')].map((b) => b.dataset.n1 + (b.classList.contains('on') ? '*' : '')).join(',') })); c(!gc.pt && gc.g, 'Galería cierra los puntos · ' + JSON.stringify(gc));
+    c(errsJs(A).length === 0, 'sin errores' + (errsJs(A).length ? ': ' + errsJs(A).slice(0, 2).join(' | ') : ''));
+    await A.ctx.close();
   }
   // ================================================================= 6) legajo ordenado
   if (SOLO(6)) {

@@ -689,23 +689,24 @@ ${L.length ? `<div class="g9-grilla">${tarj}</div>` : `<div class="g9-nada">${GA
   }
   function pintarGa() {
     let v = $("g191Ov");
-    if (!GA.abierta) { v && v.remove(); document.body.classList.remove("g191-on"); return; }
+    if (!GA.abierta) { v && v.remove(); document.body.classList.toggle("g191-on", !!(window.__pt191 && window.__pt191.abierta())); return; }
     if (!v) { v = document.createElement("div"); v.id = "g191Ov"; v.className = "g191-ov no-print"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Galería"); document.body.appendChild(v); }
     document.body.classList.add("g191-on");
     const foco = document.activeElement && document.activeElement.id === "g9Q", pos = foco ? document.activeElement.selectionStart : 0;
     const h = GA.obra ? albumHtml(GA.obra) : listaHtml();
     if (v.__h !== h) { const sc = v.__obra === GA.obra ? v.scrollTop : 0; v.innerHTML = `<div class="g9-in">${h}</div>`; v.__h = h; v.__obra = GA.obra; v.scrollTop = sc; }
     if (foco) { const q = $("g9Q"); if (q) { q.focus(); intentar(() => q.setSelectionRange(pos, pos)); } }
-    intentar(() => window.__navN1 && window.__navN1.pintar());
+    setTimeout(() => intentar(() => window.__navN1 && window.__navN1.pintar()), 0);
   }
   function abrirGa(obraId) {
     if (!galOn()) return false;
+    if (typeof PT != "undefined" && PT.abierta) cerrarPt();
     GA.abierta = true; GA.obra = obraId ? String(obraId) : "";
     if (GA.obra) cargarAlbum(GA.obra);
     pintarGa(); const v = $("g191Ov"); v && (v.scrollTop = 0);
     return true;
   }
-  function cerrarGa() { GA.abierta = false; GA.obra = ""; pintarGa(); intentar(() => window.__navN1 && window.__navN1.pintar()); }
+  function cerrarGa() { GA.abierta = false; GA.obra = ""; pintarGa(); setTimeout(() => intentar(() => window.__navN1 && window.__navN1.pintar()), 0); }
   document.addEventListener("click", (e) => {
     const t = e.target; if (!t || !t.closest) return;
     // otra pestaña de la barra: se cierra la galería
@@ -729,6 +730,103 @@ ${L.length ? `<div class="g9-grilla">${tarj}</div>` : `<div class="g9-nada">${GA
   setInterval(() => { intentar(() => document.body.classList.toggle("g191-crew", galOn())); }, 1500);
   intentar(() => document.body.classList.toggle("g191-crew", galOn()));
   window.__gal191 = { on: galOn, abrir: abrirGa, cerrar: cerrarGa, abierta: () => GA.abierta, albumes, fotosAlbum, cargarAlbum, estado: () => ({ abierta: GA.abierta, obra: GA.obra, tab: GA.tab, q: GA.q, cache: Object.keys(GA.cache) }) };
+
+  // ==================================================================================== ⭐ Puntos de la cuadrilla (Ángel 06/12: «que salga el tema de los puntos… y cada tarea… en la pantalla de inicio y en la barra»)
+  // Lo mismo que cuenta Producción (__quincenas.calcular: lo aprobado) + lo de sus órdenes sin cerrar (puntosDeOrden, «a confirmar»);
+  // cada tarea con su cuenta (__auditPuntos.explicarOrden, el texto «yo»). Sin plata. Solo lee lo que hay en memoria.
+  const PT = { abierta: false, prev: false, obra: "", cache: null };
+  const ptOn = () => !off() && esCrew() && !!window.__quincenas;
+  const num1 = (n) => { const t = Math.round((+n || 0) * 10) / 10; return intentar(() => window.fmt(t, Number.isInteger(t) ? 0 : 1), String(t).replace(".", ",")); };
+  const isoMenos = (iso, d) => { const D = new Date(iso + "T12:00:00"); D.setDate(D.getDate() - d); return intentar(() => window.fechaAISO(D), D.toISOString().slice(0, 10)); };
+  const diaTxt = (f) => { const hoy = hoyISO(); if (f === hoy) return "Hoy"; if (f === isoMenos(hoy, 1)) return "Ayer"; const D = new Date(f + "T12:00:00"); return ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"][D.getDay()] + " " + f.slice(8, 10) + "/" + f.slice(5, 7); };
+  const miClave = () => nk(yo().personaClave || per());
+  const esMiaOt = (o) => { const c = miClave(); return !!o && (arr(o.personalNombres).some((x) => nk(x) === c) || arr(o.personal).some((x) => nk(typeof x == "string" ? x : x && x.nombre) === nk(per()))); };
+  function ptDatos(prev) {
+    const Q = window.__quincenas; if (!Q) return null;
+    let q = Q.qInfo(Q.qDe(hoyISO())); if (prev) q = Q.qInfo(Q.qDe(isoMenos(q.desde, 1)));
+    const firma = q.key + "|" + ots().length + "|" + ots().reduce((s, o) => s + ((o && o.cierre && o.cierre.cerradoTs) || 0) + Object.keys(obj(obj(o && o.campo).marcas)).length, 0);
+    if (PT.cache && PT.cache.firma === firma && Date.now() - PT.cache.t < 15000) return PT.cache.d;
+    const yoN = nk(per());
+    const pe = intentar(() => arr(Q.calcular(q.desde, q.hasta).personas).find((x) => nk(x.nombre) === yoN), null) || { ordenes: [] };
+    const apr = arr(pe.ordenes).map((x) => ({ numero: x.numero || "", fecha: String(x.fecha || ""), plaza: x.plaza || "", pts: +x.pts || 0, ok: true }));
+    const yaN = new Set(apr.map((x) => x.numero));
+    const esp = ots().filter((o) => o && esMiaOt(o) && o.estado !== "Anulada" && !(o.cierre && o.cierre.cerradoTs) && String(o.fecha || "") >= q.desde && String(o.fecha || "") <= q.hasta && String(o.fecha || "") <= hoyISO() && !yaN.has(o.numero))
+      .map((o) => { const m = intentar(() => window.puntosDeOrden(o), null); const f = m ? arr(m.porPersona).find((b) => nk(b.nombre) === yoN) : null; return { numero: o.numero || "", fecha: String(o.fecha || ""), plaza: o.plazaNombre || "", pts: (f && +f.pts) || 0, ok: false }; });
+    const lista = apr.concat(esp).map((x) => { const o = ots().find((y) => y && y.numero === x.numero) || null; return Object.assign(x, { o, obraId: o ? String(o.plazaId || "") : "", obraN: (o && nomObra(obraDe(o.plazaId) || o)) || String(x.plaza || "").toUpperCase() || "Sin obra" }); }).sort((a, b) => b.fecha.localeCompare(a.fecha));
+    const tA = apr.reduce((s, x) => s + x.pts, 0), tE = esp.reduce((s, x) => s + x.pts, 0);
+    const d = { q, lista, tA, tE, total: tA + tE, hoy: lista.filter((x) => x.fecha === hoyISO()).reduce((s, x) => s + x.pts, 0) };
+    PT.cache = { firma, t: Date.now(), d };
+    return d;
+  }
+  function tareasDe(x) {
+    if (!x.o) return [];
+    const e = intentar(() => window.__auditPuntos.explicarOrden(x.o.id, { persona: per() }), null);
+    const det = e && e.suyos ? arr(e.suyos.detalle) : [];
+    if (det.length) return det.map((t) => { const tt = String(t.tarea || ""); const todo = /^toda la orden$/i.test(tt); return { tarea: todo ? "Puntos de la orden (puestos por la oficina)" : CAP(tt), pts: +t.pts || 0, cuenta: String(t.yo || t.como || "").replace(/^[^:]*:\s*/, ""), todo }; });
+    return intentar(() => arr(window.__mtAPI.tareas(x.o)), []).map((t) => ({ tarea: t.label || labelK(t.k), pts: null, cuenta: "" }));
+  }
+  const corta = (t) => String(t || "").replace(/\s*\(.*$/, "").trim();
+  function enHoy(h) {
+    if (!ptOn()) return h;
+    const d = intentar(() => ptDatos(false), null); if (!d) return h;
+    const dias = []; for (let f = d.q.desde; f <= d.q.hasta; f = isoMenos(f, -1)) dias.push(f);
+    const porDia = {}; d.lista.forEach((x) => { porDia[x.fecha] = (porDia[x.fecha] || 0) + x.pts; });
+    const mx = Math.max(1, ...Object.values(porDia));
+    const barras = dias.map((f) => `<i class="${f === hoyISO() ? "h" : ""}${f > hoyISO() ? " fu" : ""}" style="height:${porDia[f] ? Math.max(8, Math.round(porDia[f] / mx * 100)) : 3}%" title="${esc(diaTxt(f))}: ${num1(porDia[f] || 0)}"></i>`).join("");
+    const grupos = []; d.lista.forEach((x) => { let g = grupos.find((y) => y.fecha === x.fecha && y.obraN === x.obraN); if (!g) grupos.push(g = { fecha: x.fecha, obraN: x.obraN, pts: 0, xs: [] }); g.pts += x.pts; g.xs.push(x); });
+    const ult = grupos.slice(0, 2).map((g) => { const ts = [].concat(...g.xs.map((x) => tareasDe(x).filter((t) => !t.todo).map((t) => corta(t.tarea)))).filter(Boolean); return `<button type="button" class="pt9-dia" data-pt191="abrir"><span><b>${esc(diaTxt(g.fecha))} · ${esc(g.obraN)}</b><small>${esc([...new Set(ts)].slice(0, 3).join(" · ") || "—")}</small></span><em>${!g.pts && g.xs.some((x) => !x.ok) ? '<i class="pt9-ac">a confirmar</i>' : num1(g.pts)}</em></button>`; }).join("");
+    const card = `<section class="pt9-card"><div class="pt9-et">TUS PUNTOS · QUINCENA ${esc(d.q.desde.slice(8, 10))} AL ${esc(d.q.hasta.slice(8, 10) + "/" + d.q.hasta.slice(5, 7))}</div><div class="pt9-big">${num1(d.total)} <span>pts</span></div>${d.hoy ? `<span class="pt9-hoy">+${num1(d.hoy)} hoy</span>` : ""}${d.tE ? `<span class="pt9-pe">${num1(d.tE)} a confirmar</span>` : ""}<div class="pt9-bars" aria-hidden="true">${barras}</div><div class="pt9-bx"><span>${esc(d.q.desde.slice(8, 10) + "/" + d.q.desde.slice(5, 7))}</span><span>${esc(d.q.hasta.slice(8, 10) + "/" + d.q.hasta.slice(5, 7))}</span></div>${ult ? `<div class="pt9-ult">${ult}</div>` : ""}<button type="button" class="pt9-ver" data-pt191="abrir">Ver de qué son ›</button></section>`;
+    return String(h).replace('<div class="cd-cu">', '<div class="cd-cu">' + card);
+  }
+  function ptListaHtml() {
+    const d = ptDatos(PT.prev);
+    const tabs = `<div class="subtabs g9-tabs" role="tablist"><button type="button" class="subtab${PT.prev ? "" : " activo"}" role="tab" aria-selected="${!PT.prev}" data-hdr="Puntos" data-pt191q="0">Esta quincena</button><button type="button" class="subtab${PT.prev ? " activo" : ""}" role="tab" aria-selected="${PT.prev}" data-hdr="Puntos" data-pt191q="1">La anterior</button></div>`;
+    if (!d) return tabs + '<div class="g9-nada">No se pudieron contar los puntos.</div>';
+    const O = new Map(); d.lista.forEach((x) => { const k = x.obraId || x.obraN; if (!O.has(k)) O.set(k, { k, n: x.obraN, pts: 0, pe: false, dias: new Set(), ts: new Set() }); const g = O.get(k); g.pts += x.pts; if (!x.ok) g.pe = true; g.dias.add(x.fecha); tareasDe(x).forEach((t) => t.tarea && !t.todo && g.ts.add(corta(t.tarea).toLowerCase())); });
+    const L = [...O.values()].sort((a, b) => b.pts - a.pts), mx = Math.max(1, ...L.map((g) => g.pts));
+    const diasCon = new Set(d.lista.map((x) => x.fecha)).size;
+    return `<div class="g9-cab"><h2>⭐ Mis puntos</h2><button type="button" class="v7-x g9-x" data-pt191="x" aria-label="Cerrar">✕</button></div>${tabs}
+<section class="pt9-card"><div class="pt9-et">${esc(d.q.rango || d.q.desde + " al " + d.q.hasta)} · ${diasCon} DÍA${diasCon === 1 ? "" : "S"} CON TAREA</div><div class="pt9-big">${num1(d.total)} <span>pts</span></div><div class="pt9-sub">${num1(d.tA)} aprobados${d.tE ? ` · <b class="pt9-am">${num1(d.tE)} a confirmar</b> (la oficina todavía no cerró la orden)` : ""}</div></section>
+${L.length ? `<div class="pt9-secc">POR OBRA</div>` + L.map((g) => `<button type="button" class="pt9-ob" data-pt191o="${esc(g.k)}"><span class="pt9-obh"><b>${esc(g.n)}</b><em>${!g.pts && g.pe ? '<i class="pt9-ac">a confirmar</i>' : num1(g.pts)}</em></span><small>${g.dias.size} día${g.dias.size === 1 ? "" : "s"}${g.ts.size ? " · " + esc([...g.ts].slice(0, 4).join(", ")) : ""}</small><span class="pt9-barra"><i style="width:${Math.max(3, Math.round(g.pts / mx * 100))}%"></i></span></button>`).join("") : `<div class="g9-nada">Todavía no hay puntos en esta quincena.</div>`}
+<button type="button" class="pt9-link" data-pt191="records">🔥 Mis récords ›</button>`;
+  }
+  function ptObraHtml() {
+    const d = ptDatos(PT.prev), xs = d ? d.lista.filter((x) => (x.obraId || x.obraN) === PT.obra) : [];
+    const tot = xs.reduce((s, x) => s + x.pts, 0), n = xs[0] ? xs[0].obraN : "";
+    const secc = xs.map((x) => `<section class="pt9-ot"><div class="pt9-et">${esc(diaTxt(x.fecha).toUpperCase())} · ${esc(x.numero)}</div>${tareasDe(x).map((t) => `<div class="pt9-ta"><span><b>${esc(t.tarea)}</b>${t.cuenta ? `<small>${esc(t.cuenta)}</small>` : ""}<i class="pt9-est ${x.ok ? "ok" : "pe"}">${x.ok ? "✓ aprobado" : "a confirmar"}</i></span><em>${t.pts == null ? "" : num1(t.pts)}</em></div>`).join("") || `<div class="pt9-ta"><span><b>${esc(x.numero)}</b></span><em>${num1(x.pts)}</em></div>`}</section>`).join("");
+    return `<div class="g9-cab g9-cab2"><div><button type="button" class="g9-volver" data-pt191="volver">‹ Mis puntos</button><h2>${esc(n)} · ${num1(tot)} pts</h2></div><button type="button" class="v7-x g9-x" data-pt191="x" aria-label="Cerrar">✕</button></div>${secc || '<div class="g9-nada">Nada en esta obra.</div>'}<button type="button" class="pt9-rec" data-pt191="reclamo">¿Te falta algo? Avisale a la oficina ›</button>`;
+  }
+  function pintarPt() {
+    let v = $("pt191Ov");
+    document.body.classList.toggle("g191-on", PT.abierta || GA.abierta);
+    if (!PT.abierta) { v && v.remove(); return; }
+    if (!v) { v = document.createElement("div"); v.id = "pt191Ov"; v.className = "g191-ov no-print"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Mis puntos"); document.body.appendChild(v); }
+    const h = PT.obra ? ptObraHtml() : ptListaHtml();
+    if (v.__h !== h) { const sc = v.__o === PT.obra ? v.scrollTop : 0; v.innerHTML = `<div class="g9-in">${h}</div>`; v.__h = h; v.__o = PT.obra; v.scrollTop = sc; }
+    setTimeout(() => intentar(() => window.__navN1 && window.__navN1.pintar()), 0);
+  }
+  function abrirPt() { if (!ptOn()) return false; if (GA.abierta) cerrarGa(); PT.abierta = true; PT.obra = ""; pintarPt(); return true; }
+  function cerrarPt() { PT.abierta = false; PT.obra = ""; pintarPt(); setTimeout(() => intentar(() => window.__navN1 && window.__navN1.pintar()), 0); }
+  document.addEventListener("click", (e) => {
+    const t = e.target; if (!t || !t.closest) return;
+    const nb = t.closest("#navN1 [data-n1]"); if (nb && PT.abierta && nb.dataset.n1 !== "puntos") { cerrarPt(); return; }
+    const b = t.closest("[data-pt191]");
+    if (b && b.dataset.pt191 === "abrir") { e.preventDefault(); e.stopPropagation(); abrirPt(); return; }
+    if (!t.closest("#pt191Ov")) return;
+    if (b) {
+      e.preventDefault(); const a = b.dataset.pt191;
+      if (a === "x") { if (PT.obra) { PT.obra = ""; pintarPt(); } else cerrarPt(); }
+      else if (a === "volver") { PT.obra = ""; pintarPt(); }
+      else if (a === "records") { cerrarPt(); intentar(() => window.__cuadrillaDia.ir("puntos")); }
+      else if (a === "reclamo") { const n = (ptDatos(PT.prev).lista.find((x) => (x.obraId || x.obraN) === PT.obra) || {}); cerrarPt(); intentar(() => window.__asistenteAbrir("Me parece que me faltan puntos en " + (n.obraN || "una obra") + (n.numero ? " (" + n.numero + ")" : "") + ": ")); }
+      return;
+    }
+    const q = t.closest("[data-pt191q]"); if (q) { e.preventDefault(); PT.prev = q.dataset.pt191q === "1"; PT.obra = ""; pintarPt(); return; }
+    const o = t.closest("[data-pt191o]"); if (o) { e.preventDefault(); PT.obra = o.dataset.pt191o; pintarPt(); const v = $("pt191Ov"); v && (v.scrollTop = 0); }
+  }, true);
+  window.__pt191 = { on: ptOn, abrir: abrirPt, cerrar: cerrarPt, abierta: () => PT.abierta, datos: ptDatos, tareasDe, enHoy, estado: () => ({ abierta: PT.abierta, prev: PT.prev, obra: PT.obra }) };
+  // la pestaña de la barra que está abierta como hoja (Galería o Puntos)
+  window.__nav191 = () => (GA.abierta ? "galeria" : PT.abierta ? "puntos" : "");
 
   window.__nom191 = { on: () => !off(), reconocer, tareaPara, planoDe, pedirNombre, cerrarHoja, galeria, abrirGaleria, exif, eligB, dsFn, pintarBar, bloqueTarea, fotosTarea, obraHtml, renombrar, puedeRenombrar, legajoHtml, sacarEnTarea, elegirNombre, stk, recientes,
     estado: () => ({ hoja: H ? { titulo: H.titulo, obraId: H.obraId } : null, stk: JSON.parse(JSON.stringify(STK)), gal: G.ctx ? { n: G.items.length, ok: G.items.filter((x) => x.ok).length, msg: G.msg } : null, lg: Object.assign({}, LG), bar: !!$("nmBar") }) };

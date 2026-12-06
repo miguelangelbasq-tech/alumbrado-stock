@@ -13,7 +13,8 @@ Módulo nombres191 (bandera __v191No = todo como la v190):
     la verificación v150 no marca fotos que faltan.
  6) Legajo › Fotos: Por columna · Por tarea · Por día (sin escribir la base); los nombres que no se reconocen, en naranja.
  7) Mis tareas: pasar de tarea con los nombres arriba entre ‹ › (en vez de los puntitos).
- 8) Cuadrilla: «Galería» en la barra en lugar de «Pañol» (y sin Pañol en el menú): un álbum por obra, por columna / tarea / día.
+ 8) Cuadrilla: barra Hoy · Cámara · Puntos · Galería · Perfil (sin Pañol ni en el menú; el Mapa queda en el menú). Galería: un álbum por obra,
+    por columna / tarea / día. Puntos: en el Inicio «Hoy» y en la barra, por obra y cada tarea con su cuenta (aprobado / a confirmar).
 Sin reglas nuevas.
 BASE_SHA = el ORIGINAL 190.
 Uso: python3 patch_v191.py ENTRADA.html SALIDA.html [--otra-base]"""
@@ -81,12 +82,19 @@ R('''if (Object.values(E(s)).filter((r) => r && r.k === o.dataset.k && l(r.num) 
 
 # ---------------------------------------------------------------- barra de la cuadrilla: «Galería» en lugar de «Pañol» (Ángel 06/12)
 R('''      ? ["hoy", "camara", "mapa", "panol", "perfil"]''',
-  '''      ? ["hoy", "camara", "mapa", window.__gal191 && window.__gal191.on() ? "galeria" : "panol", "perfil"]   // v191''')
+  '''      ? window.__gal191 && window.__gal191.on() ? ["hoy", "camara", window.__pt191 && window.__pt191.on() ? "puntos" : "mapa", "galeria", "perfil"] : ["hoy", "camara", "mapa", "panol", "perfil"]   // v191: sin Pañol, con Puntos y Galería''')
 R('''      panol: { t: "Pañol", i: "caja", ir: () => e.ir("stock"), on: (t) => t === "stock", ve: () => e.ve("stock") },''',
   '''      panol: { t: "Pañol", i: "caja", ir: () => e.ir("stock"), on: (t) => t === "stock", ve: () => e.ve("stock") },
-      galeria: { t: "Galería", i: "foto", ir: () => window.__gal191 && window.__gal191.abrir(), on: () => !!(window.__gal191 && window.__gal191.abierta()), ve: () => !!(window.__gal191 && window.__gal191.on()) },   // v191''')
-R('''              l = d.on(c, u);''', '''              l = window.__gal191 && window.__gal191.abierta() ? r === "galeria" : d.on(c, u);   // v191''')
-R('''ieReloj|navTab|fssAviso|uvPanel|edBanner|cdIns|sugCaja)$/,''', '''ieReloj|navTab|fssAviso|uvPanel|edBanner|cdIns|sugCaja|g191Ov)$/,''')
+      galeria: { t: "Galería", i: "foto", ir: () => window.__gal191 && window.__gal191.abrir(), on: () => !!(window.__gal191 && window.__gal191.abierta()), ve: () => !!(window.__gal191 && window.__gal191.on()) },   // v191
+      puntos: { t: "Puntos", i: "estrella", ir: () => window.__pt191 && window.__pt191.abrir(), on: () => !!(window.__pt191 && window.__pt191.abierta()), ve: () => !!(window.__pt191 && window.__pt191.on()) },   // v191''')
+R('''              l = d.on(c, u);''', '''              l = window.__nav191 && window.__nav191() ? r === window.__nav191() : d.on(c, u);   // v191: Galería / Puntos abiertas''')
+R('''ieReloj|navTab|fssAviso|uvPanel|edBanner|cdIns|sugCaja)$/,''', '''ieReloj|navTab|fssAviso|uvPanel|edBanner|cdIns|sugCaja|g191Ov|pt191Ov)$/,''')
+
+R('''      reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',''', '''      reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      estrella: '<path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6L12 16.6l-5 2.6.9-5.6-4-3.9 5.6-.8z"/>',   // v191: «Puntos» en la barra''')
+# ---------------------------------------------------------------- Inicio «Hoy» de la cuadrilla: los puntos arriba (Ángel 06/12)
+R('''      d = (Z[u.pant] || Z.hoy)();''', '''      d = (Z[u.pant] || Z.hoy)();
+      window.__pt191 && !window.__v191No && (u.pant || "hoy") === "hoy" && (d = window.__pt191.enHoy(d));   // v191''')
 
 # ---------------------------------------------------------------- módulo
 CSS = open(os.path.join(SRC, 'nombres191.css'), encoding='utf-8').read()

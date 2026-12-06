@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="ema-version" content="2026-12-06 20:06 · 53989d">
+<meta name="ema-version" content="2026-12-06 20:41 · b590de">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="relojitosAhorro">
 (function () {
@@ -11552,7 +11552,7 @@ html,body{
 <div class="header-divider"></div>
 <div class="header-text">
 <h1>Alumbrado Público</h1>
-<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-06 20:06 · 53989d</span></div>
+<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-06 20:41 · b590de</span></div>
 <p>Calculadora de materiales y gestión de cuadrillas · EMA Servicios</p>
 </div>
 </div>
@@ -146053,6 +146053,7 @@ ${filas}
       llave: '<path d="M14.5 4a5 5 0 0 0-4.6 6.9L4 16.8V20h3.2l5.9-5.9A5 5 0 1 0 14.5 4z"/>',
       perfil: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.9 3.9-6 7.5-6s6.7 2.1 7.5 6"/>',
       reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      estrella: '<path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6L12 16.6l-5 2.6.9-5.6-4-3.9 5.6-.8z"/>',   // v191: «Puntos» en la barra
       alerta: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/>',
       doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
       caja2: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
@@ -150115,6 +150116,7 @@ body.n1-on #avToast{
       },
       panol: { t: "Pañol", i: "caja", ir: () => e.ir("stock"), on: (t) => t === "stock", ve: () => e.ve("stock") },
       galeria: { t: "Galería", i: "foto", ir: () => window.__gal191 && window.__gal191.abrir(), on: () => !!(window.__gal191 && window.__gal191.abierta()), ve: () => !!(window.__gal191 && window.__gal191.on()) },   // v191
+      puntos: { t: "Puntos", i: "estrella", ir: () => window.__pt191 && window.__pt191.abrir(), on: () => !!(window.__pt191 && window.__pt191.abierta()), ve: () => !!(window.__pt191 && window.__pt191.on()) },   // v191
       hoy: {
         t: "Hoy",
         i: "hoy",
@@ -150165,7 +150167,7 @@ body.n1-on #avToast{
     };
   function k() {
     return e.esCrew()
-      ? ["hoy", "camara", "mapa", window.__gal191 && window.__gal191.on() ? "galeria" : "panol", "perfil"]   // v191
+      ? window.__gal191 && window.__gal191.on() ? ["hoy", "camara", window.__pt191 && window.__pt191.on() ? "puntos" : "mapa", "galeria", "perfil"] : ["hoy", "camara", "mapa", "panol", "perfil"]   // v191: sin Pañol, con Puntos y Galería
       : e.rol() === "panol"
         ? ["inicio", "reservas", "catalogo", "herr", "perfil"]
         : e.rol() === "direccion" && !window.__v155No
@@ -150255,7 +150257,7 @@ body.n1-on #avToast{
     return "";
   }
   const O =
-      /^(avToast|avisoApp|pmAviso|offAviso|ecToast|permToast|ieReloj|navTab|fssAviso|uvPanel|edBanner|cdIns|sugCaja|g191Ov)$/,
+      /^(avToast|avisoApp|pmAviso|offAviso|ecToast|permToast|ieReloj|navTab|fssAviso|uvPanel|edBanner|cdIns|sugCaja|g191Ov|pt191Ov)$/,
     x = (t) =>
       O.test(t.id || "") ||
       /^(status|alert)$/.test(t.getAttribute("role") || "") ||
@@ -150309,7 +150311,7 @@ body.n1-on #avToast{
         m
           .map((r) => {
             const d = v[r],
-              l = window.__gal191 && window.__gal191.abierta() ? r === "galeria" : d.on(c, u);   // v191
+              l = window.__nav191 && window.__nav191() ? r === window.__nav191() : d.on(c, u);   // v191: Galería / Puntos abiertas
             return `<button type="button" data-n1="${r}" class="${l ? "on" : ""}" aria-label="${d.t}"${l ? ' aria-current="page"' : ""}>${e.ic(d.i, l ? 1.9 : 1.6, "n1-ic")}<span class="n1-t">${d.t}</span></button>`;
           })
           .join("") +
@@ -160382,6 +160384,7 @@ body.cd-on #viewInicio:before{display:none !important}
     let d = "";
     try {
       d = (Z[u.pant] || Z.hoy)();
+      window.__pt191 && !window.__v191No && (u.pant || "hoy") === "hoy" && (d = window.__pt191.enHoy(d));   // v191
     } catch (c) {
       (console.error("[cuadrillaDia]", c), (d = `<div class="card">⚠ ${l(c.message)}</div>`));
     }
@@ -197650,6 +197653,44 @@ html.v191 #lgSubir .lg-subir-acc .ng-nota{display:none}
 body.g191-crew #menuLista .menu-item[data-vista="stock"],body.g191-crew #menuLista .menu-item[data-vista="stock"]+.menu-subs{display:none!important}
 @media print{.g191-ov{display:none!important}}
 body.g191-on #navN1{z-index:970}
+/* ⭐ puntos de la cuadrilla */
+.pt9-card{background:#fff;border-radius:22px;padding:16px;margin:0 0 12px;box-shadow:0 18px 44px -26px rgba(40,40,94,.45);border:1px solid rgba(40,40,94,.06)}
+.pt9-et{font:600 11.5px var(--mono,monospace);letter-spacing:.06em;color:var(--text-3,#6E7C93);text-transform:uppercase}
+.pt9-big{font:800 40px/1.1 var(--disp,var(--fuente,inherit));color:#0D1424;letter-spacing:-.02em;margin-top:4px}
+.pt9-big span{font-size:16px;color:var(--text-3,#6E7C93);font-weight:700}
+.pt9-hoy,.pt9-pe{display:inline-block;font:800 13px var(--fuente,inherit);border-radius:999px;padding:4px 10px;margin:6px 6px 0 0}
+.pt9-hoy{background:#e3f6e9;color:#1d7a3a}.pt9-pe{background:#fff4e0;color:#8a5200}
+.pt9-bars{display:flex;align-items:flex-end;height:60px;margin:14px 0 4px}
+.pt9-bars i{flex:1;margin:0 2px;background:#cfe3ee;border-radius:5px 5px 2px 2px;min-height:2px}
+.pt9-bars i.h{background:linear-gradient(180deg,#1E6F91,#28285E)}
+.pt9-bars i.fu{background:#eef2f6}
+.pt9-bx{display:flex;justify-content:space-between;font:500 11px var(--mono,monospace);color:var(--text-3,#6E7C93)}
+.pt9-ult{margin-top:10px;border-top:1px solid rgba(40,40,94,.08)}
+.pt9-dia{display:flex;align-items:center;width:100%;min-height:52px;margin:0;padding:10px 0;border:0;border-bottom:1px solid rgba(40,40,94,.06);background:none;box-shadow:none;text-align:left;color:#0D1424}
+.pt9-dia span{flex:1;min-width:0}.pt9-dia b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt9-dia small{display:block;color:var(--text-3,#6E7C93);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt9-dia em,.pt9-ob em,.pt9-ta em{font-style:normal;font-weight:800;font-size:16px;color:#0D1424;margin-left:10px;white-space:nowrap}
+.pt9-ver,.pt9-link{display:block;width:100%;min-height:44px;margin:8px 0 0;border:0;background:none;box-shadow:none;color:#28285E;font:800 14.5px var(--fuente,inherit);text-align:center}
+.pt9-sub{color:#475569;font-size:13.5px;margin-top:4px}.pt9-am{color:#8a5200}
+.pt9-secc{font:600 11.5px var(--mono,monospace);letter-spacing:.06em;color:var(--text-3,#6E7C93);margin:16px 4px 8px}
+.pt9-ob{display:block;width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid rgba(40,40,94,.08);border-radius:18px;background:#fff;box-shadow:none;text-align:left;color:#0D1424;min-height:44px}
+.pt9-obh{display:flex;justify-content:space-between;align-items:baseline}
+.pt9-obh b{font-size:15px;text-transform:uppercase}
+.pt9-ob small{display:block;color:var(--text-3,#6E7C93);font-size:12.5px;margin-top:2px}
+.pt9-barra{display:block;height:8px;border-radius:4px;background:#e6edf3;margin-top:8px;overflow:hidden}.pt9-barra i{display:block;height:100%;background:linear-gradient(90deg,#28285E,#1F5F86)}
+.pt9-ot{background:#fff;border-radius:18px;padding:12px 14px;margin:0 0 10px;border:1px solid rgba(40,40,94,.08)}
+.pt9-ta{display:flex;align-items:flex-start;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(40,40,94,.07)}
+.pt9-ot .pt9-et+.pt9-ta{border-top:0}
+.pt9-ta span{flex:1;min-width:0}.pt9-ta b{display:block;font-size:14.5px}.pt9-ta small{display:block;color:var(--text-3,#6E7C93);font-size:12.5px;margin-top:2px}
+.pt9-est{display:inline-block;font:800 11.5px var(--fuente,inherit);font-style:normal;border-radius:999px;padding:2px 8px;margin-top:4px}
+.pt9-est.ok{background:#e3f6e9;color:#1d7a3a}.pt9-est.pe{background:#fff4e0;color:#8a5200}
+.pt9-rec{display:block;width:100%;min-height:48px;margin:6px 0 0;border:1px dashed #1E6F91;border-radius:14px;background:none;box-shadow:none;color:#1E6F91;font:700 14px var(--fuente,inherit)}
+.cd-cu>.pt9-card{margin-top:0}
+#cdApp .pt9-dia{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:52px!important;margin:0!important;padding:10px 0!important;border:0!important;border-bottom:1px solid rgba(40,40,94,.06)!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left!important;font:inherit!important;color:#0D1424!important}
+#cdApp .pt9-dia span{flex:1 1 auto;min-width:0;display:block}
+#cdApp .pt9-dia em{flex:none}
+#cdApp .pt9-ver{display:block!important;width:100%!important;min-height:44px!important;margin:6px 0 0!important;border:0!important;background:none!important;box-shadow:none!important;color:#28285E!important;font:800 14.5px var(--fuente,inherit)!important;text-align:center!important;padding:0!important}
+.pt9-ac{font-style:normal;font-size:12px;font-weight:800;color:#8a5200;background:#fff4e0;border-radius:999px;padding:3px 8px}
 </style>
 <script id="nombres191">
 (function () {
@@ -198343,23 +198384,24 @@ ${L.length ? `<div class="g9-grilla">${tarj}</div>` : `<div class="g9-nada">${GA
   }
   function pintarGa() {
     let v = $("g191Ov");
-    if (!GA.abierta) { v && v.remove(); document.body.classList.remove("g191-on"); return; }
+    if (!GA.abierta) { v && v.remove(); document.body.classList.toggle("g191-on", !!(window.__pt191 && window.__pt191.abierta())); return; }
     if (!v) { v = document.createElement("div"); v.id = "g191Ov"; v.className = "g191-ov no-print"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Galería"); document.body.appendChild(v); }
     document.body.classList.add("g191-on");
     const foco = document.activeElement && document.activeElement.id === "g9Q", pos = foco ? document.activeElement.selectionStart : 0;
     const h = GA.obra ? albumHtml(GA.obra) : listaHtml();
     if (v.__h !== h) { const sc = v.__obra === GA.obra ? v.scrollTop : 0; v.innerHTML = `<div class="g9-in">${h}</div>`; v.__h = h; v.__obra = GA.obra; v.scrollTop = sc; }
     if (foco) { const q = $("g9Q"); if (q) { q.focus(); intentar(() => q.setSelectionRange(pos, pos)); } }
-    intentar(() => window.__navN1 && window.__navN1.pintar());
+    setTimeout(() => intentar(() => window.__navN1 && window.__navN1.pintar()), 0);
   }
   function abrirGa(obraId) {
     if (!galOn()) return false;
+    if (typeof PT != "undefined" && PT.abierta) cerrarPt();
     GA.abierta = true; GA.obra = obraId ? String(obraId) : "";
     if (GA.obra) cargarAlbum(GA.obra);
     pintarGa(); const v = $("g191Ov"); v && (v.scrollTop = 0);
     return true;
   }
-  function cerrarGa() { GA.abierta = false; GA.obra = ""; pintarGa(); intentar(() => window.__navN1 && window.__navN1.pintar()); }
+  function cerrarGa() { GA.abierta = false; GA.obra = ""; pintarGa(); setTimeout(() => intentar(() => window.__navN1 && window.__navN1.pintar()), 0); }
   document.addEventListener("click", (e) => {
     const t = e.target; if (!t || !t.closest) return;
     // otra pestaña de la barra: se cierra la galería
@@ -198383,6 +198425,103 @@ ${L.length ? `<div class="g9-grilla">${tarj}</div>` : `<div class="g9-nada">${GA
   setInterval(() => { intentar(() => document.body.classList.toggle("g191-crew", galOn())); }, 1500);
   intentar(() => document.body.classList.toggle("g191-crew", galOn()));
   window.__gal191 = { on: galOn, abrir: abrirGa, cerrar: cerrarGa, abierta: () => GA.abierta, albumes, fotosAlbum, cargarAlbum, estado: () => ({ abierta: GA.abierta, obra: GA.obra, tab: GA.tab, q: GA.q, cache: Object.keys(GA.cache) }) };
+
+  // ==================================================================================== ⭐ Puntos de la cuadrilla (Ángel 06/12: «que salga el tema de los puntos… y cada tarea… en la pantalla de inicio y en la barra»)
+  // Lo mismo que cuenta Producción (__quincenas.calcular: lo aprobado) + lo de sus órdenes sin cerrar (puntosDeOrden, «a confirmar»);
+  // cada tarea con su cuenta (__auditPuntos.explicarOrden, el texto «yo»). Sin plata. Solo lee lo que hay en memoria.
+  const PT = { abierta: false, prev: false, obra: "", cache: null };
+  const ptOn = () => !off() && esCrew() && !!window.__quincenas;
+  const num1 = (n) => { const t = Math.round((+n || 0) * 10) / 10; return intentar(() => window.fmt(t, Number.isInteger(t) ? 0 : 1), String(t).replace(".", ",")); };
+  const isoMenos = (iso, d) => { const D = new Date(iso + "T12:00:00"); D.setDate(D.getDate() - d); return intentar(() => window.fechaAISO(D), D.toISOString().slice(0, 10)); };
+  const diaTxt = (f) => { const hoy = hoyISO(); if (f === hoy) return "Hoy"; if (f === isoMenos(hoy, 1)) return "Ayer"; const D = new Date(f + "T12:00:00"); return ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"][D.getDay()] + " " + f.slice(8, 10) + "/" + f.slice(5, 7); };
+  const miClave = () => nk(yo().personaClave || per());
+  const esMiaOt = (o) => { const c = miClave(); return !!o && (arr(o.personalNombres).some((x) => nk(x) === c) || arr(o.personal).some((x) => nk(typeof x == "string" ? x : x && x.nombre) === nk(per()))); };
+  function ptDatos(prev) {
+    const Q = window.__quincenas; if (!Q) return null;
+    let q = Q.qInfo(Q.qDe(hoyISO())); if (prev) q = Q.qInfo(Q.qDe(isoMenos(q.desde, 1)));
+    const firma = q.key + "|" + ots().length + "|" + ots().reduce((s, o) => s + ((o && o.cierre && o.cierre.cerradoTs) || 0) + Object.keys(obj(obj(o && o.campo).marcas)).length, 0);
+    if (PT.cache && PT.cache.firma === firma && Date.now() - PT.cache.t < 15000) return PT.cache.d;
+    const yoN = nk(per());
+    const pe = intentar(() => arr(Q.calcular(q.desde, q.hasta).personas).find((x) => nk(x.nombre) === yoN), null) || { ordenes: [] };
+    const apr = arr(pe.ordenes).map((x) => ({ numero: x.numero || "", fecha: String(x.fecha || ""), plaza: x.plaza || "", pts: +x.pts || 0, ok: true }));
+    const yaN = new Set(apr.map((x) => x.numero));
+    const esp = ots().filter((o) => o && esMiaOt(o) && o.estado !== "Anulada" && !(o.cierre && o.cierre.cerradoTs) && String(o.fecha || "") >= q.desde && String(o.fecha || "") <= q.hasta && String(o.fecha || "") <= hoyISO() && !yaN.has(o.numero))
+      .map((o) => { const m = intentar(() => window.puntosDeOrden(o), null); const f = m ? arr(m.porPersona).find((b) => nk(b.nombre) === yoN) : null; return { numero: o.numero || "", fecha: String(o.fecha || ""), plaza: o.plazaNombre || "", pts: (f && +f.pts) || 0, ok: false }; });
+    const lista = apr.concat(esp).map((x) => { const o = ots().find((y) => y && y.numero === x.numero) || null; return Object.assign(x, { o, obraId: o ? String(o.plazaId || "") : "", obraN: (o && nomObra(obraDe(o.plazaId) || o)) || String(x.plaza || "").toUpperCase() || "Sin obra" }); }).sort((a, b) => b.fecha.localeCompare(a.fecha));
+    const tA = apr.reduce((s, x) => s + x.pts, 0), tE = esp.reduce((s, x) => s + x.pts, 0);
+    const d = { q, lista, tA, tE, total: tA + tE, hoy: lista.filter((x) => x.fecha === hoyISO()).reduce((s, x) => s + x.pts, 0) };
+    PT.cache = { firma, t: Date.now(), d };
+    return d;
+  }
+  function tareasDe(x) {
+    if (!x.o) return [];
+    const e = intentar(() => window.__auditPuntos.explicarOrden(x.o.id, { persona: per() }), null);
+    const det = e && e.suyos ? arr(e.suyos.detalle) : [];
+    if (det.length) return det.map((t) => { const tt = String(t.tarea || ""); const todo = /^toda la orden$/i.test(tt); return { tarea: todo ? "Puntos de la orden (puestos por la oficina)" : CAP(tt), pts: +t.pts || 0, cuenta: String(t.yo || t.como || "").replace(/^[^:]*:\s*/, ""), todo }; });
+    return intentar(() => arr(window.__mtAPI.tareas(x.o)), []).map((t) => ({ tarea: t.label || labelK(t.k), pts: null, cuenta: "" }));
+  }
+  const corta = (t) => String(t || "").replace(/\s*\(.*$/, "").trim();
+  function enHoy(h) {
+    if (!ptOn()) return h;
+    const d = intentar(() => ptDatos(false), null); if (!d) return h;
+    const dias = []; for (let f = d.q.desde; f <= d.q.hasta; f = isoMenos(f, -1)) dias.push(f);
+    const porDia = {}; d.lista.forEach((x) => { porDia[x.fecha] = (porDia[x.fecha] || 0) + x.pts; });
+    const mx = Math.max(1, ...Object.values(porDia));
+    const barras = dias.map((f) => `<i class="${f === hoyISO() ? "h" : ""}${f > hoyISO() ? " fu" : ""}" style="height:${porDia[f] ? Math.max(8, Math.round(porDia[f] / mx * 100)) : 3}%" title="${esc(diaTxt(f))}: ${num1(porDia[f] || 0)}"></i>`).join("");
+    const grupos = []; d.lista.forEach((x) => { let g = grupos.find((y) => y.fecha === x.fecha && y.obraN === x.obraN); if (!g) grupos.push(g = { fecha: x.fecha, obraN: x.obraN, pts: 0, xs: [] }); g.pts += x.pts; g.xs.push(x); });
+    const ult = grupos.slice(0, 2).map((g) => { const ts = [].concat(...g.xs.map((x) => tareasDe(x).filter((t) => !t.todo).map((t) => corta(t.tarea)))).filter(Boolean); return `<button type="button" class="pt9-dia" data-pt191="abrir"><span><b>${esc(diaTxt(g.fecha))} · ${esc(g.obraN)}</b><small>${esc([...new Set(ts)].slice(0, 3).join(" · ") || "—")}</small></span><em>${!g.pts && g.xs.some((x) => !x.ok) ? '<i class="pt9-ac">a confirmar</i>' : num1(g.pts)}</em></button>`; }).join("");
+    const card = `<section class="pt9-card"><div class="pt9-et">TUS PUNTOS · QUINCENA ${esc(d.q.desde.slice(8, 10))} AL ${esc(d.q.hasta.slice(8, 10) + "/" + d.q.hasta.slice(5, 7))}</div><div class="pt9-big">${num1(d.total)} <span>pts</span></div>${d.hoy ? `<span class="pt9-hoy">+${num1(d.hoy)} hoy</span>` : ""}${d.tE ? `<span class="pt9-pe">${num1(d.tE)} a confirmar</span>` : ""}<div class="pt9-bars" aria-hidden="true">${barras}</div><div class="pt9-bx"><span>${esc(d.q.desde.slice(8, 10) + "/" + d.q.desde.slice(5, 7))}</span><span>${esc(d.q.hasta.slice(8, 10) + "/" + d.q.hasta.slice(5, 7))}</span></div>${ult ? `<div class="pt9-ult">${ult}</div>` : ""}<button type="button" class="pt9-ver" data-pt191="abrir">Ver de qué son ›</button></section>`;
+    return String(h).replace('<div class="cd-cu">', '<div class="cd-cu">' + card);
+  }
+  function ptListaHtml() {
+    const d = ptDatos(PT.prev);
+    const tabs = `<div class="subtabs g9-tabs" role="tablist"><button type="button" class="subtab${PT.prev ? "" : " activo"}" role="tab" aria-selected="${!PT.prev}" data-hdr="Puntos" data-pt191q="0">Esta quincena</button><button type="button" class="subtab${PT.prev ? " activo" : ""}" role="tab" aria-selected="${PT.prev}" data-hdr="Puntos" data-pt191q="1">La anterior</button></div>`;
+    if (!d) return tabs + '<div class="g9-nada">No se pudieron contar los puntos.</div>';
+    const O = new Map(); d.lista.forEach((x) => { const k = x.obraId || x.obraN; if (!O.has(k)) O.set(k, { k, n: x.obraN, pts: 0, pe: false, dias: new Set(), ts: new Set() }); const g = O.get(k); g.pts += x.pts; if (!x.ok) g.pe = true; g.dias.add(x.fecha); tareasDe(x).forEach((t) => t.tarea && !t.todo && g.ts.add(corta(t.tarea).toLowerCase())); });
+    const L = [...O.values()].sort((a, b) => b.pts - a.pts), mx = Math.max(1, ...L.map((g) => g.pts));
+    const diasCon = new Set(d.lista.map((x) => x.fecha)).size;
+    return `<div class="g9-cab"><h2>⭐ Mis puntos</h2><button type="button" class="v7-x g9-x" data-pt191="x" aria-label="Cerrar">✕</button></div>${tabs}
+<section class="pt9-card"><div class="pt9-et">${esc(d.q.rango || d.q.desde + " al " + d.q.hasta)} · ${diasCon} DÍA${diasCon === 1 ? "" : "S"} CON TAREA</div><div class="pt9-big">${num1(d.total)} <span>pts</span></div><div class="pt9-sub">${num1(d.tA)} aprobados${d.tE ? ` · <b class="pt9-am">${num1(d.tE)} a confirmar</b> (la oficina todavía no cerró la orden)` : ""}</div></section>
+${L.length ? `<div class="pt9-secc">POR OBRA</div>` + L.map((g) => `<button type="button" class="pt9-ob" data-pt191o="${esc(g.k)}"><span class="pt9-obh"><b>${esc(g.n)}</b><em>${!g.pts && g.pe ? '<i class="pt9-ac">a confirmar</i>' : num1(g.pts)}</em></span><small>${g.dias.size} día${g.dias.size === 1 ? "" : "s"}${g.ts.size ? " · " + esc([...g.ts].slice(0, 4).join(", ")) : ""}</small><span class="pt9-barra"><i style="width:${Math.max(3, Math.round(g.pts / mx * 100))}%"></i></span></button>`).join("") : `<div class="g9-nada">Todavía no hay puntos en esta quincena.</div>`}
+<button type="button" class="pt9-link" data-pt191="records">🔥 Mis récords ›</button>`;
+  }
+  function ptObraHtml() {
+    const d = ptDatos(PT.prev), xs = d ? d.lista.filter((x) => (x.obraId || x.obraN) === PT.obra) : [];
+    const tot = xs.reduce((s, x) => s + x.pts, 0), n = xs[0] ? xs[0].obraN : "";
+    const secc = xs.map((x) => `<section class="pt9-ot"><div class="pt9-et">${esc(diaTxt(x.fecha).toUpperCase())} · ${esc(x.numero)}</div>${tareasDe(x).map((t) => `<div class="pt9-ta"><span><b>${esc(t.tarea)}</b>${t.cuenta ? `<small>${esc(t.cuenta)}</small>` : ""}<i class="pt9-est ${x.ok ? "ok" : "pe"}">${x.ok ? "✓ aprobado" : "a confirmar"}</i></span><em>${t.pts == null ? "" : num1(t.pts)}</em></div>`).join("") || `<div class="pt9-ta"><span><b>${esc(x.numero)}</b></span><em>${num1(x.pts)}</em></div>`}</section>`).join("");
+    return `<div class="g9-cab g9-cab2"><div><button type="button" class="g9-volver" data-pt191="volver">‹ Mis puntos</button><h2>${esc(n)} · ${num1(tot)} pts</h2></div><button type="button" class="v7-x g9-x" data-pt191="x" aria-label="Cerrar">✕</button></div>${secc || '<div class="g9-nada">Nada en esta obra.</div>'}<button type="button" class="pt9-rec" data-pt191="reclamo">¿Te falta algo? Avisale a la oficina ›</button>`;
+  }
+  function pintarPt() {
+    let v = $("pt191Ov");
+    document.body.classList.toggle("g191-on", PT.abierta || GA.abierta);
+    if (!PT.abierta) { v && v.remove(); return; }
+    if (!v) { v = document.createElement("div"); v.id = "pt191Ov"; v.className = "g191-ov no-print"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Mis puntos"); document.body.appendChild(v); }
+    const h = PT.obra ? ptObraHtml() : ptListaHtml();
+    if (v.__h !== h) { const sc = v.__o === PT.obra ? v.scrollTop : 0; v.innerHTML = `<div class="g9-in">${h}</div>`; v.__h = h; v.__o = PT.obra; v.scrollTop = sc; }
+    setTimeout(() => intentar(() => window.__navN1 && window.__navN1.pintar()), 0);
+  }
+  function abrirPt() { if (!ptOn()) return false; if (GA.abierta) cerrarGa(); PT.abierta = true; PT.obra = ""; pintarPt(); return true; }
+  function cerrarPt() { PT.abierta = false; PT.obra = ""; pintarPt(); setTimeout(() => intentar(() => window.__navN1 && window.__navN1.pintar()), 0); }
+  document.addEventListener("click", (e) => {
+    const t = e.target; if (!t || !t.closest) return;
+    const nb = t.closest("#navN1 [data-n1]"); if (nb && PT.abierta && nb.dataset.n1 !== "puntos") { cerrarPt(); return; }
+    const b = t.closest("[data-pt191]");
+    if (b && b.dataset.pt191 === "abrir") { e.preventDefault(); e.stopPropagation(); abrirPt(); return; }
+    if (!t.closest("#pt191Ov")) return;
+    if (b) {
+      e.preventDefault(); const a = b.dataset.pt191;
+      if (a === "x") { if (PT.obra) { PT.obra = ""; pintarPt(); } else cerrarPt(); }
+      else if (a === "volver") { PT.obra = ""; pintarPt(); }
+      else if (a === "records") { cerrarPt(); intentar(() => window.__cuadrillaDia.ir("puntos")); }
+      else if (a === "reclamo") { const n = (ptDatos(PT.prev).lista.find((x) => (x.obraId || x.obraN) === PT.obra) || {}); cerrarPt(); intentar(() => window.__asistenteAbrir("Me parece que me faltan puntos en " + (n.obraN || "una obra") + (n.numero ? " (" + n.numero + ")" : "") + ": ")); }
+      return;
+    }
+    const q = t.closest("[data-pt191q]"); if (q) { e.preventDefault(); PT.prev = q.dataset.pt191q === "1"; PT.obra = ""; pintarPt(); return; }
+    const o = t.closest("[data-pt191o]"); if (o) { e.preventDefault(); PT.obra = o.dataset.pt191o; pintarPt(); const v = $("pt191Ov"); v && (v.scrollTop = 0); }
+  }, true);
+  window.__pt191 = { on: ptOn, abrir: abrirPt, cerrar: cerrarPt, abierta: () => PT.abierta, datos: ptDatos, tareasDe, enHoy, estado: () => ({ abierta: PT.abierta, prev: PT.prev, obra: PT.obra }) };
+  // la pestaña de la barra que está abierta como hoja (Galería o Puntos)
+  window.__nav191 = () => (GA.abierta ? "galeria" : PT.abierta ? "puntos" : "");
 
   window.__nom191 = { on: () => !off(), reconocer, tareaPara, planoDe, pedirNombre, cerrarHoja, galeria, abrirGaleria, exif, eligB, dsFn, pintarBar, bloqueTarea, fotosTarea, obraHtml, renombrar, puedeRenombrar, legajoHtml, sacarEnTarea, elegirNombre, stk, recientes,
     estado: () => ({ hoja: H ? { titulo: H.titulo, obraId: H.obraId } : null, stk: JSON.parse(JSON.stringify(STK)), gal: G.ctx ? { n: G.items.length, ok: G.items.filter((x) => x.ok).length, msg: G.msg } : null, lg: Object.assign({}, LG), bar: !!$("nmBar") }) };
