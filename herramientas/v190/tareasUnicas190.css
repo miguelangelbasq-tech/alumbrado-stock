@@ -1,0 +1,78 @@
+/* v190 · una sola tarea de cada cosa: retiradas, «🔁 Tareas repetidas», elegir en 3 toques, «¿Ya existe?», «📋 Como esta, pero…» */
+#otActividades .ot-tarea.v190-ret{display:none !important}
+#otActividades .ot-fase.v190-fvac{display:none !important}
+#otActividades .ot-tarea.v190-vieja{border-color:var(--amber,#FF9F0A);background:#fff8ec}
+.v190-hint{margin:6px 0 0;padding:6px 10px;border-radius:12px;background:#fff4e5;color:#7a4b00;font-size:13px;line-height:1.35}
+/* elegir en 3 toques */
+.v190-pk{margin:8px 0 12px;padding:12px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid var(--border,rgba(40,40,94,.1))}
+.v190-pk-cab{display:flex;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+.v190-pk-cab b{font-size:15px;color:var(--navy,#28285E);margin:0 10px 0 0}
+.v190-pk-cab span{font-size:12.5px;color:var(--text-3,#6E7C93);margin:0 auto 0 0}
+.v190-pk-lista{background:none;border:0;color:#1E6F91;font-weight:700;font-size:13px;min-height:44px;padding:0 4px;cursor:pointer;width:auto;margin:0}
+.v190-pk-fila{display:flex;flex-wrap:wrap;margin:2px 0 4px}
+.v190-pk-fila>*{margin:0 6px 6px 0}
+.v190-pk-c{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--border,rgba(40,40,94,.14));background:#fff;color:var(--text,#0D1424);font:600 13.5px/1.2 inherit;cursor:pointer;width:auto}
+.v190-pk-c.on{background:var(--grad-accion,linear-gradient(135deg,#28285E,#1F5F86));color:#fff;border-color:transparent}
+.v190-pk-c.tiene:not(.on){border-color:#1E6F91;color:#1E6F91}
+.v190-pk-n{display:inline-block;min-width:18px;padding:1px 6px;border-radius:999px;background:rgba(40,40,94,.08);font:700 11px/1.4 var(--mono,monospace);margin-left:4px}
+.v190-pk-c.on .v190-pk-n{background:rgba(255,255,255,.2)}
+.v190-pk-vs{flex-direction:column}
+.v190-pk-v{display:block;width:100%;max-width:560px;min-height:44px;text-align:left;padding:9px 14px;border-radius:14px;border:1px solid var(--border,rgba(40,40,94,.14));background:#fff;color:var(--text,#0D1424);font:600 14px/1.3 inherit;cursor:pointer;box-sizing:border-box}
+.v190-pk-v small{display:block;font-weight:500;font-size:12px;color:var(--text-3,#6E7C93);margin-top:2px}
+.v190-pk-v.on{border-color:#1E6F91;background:#eaf5fa}
+.v190-pk-p{display:block;width:100%;font:700 11px/1.4 var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3,#6E7C93);margin:4px 0 4px !important}
+.v190-pk-msg{font-size:13px;color:#1E6F91;min-height:1em}
+/* Producción */
+#tablaBaremo:not(.v190-ver) tr.v190-retrow{display:none}
+#tablaBaremo tr.v190-retrow input,#tablaBaremo tr.v190-retrow button{pointer-events:none;opacity:.55}
+#tablaBaremo tr.v190-retrow td{color:var(--text-3,#6E7C93)}
+.v190-retb{background:none;border:0;padding:0;margin:0 10px 0 0;font:inherit;font-weight:800;color:inherit;cursor:pointer;min-height:44px;width:auto}
+.v190-reth{font-size:12px;font-weight:500;opacity:.8}
+.v190-ahora{color:#1E6F91 !important}
+.v190-cop{padding:4px 9px !important;font-size:12px !important;margin:0 4px 0 0 !important;width:auto !important;min-height:32px}
+.v190-top{display:flex;flex-wrap:wrap;align-items:center;margin:10px 0}
+.v190-top>*{margin:0 8px 8px 0;width:auto}
+.v190-voz{min-height:48px;padding:10px 20px;font-size:15px}
+.v190-repb{min-height:44px}
+.v190-n{display:inline-block;min-width:20px;padding:1px 7px;border-radius:999px;background:var(--amber,#FF9F0A);color:#fff;font:700 12px/1.5 var(--mono,monospace);margin-left:4px}
+.v190-ajs{margin:4px 0 10px;padding:10px 12px;border-radius:16px;background:#f3f8fb;border:1px solid rgba(30,111,145,.18)}
+.v190-st{font-weight:800;font-size:13.5px;color:var(--navy,#28285E);margin:10px 0 6px}
+.v190-ajs .v190-st{margin-top:0}
+.v190-aj{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(40,40,94,.08);font-size:13.5px}
+.v190-aj:first-of-type{border-top:0}
+.v190-aj>div{flex:1 1 240px;margin:0 8px 4px 0}
+.v190-aj small{display:block;color:var(--text-3,#6E7C93);font-size:12px;margin-top:2px}
+.v190-aj button{width:auto;min-height:44px;margin:0}
+/* hojas */
+.v190-ov .v7-caja{max-width:680px}
+.v190-g{margin:0 0 12px;padding:10px 12px;border-radius:16px;background:#fff;border:1px solid var(--border,rgba(40,40,94,.1))}
+.v190-gt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(40,40,94,.07)}
+.v190-gt:first-child{border-top:0}
+.v190-gt>div:first-child{flex:1 1 220px;margin:0 8px 4px 0;font-size:14px}
+.v190-gt small{display:block;color:var(--text-3,#6E7C93);font-size:12px;margin-top:2px}
+.v190-gb{display:flex;flex-wrap:wrap}
+.v190-gb>*{margin:0 6px 4px 0;width:auto;min-height:44px}
+.v190-et{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(30,111,145,.1);color:#1E6F91}
+.v190-nr{width:auto;min-height:44px;margin:4px 0 0}
+.v190-vacio,.v190-nota{font-size:13.5px;color:var(--text-soft,#475569);line-height:1.45;padding:6px 0}
+.v190-conf p{font-size:14.5px;line-height:1.45;margin:0 0 8px}
+.v190-cl{display:flex;align-items:flex-start;padding:8px 0;cursor:pointer;min-height:44px}
+.v190-cl input{width:22px;height:22px;margin:2px 10px 0 0;flex:none}
+.v190-cl small{display:block;color:var(--text-3,#6E7C93);font-size:12px}
+.v190-l{display:block;font-size:12.5px;font-weight:700;color:var(--text-soft,#475569);margin:10px 0 4px}
+.v190-l input{display:block;width:100%;box-sizing:border-box;min-height:44px;font-size:16px;margin:4px 0 0}
+.v190-bs{display:flex;flex-wrap:wrap;margin:12px 0 0}
+.v190-bs>*{margin:0 8px 8px 0;width:auto;min-height:44px}
+.v190-msg{font-size:13.5px;min-height:1em;margin-top:6px}
+.v190-cb{font-size:14px;margin:8px 0}
+.v190-cb span{margin-right:8px}
+/* calculadora */
+.v190-ya{grid-column:1/-1}
+.v190-ya:empty{display:none}
+.v190-ya-t{font-weight:700;font-size:13.5px;color:#7a4b00;margin:0 0 4px}
+.v190-ya-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:6px 10px;margin:0 0 6px;border-radius:12px;background:#fff8ec;border:1px solid rgba(255,159,10,.35)}
+.v190-ya-f>div:first-child{flex:1 1 200px;margin:0 8px 4px 0;font-size:14px}
+.v190-ya-f small{display:block;color:var(--text-3,#6E7C93);font-size:12px}
+.v190-ya-ok{padding:8px 12px;border-radius:12px;background:#e8f7ee;color:#14532d;font-size:14px}
+.v190-otra{width:auto;min-height:44px;margin:0}
+@media (max-width:640px){.v190-pk{padding:10px}.v190-pk-c{font-size:13px;padding:8px 12px}}
