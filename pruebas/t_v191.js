@@ -262,8 +262,10 @@ function jpegExif(fecha, lat, lng) {
   if (SOLO(5)) {
     const A = await sesion('juan', { v165: false, v166: false }, true); const p = A.page;
     await p.evaluate(() => window.mostrarVista('mistareas')); await p.waitForTimeout(2500);
-    const t0 = await p.evaluate(() => { const t = document.querySelector('#mtApp .mt-tarea[data-k="zanjeo"]') || document.querySelector('#mtApp .mt-tarea[data-k]'); return t ? { k: t.dataset.k, cab: (t.querySelector('.nm-tf-cab') || {}).textContent || '', ay: !!t.querySelector('details.nm-ay summary') } : null; });
-    c(t0 && /sin fotos/.test(t0.cab) && !/falta/.test(t0.cab) && t0.ay, 'la tarea sin fotos dice «sin fotos todavía» (sin mínimo) y las ideas van en «📘 … (no obliga)» · ' + JSON.stringify(t0));
+    await p.evaluate(() => { const b = document.querySelector('#mtApp .mt-tarea [data-mtcir].nm-tn-c') && [...document.querySelectorAll('#mtApp .mt-tarea.mtc-on .nm-tn-c')].find((x) => /Zanj/.test(x.textContent)); b && b.click(); }); await p.waitForTimeout(600);
+    const t0 = await p.evaluate(() => { const t = document.querySelector('#mtApp .mt-tarea[data-k="zanjeo"]') || document.querySelector('#mtApp .mt-tarea[data-k]'); return t ? { k: t.dataset.k, cab: (t.querySelector('.nm-tf-cab') || {}).textContent || '', ay: !!t.querySelector('.nm-ideas'), viejo: !!t.querySelector('details.nm-ay'), sacar: (t.querySelector('[data-nm191="sacar"]') || {}).textContent || '', gal: !!t.querySelector('.nm-gal[data-nm191="galeria"]'), h: Math.round(((t.querySelector('[data-nm191="sacar"]') || { getBoundingClientRect: () => ({}) }).getBoundingClientRect().height) || 0) } : null; });
+    c(t0 && /sin fotos/.test(t0.cab) && !/falta/.test(t0.cab) && t0.ay && !t0.viejo, 'la tarea sin fotos dice «sin fotos» (sin mínimo) y las ideas van en una línea «💡 Ideas» · ' + JSON.stringify(t0));
+    c(t0 && /Sacar fotos/.test(t0.sacar) && t0.gal && t0.h >= 44, 'diseño A: «📷 Sacar fotos» grande y 🖼 al lado');
     await foto(p, '5_tarea', '#mtApp .mt-tarea.mtc-on .nm-tf');
     const r = await p.evaluate(() => { const o = ordenesTrabajo.find((x) => x.id === 'ot165'); const ts = window.__mtAPI.tareas(o); const ex = ts.find((x) => x.k === 'excavacion'); const z = ts.find((x) => x.k === 'zanjeo'); return [window.mtFotosFaltan(o, z, {}, []), window.mtFotosFaltan(o, ex, {}, [])]; });
     c(r[0] === 0, 'con 0 fotos no pide nada: sin mínimo (mtFotosFaltan = 0)');
@@ -274,6 +276,8 @@ function jpegExif(fecha, lat, lng) {
     c(r2 === 0, 'con 1 foto (cualquiera, con el nombre que sea) no pide más');
     const cab = await p.evaluate(() => (document.querySelector('#mtApp .mt-tarea[data-k="zanjeo"] .nm-tf-cab') || {}).textContent || '');
     c(/1 foto/.test(cab), 'la tarea dice «1 foto» · ' + cab);
+    const tira = await p.evaluate(() => [...document.querySelectorAll('#mtApp .mt-tarea[data-k="zanjeo"] .nm-tira figure figcaption')].map((x) => x.textContent));
+    c(tira.indexOf('Zanja frente') >= 0, 'la foto aparece en la tira con su nombre · ' + JSON.stringify(tira));
     // «📷 Sacar» abre la hoja del nombre y después la cámara
     await p.evaluate(() => { const b = document.querySelector('#mtApp .mt-tarea[data-k="zanjeo"] [data-nm191="sacar"]'); b && b.click(); });
     const hs = await A.esperar(() => !!document.getElementById('nmIn'), null, 5000);
@@ -286,6 +290,54 @@ function jpegExif(fecha, lat, lng) {
     c(ok, 'la foto «Cinta de peligro» queda en la tarea de la zanja');
     c(errsJs(A).length === 0, 'sin errores' + (errsJs(A).length ? ': ' + errsJs(A).slice(0, 2).join(' | ') : ''));
     await A.ctx.close();
+  }
+  // ================================================================= 8) pasar de tarea con los nombres + ‹ ›, Galería y la barra sin Pañol
+  if (SOLO(8)) {
+    const A = await sesion('juan', { v165: false, v166: false }, true); const p = A.page;
+    const nav = await p.evaluate(() => [...document.querySelectorAll('#navN1 [data-n1]')].map((b) => b.dataset.n1));
+    c(nav.indexOf('panol') < 0 && nav.indexOf('galeria') >= 0, 'la barra de la cuadrilla: sin Pañol, con Galería · ' + nav.join(','));
+    const menu = await p.evaluate(() => { const m = document.querySelector('#menuLista .menu-item[data-vista="stock"]'); return m ? getComputedStyle(m).display : 'none'; });
+    c(menu === 'none', 'el menú no muestra el Pañol');
+    await p.evaluate(() => window.mostrarVista('mistareas')); await p.waitForTimeout(2500);
+    const f0 = await p.evaluate(() => { const t = document.querySelector('#mtApp .mt-tarea.mtc-on'); if (!t) return null; const ch = [...t.querySelectorAll('.nm-tn .nm-tn-c')]; return { n: ch.length, on: ch.findIndex((x) => x.classList.contains('on')), txt: ch.map((x) => x.textContent.trim()), k: t.dataset.k, cnt: (t.querySelector('.nm-tn-cnt') || {}).textContent || '', dots: !!t.querySelector('.mtc-dots'), arr: t.querySelectorAll('.mtc-arr').length }; });
+    c(f0 && f0.n >= 2 && f0.on >= 0 && !f0.dots && f0.arr === 2 && /TAREA \d+ DE \d+/.test(f0.cnt), 'arriba los nombres de las tareas con ‹ › · ' + JSON.stringify(f0));
+    await foto(p, '8_tareas', '#mtApp .mt-tarea.mtc-on');
+    await toque(p, '#mtApp .mt-tarea.mtc-on .mtc-arr[data-mtc="1"]'); await p.waitForTimeout(1200);
+    const f1 = await p.evaluate(() => { const t = document.querySelector('#mtApp .mt-tarea.mtc-on'); const ch = [...t.querySelectorAll('.nm-tn .nm-tn-c')]; const f = t.querySelector('.nm-tn'), c = t.querySelector('.nm-tn-c.on'); const r = f.getBoundingClientRect(), q = c.getBoundingClientRect(); return { k: t.dataset.k, on: ch.findIndex((x) => x.classList.contains('on')), visible: q.left >= r.left - 1 && q.right <= r.right + 1, d: [f.scrollLeft, f.clientWidth, c.offsetLeft, c.offsetWidth, f.dataset.nmc, f.dataset.nmtn, Math.round(q.left), Math.round(r.left)], sc: document.documentElement.scrollWidth <= innerWidth + 1 }; });
+    c(f1.k !== f0.k && f1.on === f0.on + 1 && f1.visible && f1.sc, '› pasa a la siguiente y su nombre queda a la vista · ' + JSON.stringify(f1));
+    await p.evaluate(() => { const t = document.querySelector('#mtApp .mt-tarea.mtc-on'); t.querySelector('.nm-tn-c[data-mtcir="0"]').click(); }); await p.waitForTimeout(600);
+    const k2 = await p.evaluate(() => document.querySelector('#mtApp .mt-tarea.mtc-on').dataset.k);
+    c(k2 === f0.k, 'tocar un nombre va directo a esa tarea');
+    // Galería
+    await toque(p, '#navN1 [data-n1="galeria"]');
+    const g = await A.esperar(() => !!document.querySelector('#g191Ov .g9-alb'), null, 8000);
+    const gl = await p.evaluate(() => ({ alb: [...document.querySelectorAll('#g191Ov .g9-alb .g9-nom')].map((x) => x.textContent), hoy: !!document.querySelector('#g191Ov .g9-alb .g9-hoy'), bar: document.body.classList.contains('n1-on'), on: !!document.querySelector('#navN1 [data-n1="galeria"].on'), hoyOn: !!document.querySelector('#navN1 [data-n1="hoy"].on'), sc: document.documentElement.scrollWidth <= innerWidth + 1 }));
+    c(g && gl.alb.length >= 1 && gl.hoy && gl.bar && gl.on && !gl.hoyOn && gl.sc, 'Galería: un álbum por obra, la de hoy con «HOY», la barra a la vista con Galería marcada · ' + JSON.stringify(gl));
+    await foto(p, '8_galeria');
+    await p.evaluate(() => document.querySelector('#g191Ov .g9-alb').click());
+    const al = await A.esperar(() => !!document.querySelector('#g191Ov .g9-tabs') && !document.querySelector('#g191Ov .g9-nada'), null, 10000);
+    const ad = await p.evaluate(() => ({ tit: (document.querySelector('#g191Ov .g9-cab2 h2') || {}).textContent, gr: [...document.querySelectorAll('#g191Ov .g9-grc b')].map((x) => x.textContent), n: document.querySelectorAll('#g191Ov .g9-f').length }));
+    c(al && ad.n >= 1, 'adentro del álbum, las fotos por columna · ' + JSON.stringify(ad));
+    await foto(p, '8_album');
+    await p.evaluate(() => document.querySelector('#g191Ov [data-g191t="dia"]').click()); await p.waitForTimeout(400);
+    const dia = await p.evaluate(() => [...document.querySelectorAll('#g191Ov .g9-grc b')].map((x) => x.textContent));
+    c(dia.length >= 1, 'Por día · ' + JSON.stringify(dia));
+    await p.evaluate(() => document.querySelector('#g191Ov .g9-f').click());
+    const vis = await A.esperar(() => window.emaGaleria && window.emaGaleria.abierta(), null, 5000);
+    c(vis, 'tocar una foto la abre grande');
+    await p.evaluate(() => window.emaGaleria.cerrar()); await p.waitForTimeout(300);
+    await p.goBack().catch(() => { }); await p.waitForTimeout(500);
+    const atras = await p.evaluate(() => ({ ov: !!document.getElementById('g191Ov'), lista: !!document.querySelector('#g191Ov .g9-busca') }));
+    c(atras.ov && atras.lista, '«atrás» vuelve de la obra a la lista de álbumes · ' + JSON.stringify(atras));
+    await toque(p, '#navN1 [data-n1="hoy"]'); await p.waitForTimeout(500);
+    c(!(await p.evaluate(() => !!document.getElementById('g191Ov'))), 'tocar «Hoy» cierra la galería');
+    c(errsJs(A).length === 0, 'sin errores' + (errsJs(A).length ? ': ' + errsJs(A).slice(0, 2).join(' | ') : ''));
+    await A.ctx.close();
+    // la oficina sigue con su barra y el pañol
+    const B = await sesion('admin', {}, true); const q = B.page;
+    const nb = await q.evaluate(() => [...document.querySelectorAll('#navN1 [data-n1]')].map((b) => b.dataset.n1));
+    c(nb.indexOf('panol') >= 0 && nb.indexOf('galeria') < 0, 'la oficina sigue con Pañol · ' + nb.join(','));
+    await B.ctx.close();
   }
   // ================================================================= 6) legajo ordenado
   if (SOLO(6)) {

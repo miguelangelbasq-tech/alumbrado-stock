@@ -9,9 +9,11 @@ Módulo nombres191 (bandera __v191No = todo como la v190):
  2) __nom191.reconocer(texto, obra): «col 4», «c4», «T1 C1 Col 4»… → el nombre del plano; nada inventado.
  3) «✎ Nombre» en el visor → __moverFoto.mover (v152).
  4) «🖼 Galería»: fotos ya sacadas con la marca de siempre (fecha y lugar del EXIF si los tiene) por guardarFotoObra.
- 5) Cada tarea pide al menos 1 foto (Mis tareas y Modo obra); la lista de antes es «📘 Qué conviene sacar (ayuda, no obliga)»;
-    la verificación v150 ya no marca «menos fotos que columnas», sí «sin ninguna foto».
+ 5) Fotos de cada tarea sin mínimo ni máximo, diseño A (tira + «📷 Sacar fotos» + 🖼 + «💡 Ideas»); lo de antes queda escondido;
+    la verificación v150 no marca fotos que faltan.
  6) Legajo › Fotos: Por columna · Por tarea · Por día (sin escribir la base); los nombres que no se reconocen, en naranja.
+ 7) Mis tareas: pasar de tarea con los nombres arriba entre ‹ › (en vez de los puntitos).
+ 8) Cuadrilla: «Galería» en la barra en lugar de «Pañol» (y sin Pañol en el menú): un álbum por obra, por columna / tarea / día.
 Sin reglas nuevas.
 BASE_SHA = el ORIGINAL 190.
 Uso: python3 patch_v191.py ENTRADA.html SALIDA.html [--otra-base]"""
@@ -76,6 +78,15 @@ R('''(Gt(e) &&''', '''(Gt(e) && !(window.__nom191 && !window.__v191No) &&''')
 R('''return q && !q.borrada && (q.k === e || q.k === st(e));''', '''return q && !q.borrada && (q.k === e || q.k === st(e) || (!window.__v191No && q.kx === e));''')
 R('''if (Object.values(E(s)).filter((r) => r && r.k === o.dataset.k && l(r.num) === l(a.dataset.fln)).length >= 4) {''',
   '''if (Object.values(E(s)).filter((r) => r && r.k === o.dataset.k && l(r.num) === l(a.dataset.fln)).length >= (window.__equipoMaxFotos || 4)) {''')
+
+# ---------------------------------------------------------------- barra de la cuadrilla: «Galería» en lugar de «Pañol» (Ángel 06/12)
+R('''      ? ["hoy", "camara", "mapa", "panol", "perfil"]''',
+  '''      ? ["hoy", "camara", "mapa", window.__gal191 && window.__gal191.on() ? "galeria" : "panol", "perfil"]   // v191''')
+R('''      panol: { t: "Pañol", i: "caja", ir: () => e.ir("stock"), on: (t) => t === "stock", ve: () => e.ve("stock") },''',
+  '''      panol: { t: "Pañol", i: "caja", ir: () => e.ir("stock"), on: (t) => t === "stock", ve: () => e.ve("stock") },
+      galeria: { t: "Galería", i: "foto", ir: () => window.__gal191 && window.__gal191.abrir(), on: () => !!(window.__gal191 && window.__gal191.abierta()), ve: () => !!(window.__gal191 && window.__gal191.on()) },   // v191''')
+R('''              l = d.on(c, u);''', '''              l = window.__gal191 && window.__gal191.abierta() ? r === "galeria" : d.on(c, u);   // v191''')
+R('''ieReloj|navTab|fssAviso|uvPanel|edBanner|cdIns|sugCaja)$/,''', '''ieReloj|navTab|fssAviso|uvPanel|edBanner|cdIns|sugCaja|g191Ov)$/,''')
 
 # ---------------------------------------------------------------- módulo
 CSS = open(os.path.join(SRC, 'nombres191.css'), encoding='utf-8').read()
