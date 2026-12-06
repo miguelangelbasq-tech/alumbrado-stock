@@ -116,7 +116,7 @@
     return { k: kPref || "", unidad: false };
   }
   const labelDe = (o, k) => intentar(() => ((window.__mtAPI.tareas(o) || []).find((x) => x.k === k) || {}).label, "") || labelK(k);
-  function labelK(k) { return intentar(() => (arr(ACTIVIDADES_CATALOGO).find((a) => a && a.id === k) || {}).label, "") || intentar(() => (arr(window.ACTIVIDADES_CATALOGO).find((a) => a && a.id === k) || {}).label, "") || k; }
+  function labelK(k) { return intentar(() => (arr(ACTIVIDADES_CATALOGO).find((a) => a && a.id === k) || {}).label, "") || intentar(() => (arr(window.ACTIVIDADES_CATALOGO).find((a) => a && a.id === k) || {}).label, "") || intentar(() => (arr(window.DICC_TAREAS).find((a) => a && a.id === k) || {}).label, "") || (/^[a-z0-9_]+$/.test(String(k || "")) ? String(k).replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()) : k); }
 
   // ==================================================================================== la hoja «Nombre de la foto»
   let H = null;   // {titulo, valor, obraId, ot, k, boton, alUsar, porColumna}
@@ -514,16 +514,16 @@ ${pend ? `<button type="button" class="btn-primary ng-ok" data-ng="agregar"${G.c
     if (off() || !obra) return null;
     LG.obra = String(obra.id);
     const lista = planoDe(obra.id);
-    const tabs = `<div class="subtabs nm-lgt" role="tablist">${[["col", "Por columna"], ["tarea", "Por tarea"], ["dia", "Por día"]].map((x) => `<button type="button" class="subtab${LG.tab === x[0] ? " activo" : ""}" role="tab" aria-selected="${LG.tab === x[0]}" data-nmlg="${x[0]}">${x[1]}</button>`).join("")}</div>`;
+    const tabs = `<div class="subtabs nm-lgt" role="tablist">${[["col", "Por columna"], ["tarea", "Por tarea"], ["dia", "Por día"]].map((x) => `<button type="button" class="subtab${LG.tab === x[0] ? " activo" : ""}" role="tab" aria-selected="${LG.tab === x[0]}" data-hdr="Obras" data-nmlg="${x[0]}">${x[1]}</button>`).join("")}</div>`;
     if (!fotos.length) return tabs + '<div class="ng-nota">Todavía no hay fotos de esta obra.</div>';
     const grupos = new Map(), malos = [];
     fotos.forEach((f) => {
       let g;
-      if (LG.tab === "tarea") { const t = f.tarea || (f.k ? labelK(f.k) : "") || "Sin tarea"; g = { key: "k|" + nk(t), tit: t, orden: t === "Sin tarea" ? 1e9 : 0, det: f.num || catTxt(f.cat) }; }
+      if (LG.tab === "tarea") { const t0 = f.tarea || (f.k ? labelK(f.k) : "") || "Sin tarea"; const t = /^[a-z0-9_]+$/.test(t0) ? labelK(t0) : t0; g = { key: "k|" + nk(t), tit: t, orden: t === "Sin tarea" ? 1e9 : 0, det: f.num || catTxt(f.cat) }; }
       else if (LG.tab === "dia") { const d = String(f.fecha || "").slice(0, 10) || "sin fecha"; g = { key: "d|" + d, tit: d === "sin fecha" ? "Sin fecha" : fechaCorta(d), orden: -(Date.parse(d) || 0), det: f.num || catTxt(f.cat) }; }
       else { g = grupoDe(f, obra.id, lista); if (g.malo) malos.push(f); }
       if (!grupos.has(g.key)) grupos.set(g.key, { key: g.key, tit: g.tit, orden: g.orden, fotos: [] });
-      const tt = f.tarea && f.tarea !== f.k ? f.tarea : f.k ? labelK(f.k) : "";
+      const tt0 = f.tarea && f.tarea !== f.k ? f.tarea : f.k ? labelK(f.k) : ""; const tt = /^[a-z0-9_]+$/.test(tt0) ? labelK(tt0) : tt0;
       grupos.get(g.key).fotos.push({ f, det: g.det, malo: !!g.malo, tt, cap: g.det || (LG.tab === "col" ? String(tt).split(/\s[·(\-–]/)[0] : "") || f.num || catTxt(f.cat) });
     });
     const L = [...grupos.values()].sort((a, b) => a.orden - b.orden || String(a.tit).localeCompare(String(b.tit), "es", { numeric: true }));
