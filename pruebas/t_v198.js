@@ -90,6 +90,8 @@ function datos198() {
     c(h && h.filas === esp.n && h.filas > 30 && /Obra civil/.test(h.txt) && /Excavación de pozos/.test(h.txt), 'las tareas por rubro con sus puntos (' + (h && h.filas) + ' tareas) · ' + (h ? (h.txt.match(/Excavación de pozos[^A-Z]{0,30}/) || [''])[0] : ''));
     const ret = await p.evaluate(() => window.__imp198.filas().some((f) => f.k === 'acometida' || f.k === 'tablero'));
     c(!ret, 'sin las tareas retiradas (las viejas que ya no se usan)');
+    const fant = await p.evaluate(() => { const b = window.baremoActual(); b.propia_borrada = { un: 'unidad', pts: 2 }; const f = window.__imp198.filas(); delete b.propia_borrada; return f.some((x) => /propia_/.test(x.k + x.label)); });
+    c(!fant, 'una tarea propia borrada (que quedó en el baremo) no sale con su nombre interno');
     c(h && !/\$/.test(h.txt), 'sin plata ($)');
     if (process.env.CAP) { require('fs').mkdirSync(process.env.CAP, { recursive: true }); await p.screenshot({ path: process.env.CAP + '/v198_imprimir' + (cel ? '_cel' : '') + '.png' }); }
     c(errsJs(A).length === 0, 'sin errores (imprimir)');

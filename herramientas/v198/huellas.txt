@@ -1,3 +1,4 @@
-ORIGINAL 198 10ad86cbbd335238292f407ed9b4abaa84e7d0a165cae1aa0e985f40d08b5a83
-index 198 cae48b8e7c1559d5010f8facbf58c7d16250b41004030664c07342eec305024d
-sello 2026-12-07 11:58 · ed16f5
+ORIGINAL 198 25f03517aa4b2054ade424eba072e674bbb0544f5b2c5c92556457ae8fe12d42
+index 198 4eec9348b342a1856e4216786862ba1023a7c93c8187a38813c52e973fce398f
+sello 2026-12-07 12:17 · b08bb3
+(rearmada: la impresión no muestra tareas propias borradas que quedaron en el baremo)

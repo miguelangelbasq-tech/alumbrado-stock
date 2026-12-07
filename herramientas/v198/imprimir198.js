@@ -17,9 +17,9 @@
       const b = B[k] || {}; if (b.pts == null && !label) return;
       out.push({ k, label: label || b.label || k, un: b.un || "unidad", pts: num(b.pts), fase: faseDe(k) });
     };
+    // solo las del catálogo (lo mismo que muestra la pantalla): una tarea propia borrada puede quedar en el baremo con su id
     cat.forEach((t) => add(t.id, t.label));
-    Object.keys(B).forEach((k) => add(k, B[k] && B[k].label));
-    return out.filter((f) => f.fase !== "Tareas viejas");
+    return out.filter((f) => !/^Tareas viejas/.test(f.fase));
   }
   function html() {
     const F = filas(), orden = (typeof FASES_TAREA !== "undefined" ? FASES_TAREA : []).slice();

@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="ema-version" content="2026-12-07 11:58 · ed16f5">
+<meta name="ema-version" content="2026-12-07 12:17 · b08bb3">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="relojitosAhorro">
 (function () {
@@ -11552,7 +11552,7 @@ html,body{
 <div class="header-divider"></div>
 <div class="header-text">
 <h1>Alumbrado Público</h1>
-<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-07 11:58 · ed16f5</span></div>
+<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-07 12:17 · b08bb3</span></div>
 <p>Calculadora de materiales y gestión de cuadrillas · EMA Servicios</p>
 </div>
 </div>
@@ -199993,9 +199993,9 @@ if (window.__v198No) document.documentElement.classList.add("v198no");
       const b = B[k] || {}; if (b.pts == null && !label) return;
       out.push({ k, label: label || b.label || k, un: b.un || "unidad", pts: num(b.pts), fase: faseDe(k) });
     };
+    // solo las del catálogo (lo mismo que muestra la pantalla): una tarea propia borrada puede quedar en el baremo con su id
     cat.forEach((t) => add(t.id, t.label));
-    Object.keys(B).forEach((k) => add(k, B[k] && B[k].label));
-    return out.filter((f) => f.fase !== "Tareas viejas");
+    return out.filter((f) => !/^Tareas viejas/.test(f.fase));
   }
   function html() {
     const F = filas(), orden = (typeof FASES_TAREA !== "undefined" ? FASES_TAREA : []).slice();
