@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v201 — 07/12/2026 · 📅 Día a día del equipo (en GitHub en la rama, sin publicar; sello `2026-12-07 14:57 · 1f74f5`)
+## v201 — 07/12/2026 · 📅 Día a día del equipo (publicada en GitHub; sello `2026-12-07 14:57 · 1f74f5`)
 **Pedido (Ángel, 07/12):** «ideas para seguir muy bien el tema de lo que hace cada uno, los puntos, para llevar exactamente el día a día» → «me gustan todas las ideas, hacelas todas».
 **Cambios (módulo `dia201` + `dia201Css`, bandera `__v201No`; `herramientas/v201/patch_v201.py` sobre el ORIGINAL 200):** todo de memoria, sin lecturas nuevas.
 - **📅 Día a día del equipo** (menú, Administración y Oficina; Dirección mira sin «Cerrar»): hoja `#dd201Ov` con 4 pestañas.
