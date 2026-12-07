@@ -16,7 +16,7 @@ Autor: Miguel Ángel Díaz © 2026
 
 **Huellas:** ORIGINAL `3907419df173b552827802e57828d29612d885c120b5654eee16e2f2c7506475` · index `1786df9dc434294ce87444d1ebd45089acc18759c0f0ad54bf0e5297cc87f7d9` · sello `2026-12-07 13:12 · 204a9c`.
 
-**Pruebas:** `t_v199` 26/26 en PC y celu; PRUEBAS_VIEJAS
+**Pruebas:** `t_v199` 26/26 en PC y celu; `t_v138` 68/68 · 69/69, `t_v140` 39/39 · 41/41, `t_v191` 112/112 · 112/112, `t_v137` 62/62 · 63/63, `t_v168` 83/83 · 83/83, `t_circuito` 16/16 · 16/16 (PC · celu); con la v199 prendida `t_v138` 68/68, `t_v140` 39/39, `t_v191` 112/112.
 
 ## v198 — 07/12/2026 · Los puntos por las tareas, no por las horas · imprimir «Cuánto vale cada tarea»
 **Pedidos (Ángel, 07/12):** «cuando cierro las OT me tira el horario y me descuenta… que sea solo por tareas por ahora… los chicos llegan al mismo tiempo pero no cargan bien… tiene que valer las tareas que hicieron; seguimos midiendo la velocidad» · «necesito imprimir cuánto vale cada tarea».
