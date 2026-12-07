@@ -1,0 +1,30 @@
+.rm9-box{margin:0 0 14px;padding:12px;border:1px solid rgba(40,40,94,.12);border-radius:16px;background:rgba(255,255,255,.7)}
+.rm9-t{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.rm9-t b{font:800 15px var(--disp,inherit)}
+.rm9-link{background:none;border:0;color:#1E6F91;font-weight:700;font-size:13px;padding:8px 4px;min-height:44px;cursor:pointer}
+.rm9-tira{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:8px}
+.rm9-c,.rm9-r{display:flex;align-items:center;text-align:left;background:#fff;border:1px solid rgba(40,40,94,.12);border-radius:14px;padding:6px;min-height:64px;cursor:pointer;width:100%;color:inherit;font:inherit}
+.rm9-c:active,.rm9-r:active{transform:scale(.98)}
+.rm9-img,.rm9-rimg{flex:none;width:52px;height:52px;border-radius:10px;object-fit:cover;margin-right:8px;background:#EAF2F7}
+.rm9-rimg{width:64px;height:64px}
+.rm9-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;line-height:1;color:#28285E;background:#EAF2F7}
+.rm9-tile small{font-size:10.5px;margin-top:3px;color:#475569;font-weight:700}
+.rm9-tx{display:flex;flex-direction:column;min-width:0}
+.rm9-tx b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm9-tx small{font-size:12px;color:#475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm9-pr{color:#0D1424!important;font-family:"JetBrains Mono",monospace;font-weight:700}
+.rm9-pr i{font-style:normal;font-family:inherit;font-weight:500;color:#6E7C93}
+.rm9-nada{margin:0;font-size:13px;color:#6E7C93}
+.rm9-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-gap:8px}
+.rm9-filtro{margin:6px 0;padding:6px 10px;border-radius:12px;background:#fff;font-size:13px}
+.rm9-mas{text-align:center;margin:16px 0 30px}
+.rm9-mas .btn-ghost{width:auto;min-height:44px}
+.rm9-det{padding:0 2px 30px}
+.rm9-dato{font-size:13.5px;color:#475569;margin:4px 0 10px}
+.rm9-pag{position:relative}
+.rm9-pag .rm9-tile{width:100%;height:100%}
+.rm9-tw{overflow-x:auto;margin:12px 0}
+.rm9-tw table{width:100%;font-size:13px}
+.rm9-tw tr.rm9-on td{background:#FFF4D6;font-weight:700}
+@media (max-width:640px){.rm9-tira{grid-template-columns:1fr}.rm9-lista{grid-template-columns:1fr}}
+@media print{.rm9-box{display:none!important}}

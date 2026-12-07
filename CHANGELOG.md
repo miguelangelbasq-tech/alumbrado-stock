@@ -2,6 +2,22 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v199 — 07/12/2026 · Remitos y facturas a la vista · Galería para la oficina
+**Pedido (Ángel, 07/12):** «cuando ponemos los precios con escanear con la foto… tiene que quedar registrado esa factura, la foto o el PDF… cuando entrás al material y te sale el precio, ver el remito, los últimos, así como la galería… que te lleve a la galería, al álbum… para oficina no está la galería, también tiene que estar, así como hicimos para cuadrillas, con los álbumes».
+
+**Qué pasaba:** la foto o el PDF del remito cargado con la IA ya se guardaba (v138), pero solo se veía desde «📜 Remitos cargados»: no quedaba atado al material ni tenía miniatura. «➕ Cargar solo lo que falta» con solo precios no guardaba la foto nueva. La Galería con álbumes (v191) era solo de la cuadrilla.
+
+**Cambios (módulo `remitos199`; `herramientas/v199/patch_v199.py` sobre el ORIGINAL 198):**
+- Cada remito o factura cargado con la IA (entrada, «💲 Solo precios», completar) guarda la miniatura de cada página (en el adjunto y en el resumen) y los códigos del pañol que trae (`adjuntos.remitoRes.codigos`, `minis`). Completar con solo precios ahora también guarda la foto.
+- Ficha del material: «🧾 Remitos y facturas» con los últimos 4 (miniatura, proveedor, N°, fecha y el precio de ESE material); tocar uno abre la Galería en ese remito, con el renglón marcado; «Ver en la Galería ›».
+- Galería para Administración, Oficina, Pañol y Dirección (menú «🖼 Galería», debajo de Cámara): el álbum «🧾 Remitos y facturas» (por mes / por proveedor, buscador, cada remito con sus páginas, la tabla y «Ver como hoja / imprimir») y un álbum por obra como la cuadrilla. La cuadrilla sigue igual.
+- Lee los resúmenes de a 6 meses («Ver meses anteriores») y, desde la ficha, una consulta por código. Los remitos de antes sin resumen salen igual desde las entradas del pañol con foto. No borra nada. Sin reglas nuevas. Bandera `__v199No`.
+- Incluye el arreglo del imprimir de la v198 (las tareas propias borradas ya no salen).
+
+**Huellas:** ORIGINAL `3907419df173b552827802e57828d29612d885c120b5654eee16e2f2c7506475` · index `1786df9dc434294ce87444d1ebd45089acc18759c0f0ad54bf0e5297cc87f7d9` · sello `2026-12-07 13:12 · 204a9c`.
+
+**Pruebas:** `t_v199` 26/26 en PC y celu; PRUEBAS_VIEJAS
+
 ## v198 — 07/12/2026 · Los puntos por las tareas, no por las horas · imprimir «Cuánto vale cada tarea»
 **Pedidos (Ángel, 07/12):** «cuando cierro las OT me tira el horario y me descuenta… que sea solo por tareas por ahora… los chicos llegan al mismo tiempo pero no cargan bien… tiene que valer las tareas que hicieron; seguimos midiendo la velocidad» · «necesito imprimir cuánto vale cada tarea».
 
