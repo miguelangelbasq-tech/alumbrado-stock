@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v195 — 07/12/2026 · Puntos por quincena por sector
+## v195 — 07/12/2026 (publicada en GitHub) · Puntos por quincena por sector
 **Pedido (Ángel, 07/12):** «en producción de personal solo necesito saber la quincena de la gente de alumbrado o agregamos un filtro: civil, alumbrado, oficina, y saber sus quincenas».
 
 **Cambios (módulo `qz195`, `window.__qz195`; `herramientas/v195/patch_v195.py` sobre el ORIGINAL 194):**
