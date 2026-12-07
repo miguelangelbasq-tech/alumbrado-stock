@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v194 — 06/12/2026 (sin publicar) · 👥 Repartir la obra (la orden por persona)
+## v194 — 06/12/2026 (publicada en GitHub con la v192 y la v193) · 👥 Repartir la obra (la orden por persona)
 **Pedido (Ángel, 06/12):** «buscar una forma de crear las órdenes de trabajo más fáciles… que cada uno pueda tener su tarea… la inspección… se tienen que repartir todas las cosas de la inspección entre todos… armar columnas, el tablero, acometida, vínculos… por cada uno o por cada cuadrilla… luego tienen la opción de ayudarse». Eligió la propuesta «Repartir la obra» («vamos con esa»).
 
 **Cambios (módulo `reparto194`, `window.__rp194`; `herramientas/v194/patch_v194.py` sobre el ORIGINAL 193):**
@@ -22,7 +22,7 @@ Sin reglas nuevas. Apagado con `__v194No` (las pruebas viejas lo ponen salvo `v1
 
 **Huellas:** ORIGINAL `6c818f5cfa2a084434f46b872245ede4f1d9a83b3730df6f0d8c338430e2ecae` · index `288433ea10816dc4d3d1ac30994a6812755083b7c08a4fba4e1d2a32e19cc35d` · sello `2026-12-06 22:35 · b1e4e3`.
 
-## v193 — 06/12/2026 (sin publicar) · 🤝 Ayudar a un compañero
+## v193 — 06/12/2026 (publicada con la v194) · 🤝 Ayudar a un compañero
 **Pedido (Ángel, 06/12):** «se puede ayudar aunque no termines… tiene que haber un botón de ayudar… al inicio de sus tareas» y «la ayuda la acepta el compañero, el que tiene la tarea… En caso de que no tenga el celular… lo pueda aceptar alguien más como yo o cualquiera de la oficina, con una notificación… cada vez que piden ayuda».
 
 **Cambios (módulo `ayuda193`, `window.__ay193`; `herramientas/v193/patch_v193.py` sobre el ORIGINAL 192):**
@@ -45,7 +45,7 @@ Apagado con `__v193No` (las pruebas viejas lo ponen salvo `v193:true` o `V193=1`
 
 **Huellas:** ORIGINAL `c43fb988d15f7b94bf69dae00c84710343b5d12986e9bd6033caca72f69d2beb` · index `e8ad54d5a2771338916a283a5b5ee294620f82fb2ffcf046e875af9ebfb7f45a` · sello `2026-12-06 21:58 · 5370e6`.
 
-## v192 — 06/12/2026 (sin publicar) · La orden sugerida solo con la gente de Alumbrado
+## v192 — 06/12/2026 (publicada con la v194) · La orden sugerida solo con la gente de Alumbrado
 **Pedido (Ángel, 06/12):** «solo hacemos tareas para la gente de alumbrado… te dice "mañana no tiene tareas las personas de ilícitos", y no».
 
 **Cambio:** desde la v179 «de obra» era Alumbrado, Civil e Ilícitos; ahora **Alumbrado y Civil** (Civil = el equipo civil de Alumbrado: pozos, hormigón, zanja). Ilícitos (como Contratista, Oficina, Dirección y Pañol) ya no entra en la orden sugerida, en «👷 Gente sin tarea» (Inicio, aviso de las 17:00, cartel al emitir), en lo que lee el asistente ni en el informe semanal. A mano se lo puede seguir poniendo en una orden. Personal del equipo lo dice. `herramientas/v192/patch_v192.py` sobre el ORIGINAL 191 (2 reemplazos en `sectores179`), bandera `__v192No`. Sin reglas nuevas.
