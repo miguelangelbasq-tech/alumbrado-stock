@@ -69,6 +69,7 @@ function datos() {
       await p.reload(); await p.waitForTimeout(2500); await ir(p);
       c((await tabs(p)).find((x) => x.on).k === 'alumbrado', 'al volver a entrar sigue en Alumbrado');
       await p.evaluate(() => document.querySelector('#prodPanelQuincena [data-qz="cerrar"]').click());
+      if (await p.waitForSelector('#dd201Q', { timeout: 2500 }).catch(() => null)) await p.click('#dd201Q [data-ddq2="si"]');   // v201: el repaso antes de cerrar
       await esperar(p, () => /cerrada/.test((document.querySelector('#prodPanelQuincena .qz-msg') || {}).textContent || ''), null, 40);
       const db = await p.evaluate(() => JSON.parse(localStorage.getItem('stub.db') || '{}'));
       const cq = Object.values(db.cierresQuincena || {}).sort((a, b) => (b.cerradoTs || 0) - (a.cerradoTs || 0))[0] || {};

@@ -2,6 +2,22 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v201 — 07/12/2026 · 📅 Día a día del equipo (en GitHub en la rama, sin publicar; sello `2026-12-07 14:57 · 1f74f5`)
+**Pedido (Ángel, 07/12):** «ideas para seguir muy bien el tema de lo que hace cada uno, los puntos, para llevar exactamente el día a día» → «me gustan todas las ideas, hacelas todas».
+**Cambios (módulo `dia201` + `dia201Css`, bandera `__v201No`; `herramientas/v201/patch_v201.py` sobre el ORIGINAL 200):** todo de memoria, sin lecturas nuevas.
+- **📅 Día a día del equipo** (menú, Administración y Oficina; Dirección mira sin «Cerrar»): hoja `#dd201Ov` con 4 pestañas.
+  - **👷 Personas** (día por día con ‹ ›): con orden / ausentes (con el motivo) / sin tarea / con huecos / confirmaron / dicen que falta; cada persona con sus obras, de qué hora a qué hora, «hasta las 14 (horario)», «se sumó para ayudar», y los puntos del día (`≈` si la orden no se cerró: salen de lo que mandó la cuadrilla, con la misma cuenta de `puntosDeOrden`). Al tocarla, la **línea de tiempo**: salió, seguridad, llegó, empezó, cada columna lista con sus minutos, fotos, mandó, «no se hizo» con el porqué, dejó lo suyo para ayudar, hizo de más, confirmó.
+  - **Huecos**: más de 90 min sin mandar nada en horario (a confirmar), «no es para descontar, es para preguntar».
+  - **🤝 Ayudas, cambios y de más** del día, juntos.
+  - **⭐ Sin cerrar**: los puntos que esperan el cierre (órdenes de días anteriores o ya mandadas), por persona, con «Cerrar».
+  - **📋 Antes de cerrar**: órdenes sin cerrar de la quincena, lo rojo y ámbar del auditor de puntos (v154), reclamos sin resolver y días en que alguien dijo que falta algo.
+  - **⏱ Rendimiento**: minutos por unidad de cada persona contra el promedio del equipo (columnas con foto y hora, v157); solo para mirar, no toca puntos.
+- **Cerrar la quincena** (Producción › Por quincena) muestra antes ese repaso con «Revisar primero» / «Cerrar igual».
+- **Inicio › Para atender** («⭐ Puntos esperando el cierre», «⏳ Sin novedades hace rato») y **Supervisor** (puntos sin cerrar, huecos, «dice que falta»).
+- **La cuadrilla**, en «Hoy»: tarjeta **MI DÍA** con los puntos de hoy (`≈` hasta que la oficina cierra) y «¿Lo que hiciste hoy está bien?» → «✅ Sí, está bien» / «✏ Falta algo» (escribe qué; va a «📨 Para resolver» como reclamo de puntos). Se guarda en `campo.diaOk.<persona>` de SU orden abierta (la cola de Mis tareas, sin reglas nuevas). **📅 Mi quincena día por día** (también desde «⭐ Mis puntos»): cada día, cada orden y cada tarea con su cuenta, aprobado / a confirmar, y «No estoy de acuerdo» en cada orden (reclamo de la v155).
+**Pruebas:** `t_v201` (`datos201.js`) 36/36 PC · 36/36 celu · 36/36 `REGLAS=1`.
+**Huellas:** ORIGINAL `8343b897f37c033705b4adf9d24a7bcbde9456687a927117bcdc7d0e4d00b394` · index `98d9d12a57c6bc1e0208742800da371a25551a2d5c4912e1d17e15f47600752f`.
+
 ## v200 — 07/12/2026 · El menú ya no marca varios botones a la vez (publicada en GitHub, sello `2026-12-07 14:23 · 22141b`)
 **Pedido (Ángel, 07/12, con captura del menú):** «mira por qué se marcan todas así».
 **Qué pasaba:** al tocar en el menú un botón que abre una hoja y no una pantalla (Itemizado, Gantt, Certificación del mes, Lo que aprende la app, Galería…), el menú llamaba a `mostrarVista(undefined)` y marcaba como elegidos TODOS los botones sin pantalla (Itemizado, Gantt, Certificación, Lo que aprende, Cámara, Galería, Proyectista, Fuentes y «Más» de la barra de abajo). Venía de antes: cada módulo nuevo que sumó un botón así se sumó al problema.
