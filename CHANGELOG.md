@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v200 — 07/12/2026 · El menú ya no marca varios botones a la vez (sello `2026-12-07 14:23 · 22141b`)
+## v200 — 07/12/2026 · El menú ya no marca varios botones a la vez (publicada en GitHub, sello `2026-12-07 14:23 · 22141b`)
 **Pedido (Ángel, 07/12, con captura del menú):** «mira por qué se marcan todas así».
 **Qué pasaba:** al tocar en el menú un botón que abre una hoja y no una pantalla (Itemizado, Gantt, Certificación del mes, Lo que aprende la app, Galería…), el menú llamaba a `mostrarVista(undefined)` y marcaba como elegidos TODOS los botones sin pantalla (Itemizado, Gantt, Certificación, Lo que aprende, Cámara, Galería, Proyectista, Fuentes y «Más» de la barra de abajo). Venía de antes: cada módulo nuevo que sumó un botón así se sumó al problema.
 **Cambios:** el clic del menú solo cambia de pantalla si el botón es una pantalla, y solo se marca el botón de la pantalla abierta (`!!a && dataset.vista === a`, menú y barra de abajo). Sin bandera, sin reglas nuevas. `herramientas/v200/patch_v200.py` sobre el ORIGINAL 199.
