@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v196 — 07/12/2026 · El nombre de la foto, el que quieran
+## v196 — 07/12/2026 (publicada en GitHub) · El nombre de la foto, el que quieran
 **Pedido (Ángel, 07/12):** «me dicen los chicos de cuadrilla: quieren poner el nombre a la foto, les sale como que no figura en la orden; te dije que puedan poner el nombre que ellos quieran».
 
 **Qué pasaba:** la foto se guardaba igual con el nombre escrito (v191), pero la cámara decía «va a la orden sin tarea», la hoja «Foto guardada» «Va a la orden sin tarea: la oficina la ve y la puede mover» y la hoja del nombre «⚠ Col 9 no está en el plano de esta obra: queda con el nombre tal cual». Parecía que no se podía.
