@@ -135,6 +135,7 @@ async function abrir(op = {}) {
   if (!op.v195 && !process.env.V195) await page.addInitScript(() => { window.__v195No = true; });   // v195: las pruebas viejas sin el filtro por sector de las quincenas; v195:true (o V195=1) lo prueba
   if (!op.v196 && !process.env.V196) await page.addInitScript(() => { window.__v196No = true; });   // v196: las pruebas viejas con los textos de antes del nombre libre; v196:true (o V196=1) lo prueba
   if (!op.v197 && !process.env.V197) await page.addInitScript(() => { window.__v197No = true; });   // v197: las pruebas viejas con el «Compartir» del mapa de antes en la compu; v197:true (o V197=1) lo prueba
+  if (!op.v198 && !process.env.V198) await page.addInitScript(() => { window.__v198No = true; });   // v198: las pruebas viejas con los puntos por rol × horas; v198:true (o V198=1) prueba los puntos por las tareas
   if (op.antes) await page.addInitScript(op.antes, op.antesArg === undefined ? null : op.antesArg);   // v109: preparar la página (p. ej. simular la app de Android)
   if (op.sesion) await page.addInitScript(e => { if (!sessionStorage.getItem('stub.sesion0')) { sessionStorage.setItem('stub.sesion', e); sessionStorage.setItem('stub.sesion0', '1'); } }, op.sesion + '@' + DOM);
   const errores = [];

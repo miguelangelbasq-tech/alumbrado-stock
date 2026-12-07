@@ -2,6 +2,17 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v198 — 07/12/2026 · Los puntos por las tareas, no por las horas · imprimir «Cuánto vale cada tarea»
+**Pedidos (Ángel, 07/12):** «cuando cierro las OT me tira el horario y me descuenta… que sea solo por tareas por ahora… los chicos llegan al mismo tiempo pero no cargan bien… tiene que valer las tareas que hicieron; seguimos midiendo la velocidad» · «necesito imprimir cuánto vale cada tarea».
+
+**Qué pasaba (es verdad):** lo que es de toda la cuadrilla (o de «👥 Elegir quiénes» y por equipos) se repartía por el peso del rol × las horas de cada uno; las horas salían de lo que cargó la cuadrilla o del horario de la orden (v173), así que el que cargó menos horas cobraba menos.
+
+**Cambios (`herramientas/v198/patch_v198.py` sobre el ORIGINAL 197):** en `puntosDeOrden` y en el auditor de puntos (v154) cada uno cuenta la jornada entera con el peso de su rol; las horas solo dicen si fue (0 h / «✕ No fue» = 0). La tarea asignada a uno y la repartida (✂) siguen igual. Las horas se siguen cargando y guardando (Gastos de obra, tiempos, sugerida). El cierre dice «Los puntos no dependen de las horas». Lo ya cerrado no cambia (puntos fijados). Producción › Cuánto vale cada tarea: «🖨 Imprimir» → hoja A4 por rubro con tarea, se mide en y puntos por unidad (lo guardado; sin plata ni tareas retiradas) (`imprimir198`). Sin reglas nuevas. Apagado con `__v198No`.
+
+**Huellas:** ORIGINAL `10ad86cbbd335238292f407ed9b4abaa84e7d0a165cae1aa0e985f40d08b5a83` · index `cae48b8e7c1559d5010f8facbf58c7d16250b41004030664c07342eec305024d` · sello `2026-12-07 11:58 · ed16f5`.
+
+**Pruebas:** `t_v198` (cierre, 0 h, rol, asignada, auditor, imprimir, apagado) OK en PC, celu y `REGLAS=1`; `t_v173`, `t_v153`, `t_v111`, `t_v128`, `t_v094`, `t_v097`, `t_v190`, `t_v077`, `t_circuito` OK; `t_v154` 80/81 igual que con la v197 (la fecha de la prueba).
+
 ## v197 — 07/12/2026 · Compartir la ubicación de una obra desde la compu
 **Pedido (Ángel, 07/12):** «en mapas de la app desde la computadora no se puede compartir mediante link o WhatsApp como en el cel; verificá eso».
 
