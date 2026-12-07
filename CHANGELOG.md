@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v199 — 07/12/2026 · Remitos y facturas a la vista · Galería para la oficina
+## v199 — 07/12/2026 · Remitos y facturas a la vista · Galería para la oficina (publicada en GitHub, sello `2026-12-07 13:12 · 204a9c`)
 **Pedido (Ángel, 07/12):** «cuando ponemos los precios con escanear con la foto… tiene que quedar registrado esa factura, la foto o el PDF… cuando entrás al material y te sale el precio, ver el remito, los últimos, así como la galería… que te lleve a la galería, al álbum… para oficina no está la galería, también tiene que estar, así como hicimos para cuadrillas, con los álbumes».
 
 **Qué pasaba:** la foto o el PDF del remito cargado con la IA ya se guardaba (v138), pero solo se veía desde «📜 Remitos cargados»: no quedaba atado al material ni tenía miniatura. «➕ Cargar solo lo que falta» con solo precios no guardaba la foto nueva. La Galería con álbumes (v191) era solo de la cuadrilla.
