@@ -2,6 +2,24 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v196 — 07/12/2026 · El nombre de la foto, el que quieran
+**Pedido (Ángel, 07/12):** «me dicen los chicos de cuadrilla: quieren poner el nombre a la foto, les sale como que no figura en la orden; te dije que puedan poner el nombre que ellos quieran».
+
+**Qué pasaba:** la foto se guardaba igual con el nombre escrito (v191), pero la cámara decía «va a la orden sin tarea», la hoja «Foto guardada» «Va a la orden sin tarea: la oficina la ve y la puede mover» y la hoja del nombre «⚠ Col 9 no está en el plano de esta obra: queda con el nombre tal cual». Parecía que no se podía.
+
+**Cambios (solo textos; `herramientas/v196/patch_v196.py` sobre el ORIGINAL 195):**
+1. Hoja «Nombre de la foto»: con cualquier nombre que la app no reconoce, «✓ Se guarda con este nombre» en verde (sin ⚠ ni «no está en el plano»).
+2. Cámara (Modo obra, cámara de la tarea y la de la barra): debajo del nombre «nombre libre · se guarda así» en vez de «va a la orden sin tarea».
+3. «Foto guardada»: «✓ Guardada con este nombre».
+4. El cartelito después de cada foto: «✓ «Caño roto vereda» guardada · subiendo…» (antes «Caño roto vereda · Caño guardada»).
+5. Lo que la app reconoce («col 7», «tablero T1») sigue atando la foto a su tarea y columna; la oficina sigue viendo en naranja en el legajo las que no reconoce (v191).
+
+Sin reglas nuevas. Apagado con `__v196No` (las pruebas viejas lo ponen salvo `v196:true` o `V196=1`).
+
+**Pruebas:** `t_v196` 26/26 en PC, celu y `REGLAS=1`; `t_v191` 112/112 · 112/112, `t_v172` 74/74, `t_v171` 36/36, `t_v165` 59/59, `t_circuito` 16/16 · 16/16, `t_v195` 19/19 · 21/21 (celu salvo donde dice PC). `t_v164` cel da 68–69/70 («sin señal: no llega nada a la base» y una tarea larga: la v195 publicada da lo mismo, 69/70, en esta máquina).
+
+**Huellas:** ORIGINAL `07109b9872710d70abb40fb93e43a4c5fef20a81d64eb33230bee1f4cd3153ac` · index `a38a45f359dda888196bffc80ece45034791666a80f2f09e2dd9deb9929c4c0d` · sello `2026-12-07 10:15 · 954896`.
+
 ## v195 — 07/12/2026 (publicada en GitHub) · Puntos por quincena por sector
 **Pedido (Ángel, 07/12):** «en producción de personal solo necesito saber la quincena de la gente de alumbrado o agregamos un filtro: civil, alumbrado, oficina, y saber sus quincenas».
 
