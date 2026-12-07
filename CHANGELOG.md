@@ -15,7 +15,7 @@ Autor: Miguel Ángel Díaz © 2026
 - **Cerrar la quincena** (Producción › Por quincena) muestra antes ese repaso con «Revisar primero» / «Cerrar igual».
 - **Inicio › Para atender** («⭐ Puntos esperando el cierre», «⏳ Sin novedades hace rato») y **Supervisor** (puntos sin cerrar, huecos, «dice que falta»).
 - **La cuadrilla**, en «Hoy»: tarjeta **MI DÍA** con los puntos de hoy (`≈` hasta que la oficina cierra) y «¿Lo que hiciste hoy está bien?» → «✅ Sí, está bien» / «✏ Falta algo» (escribe qué; va a «📨 Para resolver» como reclamo de puntos). Se guarda en `campo.diaOk.<persona>` de SU orden abierta (la cola de Mis tareas, sin reglas nuevas). **📅 Mi quincena día por día** (también desde «⭐ Mis puntos»): cada día, cada orden y cada tarea con su cuenta, aprobado / a confirmar, y «No estoy de acuerdo» en cada orden (reclamo de la v155).
-**Pruebas:** `t_v201` (`datos201.js`) 36/36 PC · 36/36 celu · 36/36 `REGLAS=1`.
+**Pruebas:** `t_v201` (`datos201.js`) 36/36 PC · 36/36 celu · 36/36 `REGLAS=1`. Con la v201 prendida (`V201=1`): `t_v191` 112/112 · 112/112 (una corrida larga en el celu dio 111, sola pasa), `t_v193` 45/45 · 45/45, `t_v195` 19/19 · 21/21 (ahora contesta «Cerrar igual» al repaso), `t_v199` 26/26 · 26/26, `t_v186` 67/67 · 70/70, `t_v155` 85/85 · 86/86, `t_circuito` 16/16 · 16/16, `t_v200` 9/9 · 9/9.
 **Huellas:** ORIGINAL `8343b897f37c033705b4adf9d24a7bcbde9456687a927117bcdc7d0e4d00b394` · index `98d9d12a57c6bc1e0208742800da371a25551a2d5c4912e1d17e15f47600752f`.
 
 ## v200 — 07/12/2026 · El menú ya no marca varios botones a la vez (publicada en GitHub, sello `2026-12-07 14:23 · 22141b`)
