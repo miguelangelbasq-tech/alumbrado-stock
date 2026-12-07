@@ -48,6 +48,10 @@ o porque no se verificó.
 - En alumbrado: **dos portafusibles (tabaqueras) por columna = 2 fases por columna**. Columna triple: 2 luminarias
   en una fase y 1 en la otra. Repartir para que R/S/T queden lo más parejas posible por circuito.
 - No se pueden copiar datos de Google Maps (licencia). Se usó catastro oficial + imagen satelital Esri + OpenStreetMap.
+- **Catastro de base sin duplicar (pedido del 07/12/2026)**: el plano de obra se arma SOBRE el catastro v6 original
+  (el revisado con imagen satelital), tal cual está. No se redibujan calles, manzanas ni plazas en el plano: eso genera
+  líneas dobles. Las columnas, luminarias, circuitos, tableros y cotas van en sus propias capas encima del catastro,
+  adaptados a la geometría real del catastro (bordes de cantero, veredas, plaza).
 
 ## 4. Estructura de `D:\cad`
 - `D:\cad\final\` — catastro de Córdoba capital en 4 zonas (ver 5.1).
