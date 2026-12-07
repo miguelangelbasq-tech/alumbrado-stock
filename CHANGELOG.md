@@ -2,6 +2,26 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v194 — 06/12/2026 (sin publicar) · 👥 Repartir la obra (la orden por persona)
+**Pedido (Ángel, 06/12):** «buscar una forma de crear las órdenes de trabajo más fáciles… que cada uno pueda tener su tarea… la inspección… se tienen que repartir todas las cosas de la inspección entre todos… armar columnas, el tablero, acometida, vínculos… por cada uno o por cada cuadrilla… luego tienen la opción de ayudarse». Eligió la propuesta «Repartir la obra» («vamos con esa»).
+
+**Cambios (módulo `reparto194`, `window.__rp194`; `herramientas/v194/patch_v194.py` sobre el ORIGINAL 193):**
+1. **«👥 Repartir la obra»**: arriba del tablero de Órdenes, arriba de los pasos de «Llenar orden» y «👥 Repartir» en cada orden abierta del tablero (solo quien edita Órdenes; no la cuadrilla, Dirección, pañol ni mirar).
+2. **La hoja**: la obra y el día (desde el tablero, el de la sugerida = mañana); la gente en chips (de la nómina de obra, con «ya en OT-… ese día» y ausentes); tocás a una persona y le das sus tareas: las que faltan en la obra con lo que queda, − / + para la cantidad; las columnas salen solas (las que siguen, seguidas entre los que tienen la misma tarea). Una tarea que ya tiene otro: «✂ Cada uno su parte» (parejo) · «👥 Juntos» · «Pasársela». «＋ Otra tarea» busca en el catálogo.
+3. **«👥 De todos»**: inspección, pruebas, limpieza, replanteo, mediciones, papeles (a confirmar) se dan con un toque a toda la gente (en la orden quedan sin dueño = toda la cuadrilla: los puntos por rol × horas, como siempre). ⚙ «Qué tareas son de todos» (quien edita Producción) → `configEquipo/baremo.deTodos`.
+4. **«Cómo queda»**: cada uno con sus tareas, sus columnas, ≈ puntos y su horario («hasta 14:00» → `ot.horario` de la v173), y los avisos (alguien sin tareas, ya está en otra orden ese día, ausente).
+5. **Emitir**: UNA orden por obra por el camino de «Llenar orden» (número, avisos, vehículo, recordatorio) con quién hace qué: `asignada` (de uno), `reparto` con `cols` (cada uno su parte), `equipoTarea` (juntos), `columnas` y `horario`. Si ya hay una orden abierta de esa obra ese día, reparte ESA («Guardar cambios en OT-…», `fbOtUpdate`; el número no cambia). Auditoría `orden_repartir`.
+6. **Atajos**: «⚡ Repartir solo» (cada tarea entera a uno, parejo en puntos, lo de todos a todos), «✨ Traer la sugerida» (si la sugerida tiene esa obra ese día) y «🔁 Como la última orden» (la gente y el reparto de la última orden de la obra; las columnas, las que siguen).
+7. La cuadrilla ve en su celu solo lo suyo y lo de todos (Mis tareas ya filtraba por persona) y sigue el «🤝 Ayudar» de la v193.
+
+Sin reglas nuevas. Apagado con `__v194No` (las pruebas viejas lo ponen salvo `v194:true` o `V194=1`).
+
+**A confirmar:** qué tareas son «de todos» (se cambia en la hoja); la cantidad de entrada al dar una tarea = todo lo que queda (se baja con −); sacar a alguien = doble toque en su chip (no a quien ya mandó fotos en esa orden).
+
+**Pruebas:** `t_v194` 40/40 en celu y en PC, también con `REGLAS=1` (repartir y emitir, Pablo ve solo lo suyo, repartir la OT-2026-193 que ya existe, atajos, «de todos» en la base, roles, `__v194No`). Con `V194=1`: `t_circuito` 16/16, `t_v173` 51/51, `t_v193` 45/45, `t_v126` 9/9, `t_v143` 77/78 (la misma falla con la v193: es la fecha de la prueba).
+
+**Huellas:** ORIGINAL `6c818f5cfa2a084434f46b872245ede4f1d9a83b3730df6f0d8c338430e2ecae` · index `288433ea10816dc4d3d1ac30994a6812755083b7c08a4fba4e1d2a32e19cc35d` · sello `2026-12-06 22:35 · b1e4e3`.
+
 ## v193 — 06/12/2026 (sin publicar) · 🤝 Ayudar a un compañero
 **Pedido (Ángel, 06/12):** «se puede ayudar aunque no termines… tiene que haber un botón de ayudar… al inicio de sus tareas» y «la ayuda la acepta el compañero, el que tiene la tarea… En caso de que no tenga el celular… lo pueda aceptar alguien más como yo o cualquiera de la oficina, con una notificación… cada vez que piden ayuda».
 
@@ -23,8 +43,7 @@ Apagado con `__v193No` (las pruebas viejas lo ponen salvo `v193:true` o `V193=1`
 
 **Pruebas:** `t_v193` 45/45 · con `REGLAS=1` 53/53 (Juan, Pablo, Pedro, Mario y Lucía en el celu); `t_v191` 112/112 (y con `V193=1` 112/112), `t_v192` 16/16, `t_v173` 51/51, `t_circuito` 16/16 (y con `V193=1`).
 
-**Huellas:** ORIGINAL `c43fb988d15f7b94bf69dae00c84710343b5d12986e9bd6033caca72f69d2beb` · index `e8ad54d5a2771338916a283a5b5ee294620f82fb2ffcf046e875af9ebfb7f45a` · sello `2026-12-06 21:58 · 5370e6
-([^`.
+**Huellas:** ORIGINAL `c43fb988d15f7b94bf69dae00c84710343b5d12986e9bd6033caca72f69d2beb` · index `e8ad54d5a2771338916a283a5b5ee294620f82fb2ffcf046e875af9ebfb7f45a` · sello `2026-12-06 21:58 · 5370e6`.
 
 ## v192 — 06/12/2026 (sin publicar) · La orden sugerida solo con la gente de Alumbrado
 **Pedido (Ángel, 06/12):** «solo hacemos tareas para la gente de alumbrado… te dice "mañana no tiene tareas las personas de ilícitos", y no».
