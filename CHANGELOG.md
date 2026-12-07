@@ -2,6 +2,13 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v202 — 07/12/2026 · Se ve prolijo: Historial de cambios y «Sin cerrar» (sin publicar; sello `2026-12-07 16:03 · 7cf5ac`)
+**Pedido (Ángel, 07/12, con dos capturas):** «mirá cómo se ve todo esto».
+**Cambios (`herramientas/v202/patch_v202.py` sobre el ORIGINAL 201, sin bandera):**
+- **Guardián › 📜 Historial de cambios:** los renglones quedaban aplastados (9 px, no se leía nada) porque otro módulo usa la misma clase `.rc-lista` como lista de alto fijo; ahora `#rcOv .rc-lista` es una lista normal y cada cambio tiene su altura.
+- **Día a día › ⭐ Sin cerrar:** el botón «Cerrar» quedaba estirado encima del texto (el `.btn-primary` de la app va a lo ancho): ahora va chico al costado. Las órdenes viejas (de antes de ayer) sin nada marcado ni mandado van juntas en un desplegable «📦 N órdenes viejas sin nada marcado ni mandado» y no cuentan en el número de arriba ni en el Supervisor.
+**Pruebas:** `t_v202` 15/15 en PC y celu; `t_v181`, `t_v201`, `t_v176`, `t_v195` (PC y celu).
+
 ## v201 — 07/12/2026 · 📅 Día a día del equipo (publicada en GitHub; sello `2026-12-07 14:57 · 1f74f5`)
 **Pedido (Ángel, 07/12):** «ideas para seguir muy bien el tema de lo que hace cada uno, los puntos, para llevar exactamente el día a día» → «me gustan todas las ideas, hacelas todas».
 **Cambios (módulo `dia201` + `dia201Css`, bandera `__v201No`; `herramientas/v201/patch_v201.py` sobre el ORIGINAL 200):** todo de memoria, sin lecturas nuevas.
