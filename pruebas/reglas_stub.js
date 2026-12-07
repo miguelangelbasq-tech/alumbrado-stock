@@ -65,7 +65,43 @@
       case 'catalogoProductos': return leer ? equipo() : (edita('stock') || edita('calc'));
       case 'avanceObras': return R(confirmado, ['registro', 'avance', 'calc', 'mapa', 'parte', 'informe'].some(edita), ['registro', 'avance', 'calc', 'mapa', 'parte', 'informe'].some(edita), adminUOficina());
       case 'historialEtapas': return leer ? equipo() : (edita('avance') || (act && renombraObra()));
-      case 'ordenesTrabajo': return leer ? confirmado : (['parte', 'plan', 'produccion'].some(edita) || (act && (renombraObra() || marcaCampo())));
+      case 'ordenesTrabajo': {
+        // v193: sumar al ayudante con un pedido aceptado de esa orden (ayudas/{ayudaUltima})
+        const sumaAyudante = () => {
+          if (localStorage.getItem('stub.sinReglas193')) return false;
+          const n = nuevo || {}, v = viejo || {}, a = (DB.ayudas || {})[n.ayudaUltima || '-'];
+          if (!confirmado || rol === 'direccion' || !a) return false;
+          const vi = Array.isArray(v.personalNombres) ? v.personalNombres : [], nu = Array.isArray(n.personalNombres) ? n.personalNombres : [];
+          return soloCampos(['personal', 'personalNombres', 'equipoTarea', 'reparto', 'equipos', 'campo', 'ayudaUltima'])
+            && ['Emitida', 'En curso'].includes(n.estado || '') && ['Emitida', 'En curso'].includes(v.estado || '')
+            && a.estado === 'aceptada' && a.otId === id
+            && vi.every((x) => nu.includes(x)) && nu.filter((x) => !vi.includes(x)).every((x) => x === a.deClave)
+            && (vi.includes(miClave() || '-') || a.deUid === uid);
+        };
+        return leer ? confirmado : (['parte', 'plan', 'produccion'].some(edita) || (act && (renombraObra() || marcaCampo() || sumaAyudante())));
+      }
+      // v193: «🤝 Ayudar»
+      case 'ayudas': {
+        if (localStorage.getItem('stub.sinReglas193')) return false;
+        if (leer) return confirmado;
+        const n = nuevo || {}, v = viejo || {}, c = miClave();
+        if (crear) {
+          const CAMPOS = ['fecha','ts','estado','otId','otNumero','plazaId','obraNombre','k','tarea','un','falta','deUid','deEmail','deClave','deNombre','paraClave','paraNombre','paraClaves','motivo','misOtIds','pendientes'];
+          return confirmado && ['cuadrilla', 'operario'].includes(rol) && n.deUid === uid && n.deClave === c && c !== '' && n.estado === 'pedida'
+            && !(n.paraClaves || []).includes(n.deClave) && Object.keys(n).every((k) => CAMPOS.includes(k));
+        }
+        if (act) {
+          if (adminUOficina()) return true;
+          const decide = confirmado && c !== '' && rol !== 'direccion' && (v.paraClaves || []).includes(c)
+            && ((v.estado === 'pedida' && ['aceptada', 'rechazada'].includes(n.estado) && soloCampos(['estado', 'decTs', 'decPor', 'decUid', 'decNombre', 'decMotivo']))
+              || (v.estado === 'aceptada' && soloCampos(['aplicadoTs'])));
+          const mia = confirmado && v.deUid === uid
+            && ((v.estado === 'pedida' && n.estado === 'cancelada' && soloCampos(['estado', 'canceladoTs']))
+              || (v.estado === 'aceptada' && soloCampos(['finTs', 'aplicadoTs'])));
+          return decide || mia;
+        }
+        return false;
+      }
       case 'planSemanal': return leer ? equipo() : (edita('plan') || (act && renombraObra()));
       case 'gastosObra': return leer ? (lee('gastos') || lee('informe')) : (edita('gastos') || (act && renombraObra()));
       case 'historialCalculos': return leer ? equipo() : (edita('calc') || (act && renombraObra()));

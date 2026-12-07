@@ -2,6 +2,30 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v193 — 06/12/2026 (sin publicar) · 🤝 Ayudar a un compañero
+**Pedido (Ángel, 06/12):** «se puede ayudar aunque no termines… tiene que haber un botón de ayudar… al inicio de sus tareas» y «la ayuda la acepta el compañero, el que tiene la tarea… En caso de que no tenga el celular… lo pueda aceptar alguien más como yo o cualquiera de la oficina, con una notificación… cada vez que piden ayuda».
+
+**Cambios (módulo `ayuda193`, `window.__ay193`; `herramientas/v193/patch_v193.py` sobre el ORIGINAL 192):**
+1. **Arriba de Mis tareas**: «📋 Mis tareas» · «🤝 Ayudar»; en «Hoy», «🤝 Ayudar a un compañero».
+2. **Si deja tareas sin terminar**, dice por qué (No llegó la grúa · Falta material · Hay que esperar · Otro, escrito o dictado): su tarea queda en pausa en la orden (`campo.pausas`) y la oficina lo ve en el «📸 Avance» («⏸ Juan dejó «Zanjeo»: Falta material (fue a ayudar a Pablo)»). Lo que ya está en pausa no se vuelve a preguntar.
+3. **A quién**: «En tu obra» · «Cerca de vos» (GPS, hasta 3 km) · «Otras obras de hoy», cada tarea con quiénes la tienen, lo que falta y los puntos de la tarea (≈ valor × lo que falta), «📍 Cómo llegar» y «📞 Llamar» (si hay teléfono cargado). Lee las órdenes de hoy una vez (una consulta).
+4. **«Pedirle a Pablo»** → `ayudas/{id}` estado «pedida» + aviso al celu de Pablo y a Administración y Oficina. Mientras espera: «⏳ Esperando que Pablo acepte · Cancelar».
+5. **Acepta el que tiene la tarea** (tarjeta «Juan quiere ayudarte» en Mis tareas / Hoy: «Aceptar» · «No, gracias») **o la oficina** (menú «🤝 Pedidos de ayuda N» con «Aceptar por Pablo»). Al aceptar, la app suma al ayudante a la orden: `personal` (ayudante), `personalNombres` y la tarea compartida — repartida: la mitad de lo que le queda al que ayuda con sus columnas (Pablo 5 → Pablo 3 Col 1–3 · Juan 2 Col 4–5); con equipos: a su equipo; si no: `equipoTarea` (los de antes + el ayudante). Las otras tareas de la orden quedan de los de antes (el ayudante no las ve ni cobra por ellas). Los puntos salen como siempre (repartida por lo hecho; equipo por rol × horas). Si quien aceptó no pudo sumarlo (sin señal), lo hace el ayudante al ver «aceptada».
+6. **Mientras ayuda**: franja «🤝 Ayudando a Pablo» con «Volver a mis tareas» (termina la ayuda y saca la pausa).
+7. **Terminó lo suyo**: «✅ Terminaste lo tuyo. ¿Ayudás a un compañero?».
+8. Avisos al celu (`tipo:"ayuda"`, `./?ayuda=1` abre lo que corresponde) y auditoría `ayuda_pedir` / `ayuda_aceptar` / `ayuda_rechazar`.
+
+**Reglas nuevas `Reglas_Firestore_v193`** (Ángel las publica): colección `ayudas` (crea la cuadrilla a su nombre «pedida»; acepta o no el que tiene la tarea —su clave en `paraClaves`— o Administración/Oficina; el que pidió cancela o anota que volvió; leen los confirmados; nadie borra) y en `ordenesTrabajo` `sumaAyudante(id)`: con un pedido aceptado de esa orden (`ayudaUltima`) el que tiene la tarea (o el ayudante) suma SOLO al ayudante (gente, quién hace cada tarea, `campo`); nadie sale. Sin las reglas, la app avisa «falta publicar las reglas nuevas».
+
+**A confirmar:** «Cerca de vos» = hasta 3 km; la mitad de lo que queda para el ayudante en una tarea repartida; el motivo de la pausa no frena el cierre (la oficina lo ve y decide).
+
+Apagado con `__v193No` (las pruebas viejas lo ponen salvo `v193:true` o `V193=1`).
+
+**Pruebas:** `t_v193` 45/45 · con `REGLAS=1` 53/53 (Juan, Pablo, Pedro, Mario y Lucía en el celu); `t_v191` 112/112 (y con `V193=1` 112/112), `t_v192` 16/16, `t_v173` 51/51, `t_circuito` 16/16 (y con `V193=1`).
+
+**Huellas:** ORIGINAL `c43fb988d15f7b94bf69dae00c84710343b5d12986e9bd6033caca72f69d2beb` · index `e8ad54d5a2771338916a283a5b5ee294620f82fb2ffcf046e875af9ebfb7f45a` · sello `2026-12-06 21:58 · 5370e6
+([^`.
+
 ## v192 — 06/12/2026 (sin publicar) · La orden sugerida solo con la gente de Alumbrado
 **Pedido (Ángel, 06/12):** «solo hacemos tareas para la gente de alumbrado… te dice "mañana no tiene tareas las personas de ilícitos", y no».
 
