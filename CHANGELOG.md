@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v202 — 07/12/2026 · Se ve prolijo: Historial de cambios y «Sin cerrar» (sin publicar; sello `2026-12-07 16:03 · 7cf5ac`)
+## v202 — 07/12/2026 · Se ve prolijo: Historial de cambios y «Sin cerrar» (publicada en GitHub; sello `2026-12-07 16:03 · 7cf5ac`)
 **Pedido (Ángel, 07/12, con dos capturas):** «mirá cómo se ve todo esto».
 **Cambios (`herramientas/v202/patch_v202.py` sobre el ORIGINAL 201, sin bandera):**
 - **Guardián › 📜 Historial de cambios:** los renglones quedaban aplastados (9 px, no se leía nada) porque otro módulo usa la misma clase `.rc-lista` como lista de alto fijo; ahora `#rcOv .rc-lista` es una lista normal y cada cambio tiene su altura.
