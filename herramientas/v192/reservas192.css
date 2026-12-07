@@ -1,0 +1,16 @@
+details.rs192{margin:0 0 8px;border-radius:16px;background:#fff;border:1px solid rgba(40,40,94,.10);overflow:hidden}
+details.rs192>summary{display:flex;align-items:center;min-height:56px;padding:8px 14px;cursor:pointer;list-style:none}
+details.rs192>summary::-webkit-details-marker{display:none}
+.rs192-n{flex:none;font:700 13.5px var(--mono,monospace);color:#28285E;margin-right:10px}
+.rs192-tx{flex:1 1 auto;min-width:0}
+.rs192-tx small{display:block;color:var(--text-3,#6E7C93);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.rs192-e{font-style:normal;font-weight:800;font-size:12px;border-radius:999px;padding:2px 9px;display:inline-block}
+.rs192-e.am{background:#fff4e0;color:#8a5200}.rs192-e.az{background:#e4eef6;color:#1E4F74}.rs192-e.vd{background:#e3f6e9;color:#1d7a3a}.rs192-e.rj{background:#fdecea;color:#b3261e}.rs192-e.gr{background:#eef1f5;color:#56637a}
+.rs192-fl{flex:none;margin-left:8px;color:#28285E;font-size:16px;transition:transform .2s}
+details.rs192[open]>summary .rs192-fl{transform:rotate(180deg)}
+details.rs192[open]>summary{border-bottom:1px solid rgba(40,40,94,.08)}
+details.rs192>*:not(summary){margin:8px!important}
+@media print{details.rs192>summary{display:none}}
+details.rs192:not([open])>*:not(summary){display:none!important}
+.rs-obras,.rs-obra-cards,details.rs192{min-width:0;max-width:100%;box-sizing:border-box}
+details.rs192>summary{min-width:0}

@@ -7,9 +7,11 @@ Autor: Miguel Ángel Díaz © 2026
 
 **Cambio:** desde la v179 «de obra» era Alumbrado, Civil e Ilícitos; ahora **Alumbrado y Civil** (Civil = el equipo civil de Alumbrado: pozos, hormigón, zanja). Ilícitos (como Contratista, Oficina, Dirección y Pañol) ya no entra en la orden sugerida, en «👷 Gente sin tarea» (Inicio, aviso de las 17:00, cartel al emitir), en lo que lee el asistente ni en el informe semanal. A mano se lo puede seguir poniendo en una orden. Personal del equipo lo dice. `herramientas/v192/patch_v192.py` sobre el ORIGINAL 191 (2 reemplazos en `sectores179`), bandera `__v192No`. Sin reglas nuevas.
 
-**Pruebas:** `t_v192` PC 9/9 · celu 9/9; `t_v179` 45/45 (con `__v192No`; con `V192=1` el grupo 2 espera Ilícitos adentro: es el cambio pedido).
+**Y Reservas › Por obra desplegable** (Ángel 06/12: «la lista tiene que ser desplegable… solamente el nombre de las obras y desplegar»): las obras arrancan cerradas (antes, con una sola obra se abría sola) y adentro cada reserva es una línea (número · estado · cuántos materiales · para quién · para cuándo) que se abre al tocarla con los materiales y los botones de siempre; queda abierta aunque la lista se redibuje (en la sesión). Módulo `reservas192`.
 
-**Huellas:** ORIGINAL `6f00454f81bc5cf35db1d76c4680d9540b0dc4645b9a61632125d30c0d2d9218` · index `14cf4c86649c694187ed9e6639d59c69aeea8c7141a8dacf9529e4f10fed375f` · sello `2026-12-06 20:55 · f92bbb`.
+**Pruebas:** `t_v192` PC 16/16 · celu 16/16 (con Reservas); `t_v179` 45/45 (con `__v192No`; con `V192=1` el grupo 2 espera Ilícitos adentro: es el cambio pedido).
+
+**Huellas:** ORIGINAL `fae7e0569ccf89982b291c02e722e916c82cce516749c2c4185d489e6f8bcecf` · index `a1a5322d0496dd9911cc9993dadc09451c9bb7639329a46cefb3380108b83da9` · sello `2026-12-06 21:02 · 070f2f`.
 
 ## v191 — 06/12/2026 (publicada en GitHub 06/12, junto con la v190) · Fotos con el nombre que quieras
 **Pedido (Ángel, 06/12):** fotos con nombre libre y todas las que quieran; cada tarea pide al menos una foto (los pasos quedan como ayuda, no obligan); editar el nombre rápido (T1 · C2 · Col 4, «Cambio VPN tablero»); sacar rápido; volver a poder agregar fotos ya sacadas (con el logo); la oficina también escribe el nombre en la cámara; la foto se ata a la tarea / columna por el nombre reconocido (aunque esté escrito distinto); el legajo ordenado.

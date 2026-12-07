@@ -46,5 +46,32 @@ const REGLAS = !!process.env.REGLAS;
     c(r.per.indexOf('Vizgarra Alfredo') >= 0, '__v192No: como la v191 (Ilícitos adentro)');
     await A.browser.close(); browser = null;
   }
+  // 4) Reservas › Por obra desplegable
+  {
+    const d = require('./h').baseDatos(); const obs = [['o1', 'PLAZA SAN MARTÍN'], ['o2', 'PLAZA LOS ÁLAMOS'], ['o3', 'PLAZA LAS ACACIAS'], ['o4', 'BULEVARES']]; const est = ['pendiente', 'alistando', 'lista', 'solicitada', 'entregada']; d.db.reservas = {};
+    for (let i = 0; i < 14; i++) { const o = obs[i % 4]; d.db.reservas['r' + i] = { numero: 'R-00' + (10 + i), estado: est[i % 5], plazaId: o[0], plazaNombre: o[1], paraQuien: 'Juan Pérez', fechaNecesaria: '2026-12-09', items: [{ codigo: 6010, desc: 'Luminaria LED', un: 'Un.', cant: 4 }, { codigo: 2009, desc: 'BPN 6', un: 'Un.', cant: 12 }], creado: Date.now() - i * 36e5, creadoPor: 'admin@ema-alumbrado.app', historial: [] }; }
+    for (const v192 of [true, false]) {
+      const A = await abrir(Object.assign({ sesion: 'admin', datos: JSON.parse(JSON.stringify(d)), browser }, MOD, { rsObra: true, v192 })); browser = A.browser; const p = A.page;
+      await p.evaluate(() => window.irAReservas ? window.irAReservas() : mostrarVista('stock')); await p.waitForTimeout(600);
+      await p.evaluate(() => { const b = document.querySelector('#subtabsStock [data-sub="reservas"]'); b && b.click(); }); await p.waitForTimeout(1000);
+      // con un solo estado (Por aprobar, todas de una obra distinta) y con «Todas»
+      await p.evaluate(() => { const b = [...document.querySelectorAll('#rsChips button, #rsChips [data-rsf]')].find((x) => /Todas/.test(x.textContent)); b && b.click(); }); await p.waitForTimeout(700);
+      const a = await p.evaluate(() => ({ obras: document.querySelectorAll('.rs-obra').length, abiertas: document.querySelectorAll('.rs-obra-cards').length, sw: document.documentElement.scrollWidth <= innerWidth + 1 }));
+      if (!v192) { c(a.obras === 4, '__v192No: la lista por obra de antes'); await A.browser.close(); browser = null; continue; }
+      c(a.obras === 4 && a.abiertas === 0 && a.sw, 'Reservas: solo los nombres de las obras, todas cerradas · ' + JSON.stringify(a));
+      await p.evaluate(() => [...document.querySelectorAll('.rs-obra')].find((x) => /ÁLAMOS/.test(x.textContent)).click()); await p.waitForTimeout(700);
+      const b = await p.evaluate(() => ({ det: document.querySelectorAll('details.rs192').length, ab: document.querySelectorAll('details.rs192[open]').length, h: Math.max(...[...document.querySelectorAll('details.rs192 > .rs-card')].map((x) => x.getBoundingClientRect().height)), linea: (document.querySelector('details.rs192 summary') || {}).textContent || '', sw: document.documentElement.scrollWidth <= innerWidth + 1, ancho: (() => { const l = document.getElementById('rsLista').getBoundingClientRect(), o = document.querySelector('.rs-obras').getBoundingClientRect(); return o.right <= l.right + 1; })() }));
+      c(b.det === 4 && b.ab === 0 && b.h === 0 && /R-00\d\d/.test(b.linea) && /materiales/.test(b.linea) && b.sw && b.ancho, 'al tocar una obra: sus reservas en una línea cada una, cerradas · ' + JSON.stringify(b));
+      await p.evaluate(() => document.querySelector('details.rs192 summary').click()); await p.waitForTimeout(500);
+      const e = await p.evaluate(() => { const d = document.querySelector('details.rs192[open]'); return d ? { h: d.querySelector('.rs-card').getBoundingClientRect().height, bot: d.querySelectorAll('.rs-card button').length } : null; });
+      c(e && e.h > 100 && e.bot > 0, 'tocar la línea abre la reserva con sus materiales y botones · ' + JSON.stringify(e));
+      await p.evaluate(() => window.renderReservas && window.renderReservas()); await p.waitForTimeout(400);
+      c(await p.evaluate(() => document.querySelectorAll('details.rs192[open]').length === 1), 'queda abierta aunque la lista se vuelva a dibujar');
+      await p.evaluate(() => [...document.querySelectorAll('.rs-obra')].find((x) => /ÁLAMOS/.test(x.textContent)).click()); await p.waitForTimeout(500);
+      c(await p.evaluate(() => document.querySelectorAll('.rs-obra-cards').length === 0), 'tocar la obra otra vez la cierra');
+      c((A.errores || []).filter((x) => !/permission|ERR_|Failed to fetch|aborted|prueba/i.test(x)).length === 0, 'sin errores (reservas)');
+      await A.browser.close(); browser = null;
+    }
+  }
   process.exit(c.fin() ? 1 : 0);
 })();
