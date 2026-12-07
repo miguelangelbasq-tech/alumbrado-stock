@@ -2,6 +2,22 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v195 — 07/12/2026 · Puntos por quincena por sector
+**Pedido (Ángel, 07/12):** «en producción de personal solo necesito saber la quincena de la gente de alumbrado o agregamos un filtro: civil, alumbrado, oficina, y saber sus quincenas».
+
+**Cambios (módulo `qz195`, `window.__qz195`; `herramientas/v195/patch_v195.py` sobre el ORIGINAL 194):**
+1. **Producción › Por quincena** y **› Total** llevan arriba las pestañas por sector (las de Personal del equipo, v179): Todos · Alumbrado · Civil · Ilícitos · Contratista · Oficina · Dirección · Pañol, con cuántas personas con puntos hay en cada una; solo aparecen los sectores que tienen gente con puntos en ese período.
+2. **De entrada, Alumbrado**; la última elegida queda guardada en el aparato (`ema.qz.sector`).
+3. El sector sale de la nómina; Civil = sector Civil + los de Alumbrado con «equipo civil»; quien no está en la nómina cuenta como Alumbrado (como «sin sector» en la v179).
+4. Filtra la tabla, los números de arriba, la planilla (el título dice el sector), los recibos y el Excel.
+5. **Cerrar la quincena sigue cerrando a TODOS** (la pantalla lo dice cuando hay un filtro puesto).
+
+Sin reglas nuevas. Apagado con `__v195No` (las pruebas viejas lo ponen salvo `v195:true` o `V195=1`).
+
+**Pruebas:** `t_v195` 19/19 en PC, 21/21 en celu, también con `REGLAS=1`. `t_v154`, `t_v179` y `t_circuito` dan lo mismo con el filtro prendido (`V195=1`) que apagado (lo que falla es de esta máquina: `sw.js` sin servir y la fecha de `t_v154`).
+
+**Huellas:** ORIGINAL `a74698bc4839692960b590b1b62548a62db6e990f5b6c20142819ce61a72caed` · index `acbadb1a564f90f358ba39759feec5ccf0b716637d33d8e7a1608fa7b6e233c2` · sello `2026-12-07 09:26 · e78345`.
+
 ## v194 — 06/12/2026 (publicada en GitHub con la v192 y la v193) · 👥 Repartir la obra (la orden por persona)
 **Pedido (Ángel, 06/12):** «buscar una forma de crear las órdenes de trabajo más fáciles… que cada uno pueda tener su tarea… la inspección… se tienen que repartir todas las cosas de la inspección entre todos… armar columnas, el tablero, acometida, vínculos… por cada uno o por cada cuadrilla… luego tienen la opción de ayudarse». Eligió la propuesta «Repartir la obra» («vamos con esa»).
 

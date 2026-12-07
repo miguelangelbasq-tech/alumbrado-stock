@@ -132,6 +132,7 @@ async function abrir(op = {}) {
   if (!op.v192 && !process.env.V192) await page.addInitScript(() => { window.__v192No = true; });   // v192: las pruebas viejas siguen con Ilícitos en la orden sugerida y «gente sin tarea»; v192:true (o V192=1) lo prueba
   if (!op.v193 && !process.env.V193) await page.addInitScript(() => { window.__v193No = true; });   // v193: las pruebas viejas sin «🤝 Ayudar»; v193:true (o V193=1) lo prueba
   if (!op.v194 && !process.env.V194) await page.addInitScript(() => { window.__v194No = true; });   // v194: las pruebas viejas sin «👥 Repartir la obra»; v194:true (o V194=1) lo prueba
+  if (!op.v195 && !process.env.V195) await page.addInitScript(() => { window.__v195No = true; });   // v195: las pruebas viejas sin el filtro por sector de las quincenas; v195:true (o V195=1) lo prueba
   if (op.antes) await page.addInitScript(op.antes, op.antesArg === undefined ? null : op.antesArg);   // v109: preparar la página (p. ej. simular la app de Android)
   if (op.sesion) await page.addInitScript(e => { if (!sessionStorage.getItem('stub.sesion0')) { sessionStorage.setItem('stub.sesion', e); sessionStorage.setItem('stub.sesion0', '1'); } }, op.sesion + '@' + DOM);
   const errores = [];
