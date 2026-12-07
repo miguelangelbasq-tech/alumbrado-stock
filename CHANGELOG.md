@@ -2,6 +2,13 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v200 — 07/12/2026 · El menú ya no marca varios botones a la vez (sello `2026-12-07 14:23 · 22141b`)
+**Pedido (Ángel, 07/12, con captura del menú):** «mira por qué se marcan todas así».
+**Qué pasaba:** al tocar en el menú un botón que abre una hoja y no una pantalla (Itemizado, Gantt, Certificación del mes, Lo que aprende la app, Galería…), el menú llamaba a `mostrarVista(undefined)` y marcaba como elegidos TODOS los botones sin pantalla (Itemizado, Gantt, Certificación, Lo que aprende, Cámara, Galería, Proyectista, Fuentes y «Más» de la barra de abajo). Venía de antes: cada módulo nuevo que sumó un botón así se sumó al problema.
+**Cambios:** el clic del menú solo cambia de pantalla si el botón es una pantalla, y solo se marca el botón de la pantalla abierta (`!!a && dataset.vista === a`, menú y barra de abajo). Sin bandera, sin reglas nuevas. `herramientas/v200/patch_v200.py` sobre el ORIGINAL 199.
+**Pruebas:** `t_v200` 9/9 PC · 9/9 celu (con la v199: 1/9, se marcaban 7 botones).
+**Huellas:** ORIGINAL `3dcab172140eb92505ef8bfe5cbbaa98b4d6c79a59d31f432390a80fbf1c1d18` · index `2b058f5d27ff81ff4591ca516cde82ae4ad65b933d8dbf7f9cbd64ea247fd64c`.
+
 ## v199 — 07/12/2026 · Remitos y facturas a la vista · Galería para la oficina (publicada en GitHub, sello `2026-12-07 13:12 · 204a9c`)
 **Pedido (Ángel, 07/12):** «cuando ponemos los precios con escanear con la foto… tiene que quedar registrado esa factura, la foto o el PDF… cuando entrás al material y te sale el precio, ver el remito, los últimos, así como la galería… que te lleve a la galería, al álbum… para oficina no está la galería, también tiene que estar, así como hicimos para cuadrillas, con los álbumes».
 
