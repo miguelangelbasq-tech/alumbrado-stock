@@ -2,6 +2,17 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v197 — 07/12/2026 · Compartir la ubicación de una obra desde la compu
+**Pedido (Ángel, 07/12):** «en mapas de la app desde la computadora no se puede compartir mediante link o WhatsApp como en el cel; verificá eso».
+
+**Qué pasaba:** «📤 Compartir» del pin del Mapa usaba el menú de compartir del aparato. En el celu ese menú trae WhatsApp; en la compu (Windows) abre el de Windows, que no trae WhatsApp, o directamente copiaba con un cartel.
+
+**Cambios (módulo `compartir197`; `herramientas/v197/patch_v197.py` sobre el ORIGINAL 196):** en la compu, «📤 Compartir» abre la hoja «Compartir ubicación» con el texto (obra, dirección, barrio, link de Google Maps) y: 💬 WhatsApp (abre WhatsApp Web o la app de la compu con el mensaje listo), 🔗 Copiar el link, 📋 Copiar todo, 🧭 Abrir en Google Maps, ✉ Mail y «⋯ Más opciones» (el menú de la compu). En el celu y en la app de Android, como siempre. Sin reglas nuevas. Apagado con `__v197No`.
+
+**Pruebas:** `t_v197` 21/21 en la compu (admin y oficina, tocando el pin de verdad; también con `REGLAS=1`), 1/1 en el celu (sigue el menú del aparato); `t_v196` y `t_circuito` siguen igual.
+
+**Huellas:** ORIGINAL `e35524ec624a17cf7538eb8d35eb9c62306816f0a88844f36bbf658996b6fe24` · index `bfddf50d38c7c210884c1daf2bf4c81eecab7b77fe2806ef3b5e9b6c17f9d4be` · sello `2026-12-07 11:20 · b3b68d`.
+
 ## v196 — 07/12/2026 (publicada en GitHub) · El nombre de la foto, el que quieran
 **Pedido (Ángel, 07/12):** «me dicen los chicos de cuadrilla: quieren poner el nombre a la foto, les sale como que no figura en la orden; te dije que puedan poner el nombre que ellos quieran».
 
