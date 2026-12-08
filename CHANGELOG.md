@@ -9,7 +9,7 @@ Autor: Miguel Ángel Díaz © 2026
 - **La foto en el cuadro al instante**, con «subiendo…» arriba; cuando la orden ya la tiene queda la de siempre. El contador «✓ 2 de 4 con foto» y «📤 Listo, mandar» la cuentan al toque. No se escribe nada de más en la base (es lo que se ve en el celu); si se cierra la app, la foto sigue en la bandeja de la v149b.
 - La lengüeta del Asistente mide los bordes del celu una vez (y al girarlo); el movimiento entre pantallas lee el ancho una vez; la Galería se dibuja una sola vez cuando llegan juntos los álbumes.
 **Medido (antes → ahora):** foto en el cuadro 3,4 s → 0,35 s · abrir «La orden» 0,96 s → 0,65 s (lo que traba 0,84 s → 0,32 s) · Galería 1,0 s → 0,55 s · tocar el cuadro → cámara 0,4–0,6 s y el destello en el mismo toque (igual que antes, ya estaba bien).
-**Pruebas:** PRUEBAS204
+**Pruebas:** `t_v204` 7/7 (celu, CPU ×4); `t_v203` 32/32 PC y celu; con la v204 prendida (`V204=1`): `t_v191` 112/112 · 112/112 (el grupo 6 del celu repetido solo), `t_v199` 26/26 · 26/26, `t_v147` 53/53 · 118/118, `t_v148` 37/37 · 43/43, `t_v134` 33/33 · 35/35, `t_v201` 36/36 · 36/36, `t_circuito` 16/16 (celu). `t_v166` y `t_circuito` con `V203=1` fallan igual con la v203 publicada (esperan «Se hizo» y «En marcha desde…», que la v203 cambió a pedido): no es de la v204.
 **Herramientas nuevas de medición:** `pruebas/medir_foto.js` (del toque al cuadro con la foto, por paso), `pruebas/x_hist.js`.
 
 ## v203 — 08/12/2026 · La cuadrilla, más liviana + Mis tareas sin lo que sobra (publicada en GitHub; sello `2026-12-08 14:41 · 4369eb`)
