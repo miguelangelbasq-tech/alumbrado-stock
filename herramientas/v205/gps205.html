@@ -1,0 +1,21 @@
+<script id="gps205">
+/* v205 · el GPS de las fotos, fresco y preciso (Ángel 08/12/2026: «me tira como en otra dirección… cuando estoy en otra»).
+   Antes: la cámara reusaba una ubicación de hasta 2 minutos (y la del seguimiento en vivo de hasta 10), pedía al celu
+   una «de hasta 1 minuto» y una lectura imprecisa (por antenas, ±1 km) pisaba una buena. Ahora: lecturas de hasta
+   15–20 s, la cámara pide la ubicación del momento y se queda con la más precisa reciente. Bandera __v205No. */
+(function () {
+  "use strict";
+  if (window.__v205No) return;
+  // ¿Me quedo con la nueva o con la anterior? La anterior gana solo si es reciente (≤ 20 s), buena (≤ 50 m)
+  // y la nueva es mucho peor (más de 100 m y más del doble).
+  window.__gps205Mejor = function (viejo, nuevo) {
+    if (!nuevo || nuevo.lat == null) return viejo || null;
+    if (!viejo || viejo.lat == null) return nuevo;
+    const pv = +viejo.prec || +viejo.acc || 9999, pn = +nuevo.prec || +nuevo.acc || 9999;
+    const reciente = Date.now() - (+viejo.ts || 0) <= 2e4;
+    if (reciente && pv <= 50 && pn > Math.max(100, pv * 2)) return viejo;
+    return nuevo;
+  };
+  window.__gps205 = { version: 205 };
+})();
+</script>
