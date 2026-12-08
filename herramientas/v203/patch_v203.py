@@ -119,7 +119,7 @@ R("""    Object.values(d).forEach((e) => {
     }));""", """    Object.values(d).forEach((e) => {
       e.hojas.guias !== "editar" && (e.hojas.guias = "ver");
     }),
-    window.__v203No || ["cuadrilla", "operario"].forEach((r) => { d[r].hojas.calc = d[r].hojas.plan = d[r].hojas.normas = "oculto"; }));   // v203""")
+    window.__v203No || ["cuadrilla", "operario"].forEach((r) => { d[r].hojas.calc = d[r].hojas.plan = d[r].hojas.normas = "oculto"; d[r].txt = "Marca sus tareas; mira el pañol, el mapa y las guías"; }));   // v203""")
 R("""    if (e === "tablero") return !window.__v155No && m() && m().rol === "direccion" ? "oculto" : "editar";""",
   """    if (e === "tablero") return (!window.__v155No && m() && m().rol === "direccion") || (!window.__v203No && m() && /^(cuadrilla|operario)$/.test(m().rol || "")) ? "oculto" : "editar";   // v203: la cuadrilla sin «Mi tablero\"""")
 R("""<button type="button" class="cd-link" data-cd="calc">Cálculos rápidos</button>""",

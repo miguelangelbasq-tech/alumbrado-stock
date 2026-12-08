@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="ema-version" content="2026-12-08 14:12 · 465519">
+<meta name="ema-version" content="2026-12-08 14:41 · 4369eb">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="relojitosAhorro">
 (function () {
@@ -11552,7 +11552,7 @@ html,body{
 <div class="header-divider"></div>
 <div class="header-text">
 <h1>Alumbrado Público</h1>
-<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-08 14:12 · 465519</span></div>
+<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-08 14:41 · 4369eb</span></div>
 <p>Calculadora de materiales y gestión de cuadrillas · EMA Servicios</p>
 </div>
 </div>
@@ -70495,7 +70495,7 @@ No va a sumar puntos ni avance hasta que la cierres.`)
     Object.values(d).forEach((e) => {
       e.hojas.guias !== "editar" && (e.hojas.guias = "ver");
     }),
-    window.__v203No || ["cuadrilla", "operario"].forEach((r) => { d[r].hojas.calc = d[r].hojas.plan = d[r].hojas.normas = "oculto"; }));   // v203
+    window.__v203No || ["cuadrilla", "operario"].forEach((r) => { d[r].hojas.calc = d[r].hojas.plan = d[r].hojas.normas = "oculto"; d[r].txt = "Marca sus tareas; mira el pañol, el mapa y las guías"; }));   // v203
   const D = {
       viewInicio: "inicio",
       viewRegistro: "registro",
@@ -200970,7 +200970,9 @@ html.a203 #mtApp .mt-tarea.a3-u .nm-tf-cab,html.a203 #mtApp .mt-tarea.a3-u .nm-t
 html.a203 #mtApp .mt-tarea.a3-u .nm-sacar{background:#fff!important;color:var(--navy,#28285E)!important;border:1.5px solid #c9d6e3!important;box-shadow:none!important}
 .vim-cab.a3-ts{background:#EAF2F7;border-radius:14px;padding:10px 12px;font-size:14px;color:#475569}
 .vim-cab.a3-ts b{color:#0D1424;font-family:"JetBrains Mono",monospace}
-.vim-cab.a3-ts .a3-dur{display:inline;margin-left:4px;color:#6E7C93}
+.vim-cab.a3-ts>span{display:block!important;line-height:1.5}
+.vim-cab.a3-ts b,.vim-cab.a3-ts small{display:inline!important;margin:0!important}
+.vim-cab.a3-ts .a3-dur{margin-left:6px!important;color:#6E7C93}
 .a3{margin:12px 0 4px}
 .a3-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .a3-slot{position:relative;height:118px;border-radius:18px;border:2px dashed #b8c9d8;background:#f6fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 14px var(--disp,inherit);color:#475569;padding:0;margin:0;width:100%;min-height:44px;cursor:pointer;overflow:hidden}

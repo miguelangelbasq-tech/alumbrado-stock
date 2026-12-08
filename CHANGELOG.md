@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v203 — 08/12/2026 · La cuadrilla, más liviana + Mis tareas sin lo que sobra (publicada en GitHub; sello `2026-12-08 14:12 · 465519`)
+## v203 — 08/12/2026 · La cuadrilla, más liviana + Mis tareas sin lo que sobra (publicada en GitHub; sello `2026-12-08 14:41 · 4369eb`)
 **Pedido (Ángel, 08/12):** «está muy lenta la app… el celu de uno de la cuadrilla, muy lento para moverse de un lugar a otro»; y con capturas de Mis tareas tachando «Tus puntos», «Hola, Marcos» y «Herramientas a tu cargo», «Mis horas» marcado «inicio y fin», y el nombre de la tarea encimado con «Te tocan…».
 **Qué pasaba:** el celu de la cuadrilla tiene armada por atrás toda la app de la oficina (≈ 38.000 elementos, aunque no la vea) y varios vigías la recorrían entera cada segundo o con cada cambio. Lo más pesado: la lista de «Hechas» del Itemizado (≈ 16.000 elementos) que la cuadrilla nunca ve.
 **Cambios (`herramientas/v203/patch_v203.py` sobre el ORIGINAL 202, bandera `__v203No`):**
@@ -13,7 +13,7 @@ Autor: Miguel Ángel Díaz © 2026
 - **La tarjeta de la tarea, opción A** (Ángel eligió la A entre las 3 maquetas, `herramientas/v203/maquetas/`; módulo `tarjetaA203`): arriba las tareas y deslizar como siempre; el nombre de la tarea, abajo solo lo tuyo («Te tocan 5 luminarias», sin la lista de los compañeros) y debajo «▶ Voy a iniciar» (arrancada: «▶ Empezaste 08:20 · terminaste —»). En las tareas por columna, un cuadro por cada columna tuya (tocás = la cámara de esa columna; con foto queda hecha, con la foto adentro), «✓ 1 de 4 con foto», «📤 Listo, mandar» (marca «Se hizo» con la cantidad = las fotos y abre el «Listo, enviar» de siempre) y «✗ No se pudo hacer» (el «No se hizo» con el porqué; si ya hay fotos: «Las que faltan no se pudieron hacer», manda lo que tiene foto). Sin «Se hizo / No se hizo» a la vista ni «¿Cuánto?» en las tareas por columna (en las de metros, zanja, sigue «¿Cuánto?»). Por dentro todo pasa por los botones de siempre: seguridad, «Voy a iniciar», tiempo por columna, envío.
 **Medido** (celu 390×844, CPU ×4, 250 obras, Juan tocando Puntos · Hoy · Galería · Hoy · Perfil · Hoy): tareas largas 747 ms → 486 ms; recorrer la página entera ≈ 40 % más rápido.
 **Pruebas:** `t_v203` 32/32 PC · 32/32 celu (6 grupos). Con la v203 prendida (`V203=1`): `t_circuito` 16/16 · 16/16, `t_v131` 28/28 · 29/29, `t_v138` 68/68 · 69/69, `t_v147` 53/53 · 118/118, `t_v165` 59/59 · 59/59, `t_v166` 38/38 · 38/38, `t_v171` 36/36 · 36/36, `t_v173` 51/51 · 51/51, `t_v187` 30/30 · 30/30, `t_v188` 32/32 · 49/50 (el control con `__v188No` depende de en qué momento cae el relojito de 1 s: también falla con la v203 apagada; sin cambios en ese camino), `t_v191` 112/112 · 112/112, `t_v193` 45/45 · 45/45, `t_v194` 40/40 · 40/40, `t_v201` 36/36 · 36/36, `t_v202` 15/15 · 15/15. `t_v142` se corta en «Cómo se hace» igual que con la v202 (la carpeta de guías).
-**Huellas:** ORIGINAL `604bd2937628e077458d13a6573b51212c0bac7b3f63902f0e050acbf9e71ca5` · index `e22ea1b27d0f38180f2759ef5d7471cda42618e19cbaedff4fa74171c7b4537d`.
+**Huellas:** ORIGINAL `8cb6bab69032790137d2c24dfa46eddd20de889ddd90d32e5bf550fb285e1508` · index `fdc53aa61ebe4c6949a382e9e26d9de1b505617ccce04a1286727f0db34a29e4`.
 
 ## v202 — 07/12/2026 · Se ve prolijo: Historial de cambios y «Sin cerrar» (publicada en GitHub; sello `2026-12-07 16:03 · 7cf5ac`)
 **Pedido (Ángel, 07/12, con dos capturas):** «mirá cómo se ve todo esto».
