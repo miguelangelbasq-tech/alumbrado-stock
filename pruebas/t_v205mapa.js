@@ -15,7 +15,7 @@ function datosM() { const d = datos155(); const { datosGrande } = require('./dat
     res[viejo ? 'antes' : 'ahora'] = { ms, ...r };
     c(r.n > 100, (viejo ? '[antes] ' : '') + 'el Mapa muestra los nombres de las obras: ' + r.n + ' · ' + ms + ' ms');
     // volver a dibujar (cambia la selección) también queda bien
-    if (!viejo) { await p.evaluate(() => { mapaFirmaObras = ''; renderMapaObras(); }); await p.waitForTimeout(800); const r2 = await p.evaluate(() => document.querySelectorAll('.leaflet-tooltip.mapa-etiqueta').length); c(r2 === r.n, 'redibujar el Mapa deja las mismas etiquetas: ' + r2); }
+    { await p.evaluate(() => { mapaFirmaObras = ''; renderMapaObras(); }); await p.waitForTimeout(4000); const r2 = await p.evaluate(() => document.querySelectorAll('.leaflet-tooltip.mapa-etiqueta').length); c(r2 === r.n, (viejo ? '[antes] ' : '') + 'redibujar el Mapa deja las mismas etiquetas: ' + r2); }
     c(!(A.errores || []).length, 'sin errores ' + (A.errores || []).slice(0, 2).join(' | '));
     await A.browser.close();
   }
