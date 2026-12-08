@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v203 — 08/12/2026 · La cuadrilla, más liviana + Mis tareas sin lo que sobra (sin publicar; sello `2026-12-08 14:12 · 465519`)
+## v203 — 08/12/2026 · La cuadrilla, más liviana + Mis tareas sin lo que sobra (publicada en GitHub; sello `2026-12-08 14:12 · 465519`)
 **Pedido (Ángel, 08/12):** «está muy lenta la app… el celu de uno de la cuadrilla, muy lento para moverse de un lugar a otro»; y con capturas de Mis tareas tachando «Tus puntos», «Hola, Marcos» y «Herramientas a tu cargo», «Mis horas» marcado «inicio y fin», y el nombre de la tarea encimado con «Te tocan…».
 **Qué pasaba:** el celu de la cuadrilla tiene armada por atrás toda la app de la oficina (≈ 38.000 elementos, aunque no la vea) y varios vigías la recorrían entera cada segundo o con cada cambio. Lo más pesado: la lista de «Hechas» del Itemizado (≈ 16.000 elementos) que la cuadrilla nunca ve.
 **Cambios (`herramientas/v203/patch_v203.py` sobre el ORIGINAL 202, bandera `__v203No`):**
