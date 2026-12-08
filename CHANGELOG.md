@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v205 — 08/12/2026 · El GPS de las fotos fresco, la ubicación en Perfil y la oficina más rápida (en GitHub, rama de trabajo)
+## v205 — 08/12/2026 · El GPS de las fotos fresco, la ubicación en Perfil y la oficina más rápida (publicada en GitHub 08/12; sello `2026-12-08 17:36 · 196512`)
 **Pedido (Ángel, 08/12):** «revisá el tema del GPS… la ubicación que te saca la cámara… me tira como en otra dirección y cuando estoy en otra» · (captura del menú de Marcos) «eso que marqué —Ubicación activa y Sesión iniciada— … es mejor si se puede poner dentro de Perfil» · «tratá de que te quede igual el tema de oficina y dirección… velocidades».
 **El GPS (lo que pasaba):** la cámara reusaba la ubicación guardada hasta 2 min (y la del seguimiento en vivo hasta 2 min, para otros usos hasta 10), le pedía al celu una lectura «de hasta 1 minuto», aceptaba que una imprecisa (por antenas, ±1 km) pisara una buena, y al sacar la foto la marcaba «de ahora» aunque fuera vieja. Moverse a otra obra y sacar enseguida: la píldora de la cámara seguía diciendo la obra anterior.
 **Cambios (`herramientas/v205/patch_v205.py` sobre el ORIGINAL 204, módulos `gps205`, `menu205`, `rapido205`, bandera `__v205No`):**
