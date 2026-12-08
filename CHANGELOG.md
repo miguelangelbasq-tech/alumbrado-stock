@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v204 — 08/12/2026 · La cuadrilla, más rápida: la foto al instante (en GitHub, rama de trabajo; sello `2026-12-08 15:26 · f86fa5`)
+## v204 — 08/12/2026 · La cuadrilla, más rápida: la foto al instante (publicada en GitHub 08/12; sello `2026-12-08 15:26 · f86fa5`)
 **Pedido (Ángel, 08/12):** «revisá cómo mejorar la velocidad de todo lo de la cuadrilla, movimiento, fotos… no puede ser tan lento, trabarse, tildarse, o que tarde mucho en verse la foto».
 **Qué se midió** (celu 390×844 con el procesador ×4, 250 obras, Juan): en Mis tareas la foto llegaba al aparato en 0,1 s pero el cuadro de la columna la mostraba recién cuando terminaba de subir a la nube (3,4 s en la prueba; con 4G flojo, mucho más). Al abrir la orden, la lengüeta del Asistente medía los bordes del celu cada 5 s agregando y sacando un elemento (obligaba a rearmar la pantalla). La Galería se dibujaba una vez por cada álbum que llegaba.
 **Cambios (`herramientas/v204/patch_v204.py` sobre el ORIGINAL 203, módulo `rapido204`, bandera `__v204No`):**
