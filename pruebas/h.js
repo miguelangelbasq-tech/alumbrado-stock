@@ -138,6 +138,7 @@ async function abrir(op = {}) {
   if (!op.v198 && !process.env.V198) await page.addInitScript(() => { window.__v198No = true; });   // v198: las pruebas viejas con los puntos por rol × horas; v198:true (o V198=1) prueba los puntos por las tareas
   if (!op.v199 && !process.env.V199) await page.addInitScript(() => { window.__v199No = true; });   // v199: las pruebas viejas sin los remitos en la ficha ni la Galería de la oficina; v199:true (o V199=1) los prueba
   if (!op.v201 && !process.env.V201) await page.addInitScript(() => { window.__v201No = true; });   // v201: las pruebas viejas sin el día a día; v201:true (o V201=1) lo prueba
+  if (!op.v203 && !process.env.V203) await page.addInitScript(() => { window.__v203No = true; });   // v203: las pruebas viejas con Mis tareas y los vigías de antes; v203:true (o V203=1) lo prueba
   if (op.antes) await page.addInitScript(op.antes, op.antesArg === undefined ? null : op.antesArg);   // v109: preparar la página (p. ej. simular la app de Android)
   if (op.sesion) await page.addInitScript(e => { if (!sessionStorage.getItem('stub.sesion0')) { sessionStorage.setItem('stub.sesion', e); sessionStorage.setItem('stub.sesion0', '1'); } }, op.sesion + '@' + DOM);
   const errores = [];
