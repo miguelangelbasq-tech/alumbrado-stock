@@ -75,5 +75,26 @@ const datos = () => { const d = datos147(); d.db.herramientas = Object.assign({}
     console.log('  tareas largas moviéndose por la barra: antes ' + a + ' ms · ahora ' + b + ' ms');
     c(b < a, 'menos trabajo al moverse (' + b + ' contra ' + a + ' ms)');
   }
+  if (SOLO(4)) {
+    const d = datos(); d.db.usuarios.uJuan.ajustes = null;   // sin ajustes: lo que da el rol
+    const A = await abrir(Object.assign({ datos: d, sesion: 'juan', cel: true, espera: 6000 }, OP)); const p = A.page;
+    await p.evaluate(() => window.abrirMenuLateral && window.abrirMenuLateral()); await p.waitForTimeout(1200);
+    const r = await p.evaluate(() => { const v = (k) => { const b = document.querySelector('#menuLista .menu-item[data-vista="' + k + '"]'); return !!b && getComputedStyle(b).display !== 'none'; }; const h = document.getElementById('menuHerr203');
+      return { perm: ['tablero', 'normas', 'plan', 'calc'].map((k) => PERMISOS.permiso(k)), vis: ['tablero', 'normas', 'plan', 'calc'].filter(v), mt: PERMISOS.permiso('mistareas'), mapa: PERMISOS.permiso('mapa'), herr: !!h && getComputedStyle(h).display !== 'none' && h.textContent, calcLink: !!document.querySelector('#cdApp [data-cd="calc"]') }; });
+    c(r.perm.every((x) => x === 'oculto') && !r.vis.length, 'la cuadrilla sin Mi tablero, Normas, Planificación ni Cálculos rápidos (' + r.perm.join(',') + ' · a la vista: ' + r.vis.join(',') + ')');
+    c(r.mt === 'editar' && r.mapa === 'ver', 'Mis tareas y el Mapa siguen');
+    c(!r.calcLink, 'el Inicio «Hoy» sin «Cálculos rápidos»');
+    c(/Mis herramientas \(1\)/.test(r.herr || ''), 'en el menú «🧰 Mis herramientas (1)» (' + r.herr + ')');
+    await p.click('#menuHerr203'); await p.waitForTimeout(700);
+    const h = await p.evaluate(() => { const o = document.getElementById('mh203Ov'); return o ? o.innerText : ''; });
+    c(/H-270/.test(h) && /Alicate/.test(h), 'la hoja muestra sus herramientas');
+    await p.click('#mh203Ov [data-mh="x"]'); await p.waitForTimeout(300);
+    c(!(await p.$('#mh203Ov')), 'se cierra con ✕');
+    await A.browser.close();
+    const B = await abrir(Object.assign({ datos: datos147(), sesion: 'admin', cel, espera: 6000 }, OP));
+    const o = await B.page.evaluate(() => ({ p: ['tablero', 'normas', 'plan', 'calc'].map((k) => PERMISOS.permiso(k)), h: !!document.getElementById('menuHerr203') && getComputedStyle(document.getElementById('menuHerr203')).display !== 'none' }));
+    c(o.p.every((x) => x === 'editar') && !o.h, 'la oficina igual que siempre');
+    await B.browser.close();
+  }
   c.fin();
 })();

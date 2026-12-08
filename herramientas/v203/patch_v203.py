@@ -113,6 +113,23 @@ R('''  function ua() {
         return;
       }
     }''')
+# (8) la cuadrilla sin Mi tablero, Normas y planos, Planificación ni Cálculos rápidos (Ángel 08/12: «nadie los usa»)
+R("""    Object.values(d).forEach((e) => {
+      e.hojas.guias !== "editar" && (e.hojas.guias = "ver");
+    }));""", """    Object.values(d).forEach((e) => {
+      e.hojas.guias !== "editar" && (e.hojas.guias = "ver");
+    }),
+    window.__v203No || ["cuadrilla", "operario"].forEach((r) => { d[r].hojas.calc = d[r].hojas.plan = d[r].hojas.normas = "oculto"; }));   // v203""")
+R("""    if (e === "tablero") return !window.__v155No && m() && m().rol === "direccion" ? "oculto" : "editar";""",
+  """    if (e === "tablero") return (!window.__v155No && m() && m().rol === "direccion") || (!window.__v203No && m() && /^(cuadrilla|operario)$/.test(m().rol || "")) ? "oculto" : "editar";   // v203: la cuadrilla sin «Mi tablero\"""")
+R("""<button type="button" class="cd-link" data-cd="calc">Cálculos rápidos</button>""",
+  """${window.__v203No ? '<button type="button" class="cd-link" data-cd="calc">Cálculos rápidos</button>' : ""}""")
+# (9) herramientas: un ítem del menú «🧰 Mis herramientas»
+R("""  function na() {
+    const a = d("viewMisTareas"),""", """  window.__herr203 = (p) => R(p).map((s) => ({ codigo: s.codigo, nombre: s.nombre, desde: j(s.asignada.desde), mini: s.fotoMini || "", ico: x[s.cat] || "🧰" }));   // v203
+  function na() {
+    const a = d("viewMisTareas"),""")
+
 # Mis tareas: sin «Hola», sin «Tus puntos», sin herramientas; «Inicio» y «Fin»
 R('''    a += `<div class="mt-hola"><span class="mt-av"''', '''    window.__v203No && (a += `<div class="mt-hola"><span class="mt-av"''')
 R('''<small>${l(bt(H()))} · tus tareas</small></div></div>`;''', '''<small>${l(bt(H()))} · tus tareas</small></div></div>`);''')
@@ -133,6 +150,8 @@ R('''.mt-horas input{
 .mt-horas input{
   flex:1 1 0;''')
 
+MOD = open(os.path.join(SRC, 'misHerr203.html'), encoding='utf-8').read()
+R('<script id="revisarAppDiag">', MOD + '\n<script id="revisarAppDiag">')
 ahora = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime('%Y-%m-%d %H:%M')
 if os.environ.get('SELLO'): ahora = os.environ['SELLO']
 m = re.search(r'· v (\d{4}-\d\d-\d\d \d\d:\d\d · [0-9a-f]{6})<', t); assert m

@@ -2,16 +2,17 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v203 — 08/12/2026 · La cuadrilla, más liviana + Mis tareas sin lo que sobra (sin publicar; sello `2026-12-08 13:23 · cca6db`)
+## v203 — 08/12/2026 · La cuadrilla, más liviana + Mis tareas sin lo que sobra (sin publicar; sello `2026-12-08 13:57 · eb66d1`)
 **Pedido (Ángel, 08/12):** «está muy lenta la app… el celu de uno de la cuadrilla, muy lento para moverse de un lugar a otro»; y con capturas de Mis tareas tachando «Tus puntos», «Hola, Marcos» y «Herramientas a tu cargo», «Mis horas» marcado «inicio y fin», y el nombre de la tarea encimado con «Te tocan…».
 **Qué pasaba:** el celu de la cuadrilla tiene armada por atrás toda la app de la oficina (≈ 38.000 elementos, aunque no la vea) y varios vigías la recorrían entera cada segundo o con cada cambio. Lo más pesado: la lista de «Hechas» del Itemizado (≈ 16.000 elementos) que la cuadrilla nunca ve.
 **Cambios (`herramientas/v203/patch_v203.py` sobre el ORIGINAL 202, bandera `__v203No`):**
 - La lista de «Hechas» del Itemizado no se arma en el celu de la cuadrilla (queda pendiente y se arma si se abre Avance): la página pasa de ≈ 38.000 a ≈ 22.000 elementos.
 - Los vigías miran solo lo nuevo: el teclado numérico y «Más info» (appCelular), los campos con sugerencias (sugerencias), la foto del material (materialesFichas), «Volver a las plazas» del «atrás» (atrasApp), la lista de pantallas (movPantallas) y el botón «Repartir la obra» (reparto194).
+- **El menú de la cuadrilla** (Ángel: «nadie los usa»): sin Mi tablero, Normas y planos, Planificación ni Cálculos rápidos (también el link de «Hoy»); Administración los puede volver a dar por persona en Usuarios y permisos. Y **«🧰 Mis herramientas (N)»** como ítem del menú, con su hoja.
 - **Mis tareas:** sin «⭐ Tus puntos» (está en «Puntos» de la barra), sin «Hola, …», sin «🧰 Herramientas a tu cargo»; «Mis horas» con «Inicio» y «Fin» escritos arriba de cada hora; el nombre de la tarea y la línea de abajo con más aire (no se enciman).
 **Medido** (celu 390×844, CPU ×4, 250 obras, Juan tocando Puntos · Hoy · Galería · Hoy · Perfil · Hoy): tareas largas 747 ms → 486 ms; recorrer la página entera ≈ 40 % más rápido.
-**Pruebas:** `t_v203` 15/15 PC · 15/15 celu. Con la v203 prendida (`V203=1`): `t_circuito` 16/16 · 16/16, `t_v131` 28/28 · 29/29, `t_v138` 68/68 · 69/69, `t_v147` 53/53 · 118/118, `t_v165` 59/59 · 59/59, `t_v166` 38/38 · 38/38, `t_v171` 36/36 · 36/36, `t_v173` 51/51 · 51/51, `t_v187` 30/30 · 30/30, `t_v188` 32/32 · 49/50 (el control con `__v188No` depende de en qué momento cae el relojito de 1 s: también falla con la v203 apagada; sin cambios en ese camino), `t_v191` 112/112 · 112/112, `t_v193` 45/45 · 45/45, `t_v194` 40/40 · 40/40, `t_v201` 36/36 · 36/36, `t_v202` 15/15 · 15/15. `t_v142` se corta en «Cómo se hace» igual que con la v202 (la carpeta de guías).
-**Huellas:** ORIGINAL `91be238a364a0690820057f81c98382cd107e15d2b9378cd216709bc7a48cccf` · index `cb9d9a7f47576f1fe70cec4b6d9363b68f3600b7ae9773a7876a1b40391ee999`.
+**Pruebas:** `t_v203` 22/22 (5 grupos). Diseño de la tarjeta de la tarea (opciones A, B, C) en `herramientas/v203/maquetas/`, esperando que Ángel elija. Con la v203 prendida (`V203=1`): `t_circuito` 16/16 · 16/16, `t_v131` 28/28 · 29/29, `t_v138` 68/68 · 69/69, `t_v147` 53/53 · 118/118, `t_v165` 59/59 · 59/59, `t_v166` 38/38 · 38/38, `t_v171` 36/36 · 36/36, `t_v173` 51/51 · 51/51, `t_v187` 30/30 · 30/30, `t_v188` 32/32 · 49/50 (el control con `__v188No` depende de en qué momento cae el relojito de 1 s: también falla con la v203 apagada; sin cambios en ese camino), `t_v191` 112/112 · 112/112, `t_v193` 45/45 · 45/45, `t_v194` 40/40 · 40/40, `t_v201` 36/36 · 36/36, `t_v202` 15/15 · 15/15. `t_v142` se corta en «Cómo se hace» igual que con la v202 (la carpeta de guías).
+**Huellas:** ORIGINAL `37909a07aa1a0bae3651483d8633d3d376723d5231291785cf683eadd8ac2c0e` · index `7462017417f5db3fc9fa6ac20facfc1802e83c6fe939012508907aa526876bab`.
 
 ## v202 — 07/12/2026 · Se ve prolijo: Historial de cambios y «Sin cerrar» (publicada en GitHub; sello `2026-12-07 16:03 · 7cf5ac`)
 **Pedido (Ángel, 07/12, con dos capturas):** «mirá cómo se ve todo esto».

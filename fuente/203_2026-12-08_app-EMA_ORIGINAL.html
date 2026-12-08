@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="ema-version" content="2026-12-08 13:23 · cca6db">
+<meta name="ema-version" content="2026-12-08 13:57 · eb66d1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="relojitosAhorro">
 (function () {
@@ -11552,7 +11552,7 @@ html,body{
 <div class="header-divider"></div>
 <div class="header-text">
 <h1>Alumbrado Público</h1>
-<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-08 13:23 · cca6db</span></div>
+<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-08 13:57 · eb66d1</span></div>
 <p>Calculadora de materiales y gestión de cuadrillas · EMA Servicios</p>
 </div>
 </div>
@@ -70490,7 +70490,8 @@ No va a sumar puntos ni avance hasta que la cierres.`)
   }),
     Object.values(d).forEach((e) => {
       e.hojas.guias !== "editar" && (e.hojas.guias = "ver");
-    }));
+    }),
+    window.__v203No || ["cuadrilla", "operario"].forEach((r) => { d[r].hojas.calc = d[r].hojas.plan = d[r].hojas.normas = "oculto"; }));   // v203
   const D = {
       viewInicio: "inicio",
       viewRegistro: "registro",
@@ -70590,7 +70591,7 @@ No va a sumar puntos ni avance hasta que la cierres.`)
       return !!(e && e.rol === "admin" && e.activo !== !1);
     };
   function y(e) {
-    if (e === "tablero") return !window.__v155No && m() && m().rol === "direccion" ? "oculto" : "editar";
+    if (e === "tablero") return (!window.__v155No && m() && m().rol === "direccion") || (!window.__v203No && m() && /^(cuadrilla|operario)$/.test(m().rol || "")) ? "oculto" : "editar";   // v203: la cuadrilla sin «Mi tablero"
     if (e === "mistareas")
       return window.__modoEmergencia ? "ver" : !window.__v155No && m() && m().rol === "direccion" ? "oculto" : "editar";
     if (e === "usuarios") return !g || !window.__fbUser ? "oculto" : !w() || f() ? "editar" : "oculto";
@@ -77769,6 +77770,7 @@ ${window.__herrIngreso ? window.__herrIngreso.formHtml(t) : ""}
           }, 150));
       } catch {}
   }
+  window.__herr203 = (p) => R(p).map((s) => ({ codigo: s.codigo, nombre: s.nombre, desde: j(s.asignada.desde), mini: s.fotoMini || "", ico: x[s.cat] || "🧰" }));   // v203
   function na() {
     const a = d("viewMisTareas"),
       t = d("mtApp");
@@ -160578,7 +160580,7 @@ ${b && b.fase !== "fin" && p ? `<button type="button" class="btn-primary cd-segu
               .join("")
           : '<div class="cd-vacio">No tenés avisos nuevos.</div>'
       }</div>
-<div class="cd-links"><button type="button" class="cd-link" data-cd="lista">Ver lista completa de Mis tareas</button><button type="button" class="cd-link" data-cd="calc">Cálculos rápidos</button></div></div>`),
+<div class="cd-links"><button type="button" class="cd-link" data-cd="lista">Ver lista completa de Mis tareas</button>${window.__v203No ? '<button type="button" class="cd-link" data-cd="calc">Cálculos rápidos</button>' : ""}</div></div>`),
       v
     );
   };
@@ -200894,6 +200896,56 @@ ${r.doc ? '<div class="v7-acc"><button type="button" class="btn-ghost" data-rm9=
   window.__dia201 = { ptsOt, ptsDe, eventosDe, dia, frenados, recibo, revisarQuincena, rendimiento, confirmar, reclamar, miResumen, miConf, misOtsHoy, tarjetaHoy, atender, supHallazgos, antesDeCerrar, abrir, cerrar, pintar, puede, HUECO_MIN, estado: () => ({ ST, SC }) };
 })();
 </script>
+<style id="misHerr203Css">
+#mh203Ov .mh-cuerpo{padding:0 0 8px}
+#mh203Ov .mh-f{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:10px 12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(13,20,36,.06)}
+#mh203Ov .mh-mini{flex:none;width:56px;height:56px;border-radius:14px;background:#EAF2F7;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden}
+#mh203Ov .mh-mini img{width:100%;height:100%;object-fit:cover}
+#mh203Ov .mh-tx{min-width:0}#mh203Ov .mh-tx .c{font-family:"JetBrains Mono",monospace;font-size:12px;color:#6E7C93}
+#mh203Ov .mh-tx b{display:block;font-size:15px}#mh203Ov .mh-tx small{color:#475569}
+#mh203Ov .mh-nada{padding:30px 10px;text-align:center;color:#475569}
+</style>
+<script id="misHerr203">
+// v203 · «🧰 Mis herramientas» en el menú de la cuadrilla (Ángel 08/12: «un ítem aparte de herramientas, no en todas partes»)
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const yo = () => { try { return (window.PERMISOS && PERMISOS.yo && PERMISOS.yo()) || null; } catch (e) { return null; } };
+  const crew = () => { const u = yo(); return !window.__v203No && !!u && /^(cuadrilla|operario)$/.test(u.rol || ""); };
+  function lista() { const u = yo(); try { return u && u.persona && window.__herr203 ? window.__herr203(u.persona) : []; } catch (e) { return []; } }
+  function cerrar() { const o = $("mh203Ov"); o && o.remove(); }
+  function abrir() {
+    cerrar();
+    const L = lista();
+    const o = document.createElement("div");
+    o.id = "mh203Ov"; o.className = "v7-ov"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Mis herramientas");
+    o.innerHTML = `<div class="v7-caja"><div class="v7-asa"></div><div class="v7-cab"><h3>🧰 Mis herramientas</h3><button type="button" class="v7-x" data-mh="x" aria-label="Cerrar">✕</button></div><div class="mh-cuerpo">`
+      + (L.length ? L.map((s) => `<div class="mh-f"><span class="mh-mini">${s.mini ? `<img src="${esc(s.mini)}" alt="">` : esc(s.ico)}</span><span class="mh-tx"><span class="c">${esc(s.codigo)}</span><b>${esc(s.nombre)}</b><small>desde el ${esc(s.desde)}</small></span></div>`).join("") + '<div class="ng-nota">Si se rompe o se pierde alguna, avisale al pañol.</div>'
+        : '<div class="mh-nada">No tenés herramientas a tu cargo.</div>')
+      + "</div></div>";
+    document.body.appendChild(o);
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target; if (!t || !t.closest) return;
+    if (t.closest("#menuHerr203")) { e.preventDefault(); try { window.cerrarMenuLateral && window.cerrarMenuLateral(); } catch (x) {} abrir(); return; }
+    if (t.closest('#mh203Ov [data-mh="x"]') || t.id === "mh203Ov") cerrar();
+  });
+  function menu() {
+    let b = $("menuHerr203");
+    if (!crew()) { if (b) b.style.display = "none"; return; }
+    const ref = $("menuGaleria199") && $("menuGaleria199").style.display !== "none" ? $("menuGaleria199") : $("menuCamara");
+    if (!b) { if (!ref) return; b = document.createElement("button"); b.type = "button"; b.className = "menu-item"; b.id = "menuHerr203"; b.innerHTML = '<span class="menu-ico">🧰</span>Mis herramientas'; ref.insertAdjacentElement("afterend", b); }
+    if (b.style.display) b.style.display = "";
+    const n = lista().length, h = '<span class="menu-ico">🧰</span>Mis herramientas' + (n ? ` (${n})` : "");
+    if (b.__h !== h) { b.innerHTML = h; b.__h = h; }
+  }
+  setInterval(menu, 3000); setTimeout(menu, 0);
+  document.addEventListener("permisos-listos", () => setTimeout(menu, 0));
+  window.__misHerr203 = { abrir, cerrar, lista, menu };
+})();
+</script>
+
 <script id="revisarAppDiag">
 window.revisarApp = function () {
   var o = function (r) {
