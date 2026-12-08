@@ -20,36 +20,54 @@
 })();
 </script>
 <style id="menu205Css">
-/* v205: «Ubicación activa» y «Sesión iniciada» van al final del menú */
-#menuLista > #uvMenuLinea{margin:14px 4px 6px}
-#menuLista > #menuSesion{margin-top:6px}
+/* v205: «Ubicación activa» va dentro de Perfil y «Sesión iniciada» sale del menú (Perfil ya tiene quién sos y «Cerrar sesión») */
+#menuLateral #uvMenuLinea{display:none !important}
+#menuSesion.m205-no{display:none}
+#viewPerfil #uv205{margin:0 0 14px}
+#viewPerfil #uv205 #uvMenuLinea{width:100%;margin:0;border-radius:18px;padding:12px 14px;text-align:left;min-height:44px}
 </style>
 <script id="menu205">
-/* v205 · el menú empieza por las pantallas (Ángel 08/12: «eso que marqué —Ubicación activa y Sesión iniciada—
-   ponerlo debajo de todo… que no esté ahí»): las dos cajas pasan al final de la lista del menú. Bandera __v205No. */
+/* v205 · el menú empieza por las pantallas (Ángel 08/12: «eso que marqué —Ubicación activa y Sesión iniciada— …
+   es mejor si se puede poner dentro de Perfil»): la línea de la ubicación pasa a Perfil (arriba de «Tus ajustes») y la caja
+   de la sesión no se muestra en el menú con la sesión iniciada (sin sesión sigue ahí, para entrar). Bandera __v205No. */
 (function () {
   "use strict";
   if (window.__v205No) return;
-  let ocupado = false;
+  let ocupado = false, ultimo = null;
   function acomodar() {
     if (ocupado) return;
-    const L = document.getElementById("menuLista"); if (!L) return;
-    const u = document.getElementById("uvMenuLinea"), s = document.getElementById("menuSesion");
-    const quiero = [u, s].filter(Boolean);
-    if (!quiero.length) return;
-    const n = L.children.length, cola = Array.prototype.slice.call(L.children, n - quiero.length);
-    if (quiero.every((e, i) => cola[i] === e)) return;   // ya están al final, en orden
     ocupado = true;
-    try { quiero.forEach((e) => L.appendChild(e)); } finally { ocupado = false; }
+    try {
+      const s = document.getElementById("menuSesion");
+      if (s) { const dentro = !!s.querySelector("#sesSalir"); if (s.classList.contains("m205-no") !== dentro) s.classList.toggle("m205-no", dentro); }
+      let u = document.getElementById("uvMenuLinea");
+      const P = document.getElementById("viewPerfil");
+      if (u) ultimo = u; else if (ultimo && !ultimo.isConnected && ultimo.__vivo205 !== false) u = ultimo;   // Perfil se redibujó y se la llevó: vuelve
+      if (u && P) {
+        let h = document.getElementById("uv205");
+        if (!h || !P.contains(h)) {
+          h = document.createElement("div"); h.id = "uv205";
+          const ref = P.querySelector("#pfMsg");
+          if (ref && ref.nextSibling) P.insertBefore(h, ref.nextSibling); else P.appendChild(h);
+        }
+        if (u.parentNode !== h) h.appendChild(u);
+      }
+    } finally { ocupado = false; }
   }
+  const OBS = new WeakSet();
+  function mirar(el, op) { if (el && !OBS.has(el)) { OBS.add(el); new MutationObserver(acomodar).observe(el, op); } }
   function enganchar() {
-    const L = document.getElementById("menuLista"), P = document.querySelector("#menuLateral .menu-panel");
-    if (!L || !P) return false;
-    const mo = new MutationObserver(acomodar);
-    mo.observe(L, { childList: true }); mo.observe(P, { childList: true });
-    acomodar(); return true;
+    mirar(document.getElementById("menuLista"), { childList: true });
+    mirar(document.querySelector("#menuLateral .menu-panel"), { childList: true });
+    mirar(document.getElementById("menuSesion"), { childList: true });
+    mirar(document.getElementById("viewPerfil"), { childList: true });
+    acomodar();
   }
-  if (!enganchar()) document.addEventListener("DOMContentLoaded", enganchar);
+  // los nodos se crean de a poco (la sesión, Perfil al abrirlo): se revisa al abrir el menú, al cambiar de pantalla y un rato al principio
+  document.addEventListener("DOMContentLoaded", enganchar);
+  document.addEventListener("click", () => { setTimeout(enganchar, 0); setTimeout(enganchar, 300); setTimeout(enganchar, 900); }, true);
+  let n = 0; const t = setInterval(() => { enganchar(); if (++n > 20) clearInterval(t); }, 1500);
+  enganchar();
   window.__menu205 = { acomodar };
 })();
 </script>
