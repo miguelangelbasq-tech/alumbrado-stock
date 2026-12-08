@@ -130,6 +130,22 @@ R("""  function na() {
   function na() {
     const a = d("viewMisTareas"),""")
 
+# (10) la tarjeta de la tarea, opción A (Ángel 08/12): solo lo tuyo, «Empezaste … · terminaste …», sin «¿Cuánto?» ni
+# «Se hizo / No se hizo»: las fotos de tus columnas dicen qué se hizo (módulo tarjetaA203)
+R("""      e.mio > 0
+        ? r.push(`Te tocan ${u(e.mio)} de ${u(e.prevTotal || e.prev)} ${E(t, e.prevTotal || e.prev)}`)""",
+  """      !window.__v203No
+        ? r.push(e.mio > 0 ? `Te tocan ${u(e.mio)} ${E(t, e.mio)}` : `Para toda la cuadrilla: ${u(e.resto)} ${E(t, e.resto)}`)
+        : e.mio > 0
+        ? r.push(`Te tocan ${u(e.mio)} de ${u(e.prevTotal || e.prev)} ${E(t, e.prevTotal || e.prev)}`)""")
+R("""      e.mio > 0 && e.resto > 0 && r.push(`+ ${u(e.resto)} de la cuadrilla`),
+      e.otros &&""", """      window.__v203No && e.mio > 0 && e.resto > 0 && r.push(`+ ${u(e.resto)} de la cuadrilla`),
+      window.__v203No && e.otros &&""")
+R("""(m.otrosEq ? " · otros: " + l(m.otrosEq) : "")""", """(m.otrosEq && window.__v203No ? " · otros: " + l(m.otrosEq) : "")""")
+R("""    return `<div class="vim-cab no-print on"><span><b>▶ En marcha desde ${hhmm(ini.ts)} · ${esc(durTxt(m))}</b>""",
+  """    if (!window.__v203No) return `<div class="vim-cab no-print on a3-ts"><span>▶ Empezaste <b>${hhmm(ini.ts)}</b> · terminaste <b>—</b> <small class="a3-dur">${esc(durTxt(m))}</small></span></div>`;   // v203
+    return `<div class="vim-cab no-print on"><span><b>▶ En marcha desde ${hhmm(ini.ts)} · ${esc(durTxt(m))}</b>""")
+
 # Mis tareas: sin «Hola», sin «Tus puntos», sin herramientas; «Inicio» y «Fin»
 R('''    a += `<div class="mt-hola"><span class="mt-av"''', '''    window.__v203No && (a += `<div class="mt-hola"><span class="mt-av"''')
 R('''<small>${l(bt(H()))} · tus tareas</small></div></div>`;''', '''<small>${l(bt(H()))} · tus tareas</small></div></div>`);''')
@@ -139,18 +155,24 @@ R('''    let t = c("mpCard");
 R('''    let i = d("mtHerr");
     const n = r ? R(r) : [];''', '''    let i = d("mtHerr");
     const n = r && window.__v203No ? R(r) : [];   // v203: sin «Herramientas a tu cargo» en Mis tareas''')
-R('''<div class="mt-horas"><input type="time" class="mt-hini" value="${l(s.ini || t.horaInicio || "")}"><span>→</span><input type="time" class="mt-hfin" value="${l(s.fin || t.horaFin || "")}"></div>''',
-  '''<div class="mt-horas">${window.__v203No ? "" : '<label class="mt-hl3"><span>Inicio</span>'}<input type="time" class="mt-hini" value="${l(s.ini || t.horaInicio || "")}">${window.__v203No ? "" : "</label>"}<span>→</span>${window.__v203No ? "" : '<label class="mt-hl3"><span>Fin</span>'}<input type="time" class="mt-hfin" value="${l(s.fin || t.horaFin || "")}">${window.__v203No ? "" : "</label>"}</div>''')
+R('''<div class="mt-bloque"><h4>Mis horas</h4><div class="mt-horas"><input type="time" class="mt-hini" value="${l(s.ini || t.horaInicio || "")}"><span>→</span><input type="time" class="mt-hfin" value="${l(s.fin || t.horaFin || "")}"></div>
+<div class="mt-ot-meta" style="margin-top:6px;">Si te fuiste antes o te quedaste más, cambialo.</div></div>''',
+  '''<div class="mt-bloque"><h4>Mis horas</h4>${window.__v203No ? "" : `<div class="mt-hres">▶ Empezaste <b>${l(s.ini || t.horaInicio || "—")}</b> · terminaste <b>${l(s.fin || t.horaFin || "—")}</b><button type="button" class="mt-hed" data-a3h="${l(t.id)}" aria-label="Cambiar las horas">✎ Cambiar</button></div>`}<div class="mt-horas${window.__v203No || (window.__a3h && window.__a3h[t.id]) ? "" : " a3-cerr"}">${window.__v203No ? "" : '<label class="mt-hl3"><span>Empezaste</span>'}<input type="time" class="mt-hini" value="${l(s.ini || t.horaInicio || "")}">${window.__v203No ? "" : "</label>"}<span>→</span>${window.__v203No ? "" : '<label class="mt-hl3"><span>Terminaste</span>'}<input type="time" class="mt-hfin" value="${l(s.fin || t.horaFin || "")}">${window.__v203No ? "" : "</label>"}</div>
+<div class="mt-ot-meta${window.__v203No || (window.__a3h && window.__a3h[t.id]) ? "" : " a3-cerr"}" style="margin-top:6px;">Si te fuiste antes o te quedaste más, cambialo.</div></div>''')
 R('''.mt-horas input{
   flex:1 1 0;''', '''.mt-hl3{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;margin:0;font:700 12.5px var(--disp);color:var(--text-soft)}   /* v203 */
 .mt-hl3 input{flex:none!important}
+.mt-horas.a3-cerr,.mt-ot-meta.a3-cerr{display:none!important}
+.mt-hres{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#EAF2F7;border-radius:14px;padding:8px 8px 8px 12px;font-size:14.5px;color:#475569}
+.mt-hres b{color:#0D1424;font-family:"JetBrains Mono",monospace}
+.mt-hed{margin-left:auto;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid #c9d6e3;background:#fff;color:#1E6F91;font-weight:700}
 .mt-tarea>.t,.mt-tarea>.d{position:relative;overflow-wrap:anywhere}
 .mt-tarea>.d{line-height:1.4;margin-top:6px}
 .mt-horas>span{align-self:flex-end;padding-bottom:12px}
 .mt-horas input{
   flex:1 1 0;''')
 
-MOD = open(os.path.join(SRC, 'misHerr203.html'), encoding='utf-8').read()
+MOD = open(os.path.join(SRC, 'misHerr203.html'), encoding='utf-8').read() + '\n' + open(os.path.join(SRC, 'tarjetaA203.html'), encoding='utf-8').read()
 R('<script id="revisarAppDiag">', MOD + '\n<script id="revisarAppDiag">')
 ahora = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime('%Y-%m-%d %H:%M')
 if os.environ.get('SELLO'): ahora = os.environ['SELLO']

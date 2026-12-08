@@ -1,0 +1,131 @@
+<style id="tarjetaA203Css">
+/* v203 · la tarjeta de la tarea, opción A (Ángel 08/12) */
+html.a203 #mtApp .mt-tarea.mtc-on{display:flex;flex-direction:column}
+html.a203 #mtApp .mt-tarea.mtc-on>*{order:20}
+html.a203 #mtApp .mt-tarea.mtc-on>.mtc-nav{order:0}
+html.a203 #mtApp .mt-tarea.mtc-on>.mtc-cnt{display:none}
+html.a203 #mtApp .mt-tarea.mtc-on>.t{order:1}
+html.a203 #mtApp .mt-tarea.mtc-on>.d{order:2;font-size:15px;color:var(--text,#0D1424);margin-top:6px}
+html.a203 #mtApp .mt-tarea.mtc-on>.vim-cab{order:3;margin-top:12px}
+html.a203 #mtApp .mt-tarea.mtc-on>.pst-mtcab{order:4}
+html.a203 #mtApp .mt-tarea.mtc-on>.mt-guia{order:4;align-self:flex-start}
+html.a203 #mtApp .mt-tarea:not(.no)>.mt-dos{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0);opacity:0;pointer-events:none;margin:0!important;padding:0!important}
+html.a203 #mtApp .mt-tarea.a3-u .mt-cant{display:none}
+html.a203 #mtApp .mt-tarea.a3-u .nm-tf-cab,html.a203 #mtApp .mt-tarea.a3-u .nm-tira{display:none}
+html.a203 #mtApp .mt-tarea.a3-u .nm-sacar{background:#fff!important;color:var(--navy,#28285E)!important;border:1.5px solid #c9d6e3!important;box-shadow:none!important}
+.vim-cab.a3-ts{background:#EAF2F7;border-radius:14px;padding:10px 12px;font-size:14px;color:#475569}
+.vim-cab.a3-ts b{color:#0D1424;font-family:"JetBrains Mono",monospace}
+.vim-cab.a3-ts .a3-dur{display:inline;margin-left:4px;color:#6E7C93}
+.a3{margin:12px 0 4px}
+.a3-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.a3-slot{position:relative;height:118px;border-radius:18px;border:2px dashed #b8c9d8;background:#f6fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 14px var(--disp,inherit);color:#475569;padding:0;margin:0;width:100%;min-height:44px;cursor:pointer;overflow:hidden}
+.a3-slot .ic{font-size:28px;line-height:1}
+.a3-slot.ok{border:0;background:#33404a;color:#fff;cursor:default}
+.a3-slot.ok img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.a3-slot.ok span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 8px;background:linear-gradient(#0000,#000a);text-align:center;pointer-events:none}
+.a3-slot.ok:after{content:"✓";position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:#34C759;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;pointer-events:none}
+.a3-prog{margin-top:10px;font-size:14px;font-weight:700;color:#475569}
+.a3-prog.algo{color:#1f7a3a}
+.a3-listo{margin-top:12px!important;width:100%}
+.a3-no{display:block;width:100%;margin:6px 0 0;min-height:44px;background:none;border:0;color:#b42318;font:700 15px var(--disp,inherit);cursor:pointer}
+.a3-msg{margin-top:6px;font-size:13px;color:#475569;min-height:1em}
+</style>
+<script id="tarjetaA203">
+// v203 · la tarjeta de la tarea, opción A (Ángel 08/12: «se hizo o no se hizo… es obvio que se hizo, si no, no sacaría
+// la foto»; «¿cuánto? al pedo»). En las tareas por columna: un cuadro por cada columna tuya (tocás = la cámara de esa
+// columna; con foto = hecha), «✓ 1 de 2 con foto», «📤 Listo, mandar» (marca «Se hizo» con la cantidad = las fotos y
+// manda por el camino de siempre) y «✗ No se pudo hacer» (el «No se hizo» de siempre, con el porqué).
+// Por dentro, lo mismo de antes: los cuadros tocan los botones escondidos de cada fila.
+(function () {
+  "use strict";
+  const off = () => !!window.__v203No;
+  if (!off()) document.documentElement.classList.add("a203");
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const intentar = (f, d) => { try { return f(); } catch (e) { return d; } };
+  const cerrada = (o) => !!(o && (o.estado === "Terminada" || o.estado === "Anulada" || (o.cierre && o.cierre.cerradoTs)));
+  const envDe = (o, k) => intentar(() => window.__envioTarea && window.__envioTarea.envDe ? window.__envioTarea.envDe(o, k) : null, null);
+  const porUnidad = (m) => intentar(() => { const c = window.catFotoDeTarea ? window.catFotoDeTarea(m.label) : "otra"; return !!(window.catFotoPideNum && window.catFotoPideNum(c)); }, false);
+  const tpl = document.createElement("template");
+  function filas(h) {
+    tpl.innerHTML = h;
+    return [].slice.call(tpl.content.querySelectorAll(".fl-filas > .fl-fila")).map((f) => {
+      const ok = f.classList.contains("hecha");
+      const nom = ok ? ((f.querySelector(".fl-nom") || {}).firstChild || {}).textContent || "" : ((f.querySelector(".fl-nom-btn b") || {}).textContent || "");
+      const img = f.querySelector("img.fl-mini");
+      return { ok, n: String(nom).replace(/^✅\s*/, "").trim(), img: img ? img.outerHTML : "" };
+    });
+  }
+  function bloque(o, a, c, h, unidades) {
+    if (off() || !o || !a || cerrada(o) || envDe(o, a.k)) return "";
+    if (c && !c.hecho) return "";
+    const R = unidades ? filas(h) : [];
+    const k = R.filter((r) => r.ok).length;
+    let s = `<div class="a3 no-print" data-a3k="${esc(a.k)}">`;
+    if (R.length) {
+      s += `<div class="a3-slots">${R.map((r, i) => r.ok ? `<div class="a3-slot ok">${r.img}<span>${esc(r.n)}</span></div>` : `<button type="button" class="a3-slot" data-a3i="${i}" aria-label="Sacar la foto de ${esc(r.n || "la columna")}"><span class="ic">📷</span>${esc(r.n || "¿Cuál es?")}</button>`).join("")}</div>`;
+      s += `<div class="a3-prog${k ? " algo" : ""}">${k ? `✓ ${k} de ${R.length} con foto` : "Sacale la foto a cada una cuando la terminás"}</div>`;
+    }
+    if (!(c && c.hecho)) {
+      s += `<button type="button" class="btn-primary a3-listo" data-a3="listo" data-a3n="${unidades ? k : ""}">📤 Listo, mandar</button>`;
+      s += `<button type="button" class="a3-no" data-a3="no" data-a3n="${unidades ? k : ""}">✗ ${R.length > 1 && k ? "Las que faltan no se pudieron hacer" : "No se pudo hacer"}</button>`;
+    }
+    return s + `<div class="a3-msg" role="status"></div></div>`;
+  }
+  function envolver(nombre, unidades) {
+    const o0 = window[nombre]; if (typeof o0 != "function" || o0.__a203) return;
+    const n = function (t, a, I, N, c) { const h = o0.apply(this, arguments); if (off() || !h || !t || !a) return h; return bloque(t, a, c, h, unidades) + h; };
+    window.__heredar && window.__heredar(n, o0); n.__a203 = 1; window[nombre] = n;
+  }
+  function envolverClase() {
+    const o0 = window.__mtTareaClase; if (o0 && o0.__a203) return;
+    const n = function (t, m, c) { const r = typeof o0 == "function" ? o0.apply(this, arguments) || "" : ""; return off() || !m || !porUnidad(m) ? r : r + " a3-u"; };
+    if (o0) window.__heredar && window.__heredar(n, o0); n.__a203 = 1; window.__mtTareaClase = n;
+  }
+  function enganchar() { envolver("mtFotosLista", true); envolver("mtTomasHtml", false); envolverClase(); }
+  enganchar(); setTimeout(enganchar, 0); document.addEventListener("DOMContentLoaded", enganchar); setTimeout(enganchar, 3000);
+
+  const card = (k) => { try { return document.querySelector('#mtApp .mt-tarea[data-k="' + (window.CSS && CSS.escape ? CSS.escape(k) : k) + '"]'); } catch (e) { return null; } };
+  const esperar = (f, ms) => new Promise((res) => { const t0 = Date.now(); const v = () => { const r = intentar(f, null); if (r || Date.now() - t0 > ms) return res(r); setTimeout(v, 150); }; v(); });
+  const msg = (k, txt) => { const c = card(k), m = c && c.querySelector(".a3-msg"); m && (m.textContent = txt); };
+  let corriendo = false;
+  async function listo(k, cant) {
+    if (corriendo) return; corriendo = true;
+    try {
+      let c = card(k); if (!c) return;
+      if (!c.classList.contains("si")) {
+        const b = c.querySelector('.mt-dos [data-m="si"]'); if (!b) return;
+        b.click();   // si la tarea no arrancó, sale el «▶ Voy a iniciar» de siempre y sigue solo
+        c = await esperar(() => { const x = card(k); return x && x.classList.contains("si") && x.querySelector('[data-et="si"]') ? x : null; }, 45000);
+        if (!c) return;
+      }
+      const inp = c.querySelector(".mt-cant-in");
+      if (inp && cant > 0 && String(inp.value) !== String(cant)) { inp.value = String(cant); inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); await new Promise((r) => setTimeout(r, 450)); c = card(k) || c; }
+      if (!c.classList.contains("a3-u")) return;   // zanja, tablero…: queda «¿Cuánto?» y «Listo, enviar» para completar
+      const e = c.querySelector('[data-et="si"]'); e && e.click();
+    } finally { corriendo = false; }
+  }
+  document.addEventListener("click", (ev) => {
+    const t = ev.target; if (off() || !t || !t.closest) return;
+    const hb = t.closest("#mtApp [data-a3h]");
+    if (hb) { ev.preventDefault(); window.__a3h = window.__a3h || {}; window.__a3h[hb.dataset.a3h] = !window.__a3h[hb.dataset.a3h]; intentar(() => window.__mtAPI && window.__mtAPI.redibujar && window.__mtAPI.redibujar()); return; }
+    const s = t.closest("#mtApp .a3-slot[data-a3i]");
+    if (s) {
+      ev.preventDefault();
+      const c = s.closest(".mt-tarea"), f = c && c.querySelectorAll(".nm-viejo .fl-filas > .fl-fila")[+s.dataset.a3i];
+      const b = f && (f.querySelector("label.fl-cam") || f.querySelector("[data-flcam]") || f.querySelector(".fl-nom-btn"));
+      b ? b.click() : msg(c && c.dataset.k, "No encontré la cámara de esa columna: usá «📷 Sacar fotos».");
+      return;
+    }
+    const a = t.closest("#mtApp [data-a3]"); if (!a) return;
+    ev.preventDefault();
+    const box = a.closest("[data-a3k]"), k = box && box.dataset.a3k, n = +a.dataset.a3n || 0;
+    if (!k) return;
+    if (a.dataset.a3 === "listo") return listo(k, n);
+    if (a.dataset.a3 === "no") {
+      if (n > 0) { msg(k, "Se manda lo que tiene foto; lo que falta queda pendiente."); return listo(k, n); }
+      const c = card(k), b = c && c.querySelector('.mt-dos [data-m="no"]'); b && b.click();
+    }
+  });
+  window.__a203 = { filas, bloque, listo, porUnidad };
+})();
+</script>
