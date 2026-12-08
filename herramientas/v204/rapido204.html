@@ -1,0 +1,54 @@
+<style id="rapido204Css">
+/* v204 · la foto se ve en el cuadro al instante (mientras sube por atrás) */
+.a3-slot.ok.a3-sub:before{content:"subiendo…";position:absolute;top:8px;left:8px;z-index:1;padding:2px 8px;border-radius:10px;background:rgba(13,20,36,.62);color:#fff;font:600 11px/1.4 var(--disp,inherit);pointer-events:none}
+</style>
+<script id="rapido204">
+// v204 · la cuadrilla, más rápida (Ángel 08/12: «no puede ser tan lento… que tarde mucho en verse la foto»).
+// En Mis tareas (tarjeta A de la v203) el cuadro de la columna mostraba la foto recién cuando terminaba de subir a la
+// nube (3 s en la prueba, mucho más con 4G flojo). Ahora el cuadro la muestra apenas llega del disparador, con
+// «subiendo…»; cuando la orden ya la tiene, queda la de siempre. Nada se escribe de más: es solo lo que se ve en el celu.
+(function () {
+  "use strict";
+  const off = () => !!window.__v204No;
+  const P = {};   // "otId|tarea|nombre" → {url, ts}
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const soltar = (key) => { const x = P[key]; if (!x) return; delete P[key]; setTimeout(() => { try { URL.revokeObjectURL(x.url); } catch (e) {} }, 60000); };
+  function pend(o, k, R) {
+    if (off() || !o || !R) return R;
+    const ahora = Date.now();
+    R.forEach((r) => {
+      const key = o.id + "|" + k + "|" + r.n;
+      if (r.ok) { soltar(key); return; }
+      const x = P[key];
+      if (!x) return;
+      if (ahora - x.ts > 6 * 3600e3) { soltar(key); return; }
+      r.ok = true; r.sub = 1; r.img = `<img class="a3-pimg" src="${esc(x.url)}" alt="">`;
+    });
+    return R;
+  }
+  function pintar(caja, nom, url) {
+    const card = caja.closest(".mt-tarea"); if (!card) return;
+    const s = [].slice.call(card.querySelectorAll(".a3-slot[data-a3i]")).find((b) => (b.getAttribute("aria-label") || "") === "Sacar la foto de " + nom);
+    if (!s) return;
+    const d = document.createElement("div");
+    d.className = "a3-slot ok a3-sub";
+    d.innerHTML = `<img class="a3-pimg" src="${esc(url)}" alt=""><span>${esc(nom)}</span>`;
+    s.replaceWith(d);
+    const ok = card.querySelectorAll(".a3-slot.ok").length, tot = card.querySelectorAll(".a3-slot").length;
+    const pr = card.querySelector(".a3-prog"); if (pr) { pr.textContent = `✓ ${ok} de ${tot} con foto`; pr.classList.add("algo"); }
+    card.querySelectorAll("[data-a3n]").forEach((b) => { if (b.dataset.a3n !== "") b.dataset.a3n = String(ok); });
+  }
+  document.addEventListener("change", (ev) => {
+    const a = ev.target;
+    if (off() || !a || !a.classList || !a.classList.contains("mt-foto-t") || !a.files || !a.files[0]) return;
+    const caja = a.closest && a.closest("#mtApp .fl-caja[data-flk]"); if (!caja) return;
+    const nom = String(a.dataset.fln || "").trim(); if (!nom || nom === "Otra") return;
+    const f = a.files[0]; if (!/^image\//.test(f.type || "image/")) return;
+    let url = ""; try { url = URL.createObjectURL(f); } catch (e) { return; }
+    const key = caja.dataset.flk + "|" + nom;
+    soltar(key); P[key] = { url, ts: Date.now() };
+    try { pintar(caja, nom, url); } catch (e) {}
+  }, true);
+  window.__a204 = { pend, pintar, estado: () => ({ pendientes: Object.keys(P) }) };
+})();
+</script>

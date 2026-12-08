@@ -2,6 +2,16 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v204 — 08/12/2026 · La cuadrilla, más rápida: la foto al instante (en GitHub, rama de trabajo; sello `2026-12-08 15:26 · f86fa5`)
+**Pedido (Ángel, 08/12):** «revisá cómo mejorar la velocidad de todo lo de la cuadrilla, movimiento, fotos… no puede ser tan lento, trabarse, tildarse, o que tarde mucho en verse la foto».
+**Qué se midió** (celu 390×844 con el procesador ×4, 250 obras, Juan): en Mis tareas la foto llegaba al aparato en 0,1 s pero el cuadro de la columna la mostraba recién cuando terminaba de subir a la nube (3,4 s en la prueba; con 4G flojo, mucho más). Al abrir la orden, la lengüeta del Asistente medía los bordes del celu cada 5 s agregando y sacando un elemento (obligaba a rearmar la pantalla). La Galería se dibujaba una vez por cada álbum que llegaba.
+**Cambios (`herramientas/v204/patch_v204.py` sobre el ORIGINAL 203, módulo `rapido204`, bandera `__v204No`):**
+- **La foto en el cuadro al instante**, con «subiendo…» arriba; cuando la orden ya la tiene queda la de siempre. El contador «✓ 2 de 4 con foto» y «📤 Listo, mandar» la cuentan al toque. No se escribe nada de más en la base (es lo que se ve en el celu); si se cierra la app, la foto sigue en la bandeja de la v149b.
+- La lengüeta del Asistente mide los bordes del celu una vez (y al girarlo); el movimiento entre pantallas lee el ancho una vez; la Galería se dibuja una sola vez cuando llegan juntos los álbumes.
+**Medido (antes → ahora):** foto en el cuadro 3,4 s → 0,35 s · abrir «La orden» 0,96 s → 0,65 s (lo que traba 0,84 s → 0,32 s) · Galería 1,0 s → 0,55 s · tocar el cuadro → cámara 0,4–0,6 s y el destello en el mismo toque (igual que antes, ya estaba bien).
+**Pruebas:** PRUEBAS204
+**Herramientas nuevas de medición:** `pruebas/medir_foto.js` (del toque al cuadro con la foto, por paso), `pruebas/x_hist.js`.
+
 ## v203 — 08/12/2026 · La cuadrilla, más liviana + Mis tareas sin lo que sobra (publicada en GitHub; sello `2026-12-08 14:41 · 4369eb`)
 **Pedido (Ángel, 08/12):** «está muy lenta la app… el celu de uno de la cuadrilla, muy lento para moverse de un lugar a otro»; y con capturas de Mis tareas tachando «Tus puntos», «Hola, Marcos» y «Herramientas a tu cargo», «Mis horas» marcado «inicio y fin», y el nombre de la tarea encimado con «Te tocan…».
 **Qué pasaba:** el celu de la cuadrilla tiene armada por atrás toda la app de la oficina (≈ 38.000 elementos, aunque no la vea) y varios vigías la recorrían entera cada segundo o con cada cambio. Lo más pesado: la lista de «Hechas» del Itemizado (≈ 16.000 elementos) que la cuadrilla nunca ve.
