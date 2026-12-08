@@ -79,6 +79,31 @@
   "use strict";
   if (window.__v205No) return;
   let ref = null, largo = -1, t0 = 0, M = new WeakMap();
+  // El Mapa: los nombres de las plazas (etiquetas fijas de Leaflet) se ubican todos juntos. Antes cada etiqueta medía su
+  // tamaño apenas se ponía y eso obligaba al navegador a rearmar la página 250 veces (≈ 13 s con el celu lento).
+  (function () {
+    const L0 = window.L, orig = window.pintarPinesObras;
+    if (!L0 || !L0.Tooltip || typeof orig != "function" || orig.__v205) return;
+    const sp = L0.Tooltip.prototype._setPosition;
+    let cola = null;
+    L0.Tooltip.prototype._setPosition = function (pos) { if (cola && this._container) { cola.push([this, pos]); return; } return sp.call(this, pos); };
+    const n = function () {
+      cola = [];
+      try { return orig.apply(this, arguments); }
+      finally {
+        const q = cola; cola = null;
+        const med = q.map(([tt]) => (tt._container && tt._map ? [tt._container.offsetWidth, tt._container.offsetHeight] : null));   // todas las lecturas juntas: un solo rearmado
+        q.forEach(([tt, pos], i) => {
+          const c = tt._container; if (!c || !tt._map || !med[i]) return;
+          try { Object.defineProperty(c, "offsetWidth", { value: med[i][0], configurable: true }); Object.defineProperty(c, "offsetHeight", { value: med[i][1], configurable: true }); sp.call(tt, pos); }
+          catch (e) { try { sp.call(tt, pos); } catch (e2) {} }
+          finally { try { delete c.offsetWidth; delete c.offsetHeight; } catch (e) {} }
+        });
+      }
+    };
+    if (window.__heredar) window.__heredar(n, orig);
+    n.__v205 = 1; window.pintarPinesObras = n;
+  })();
   window.__yaReg205 = function (e) {
     const L = typeof avanceObras !== "undefined" ? avanceObras : null;
     const ah = Date.now();
