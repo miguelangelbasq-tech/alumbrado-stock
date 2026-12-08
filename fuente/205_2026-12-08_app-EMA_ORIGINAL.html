@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="ema-version" content="2026-12-08 16:35 · 1a5951">
+<meta name="ema-version" content="2026-12-08 16:41 · ac8412">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="relojitosAhorro">
 (function () {
@@ -11552,7 +11552,7 @@ html,body{
 <div class="header-divider"></div>
 <div class="header-text">
 <h1>Alumbrado Público</h1>
-<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-08 16:35 · 1a5951</span></div>
+<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-08 16:41 · ac8412</span></div>
 <p>Calculadora de materiales y gestión de cuadrillas · EMA Servicios</p>
 </div>
 </div>
@@ -120653,7 +120653,7 @@ ${o.resto > 0 ? `<div class="rp-pie">👥 ${i(u(o.resto))} ${i(E(b, o.resto))} e
         le();
       }));
     const h = document.getElementById("menuLista");
-    (c.parentNode !== d && (h && h.parentNode === d ? d.insertBefore(c, h) : d.insertBefore(c, d.firstChild)),
+    (c.parentNode !== d && (window.__v205No || !h || c.parentNode !== h) && (h && h.parentNode === d ? d.insertBefore(c, h) : d.insertBefore(c, d.firstChild)),
       (c.dataset.uv = i),
       (c.innerHTML = `<span class="uv-dot"></span><span><b>${p(s)}</b><small>${p(r)}</small></span>`));
   }
@@ -180524,7 +180524,7 @@ ${filas.length ? `<div class="sg-tabw"><table class="sg-tab tabla-tarjetas"><the
         e &&
         e.form &&
         (D(
-          () => (typeof window.plazaYaRegistrada == "function" ? window.plazaYaRegistrada(e.nombre, e.id) === a : !1),
+          () => (typeof window.plazaYaRegistrada == "function" ? (window.__v205No || !window.__yaReg205 ? window.plazaYaRegistrada(e.nombre, e.id) : window.__yaReg205(e)) === a : !1),
           !1,
         ) ||
           Ta(e.nombre) === Ta(a.nombre) ||
@@ -201163,6 +201163,59 @@ html.a203 #mtApp .mt-tarea.a3-u .nm-sacar{background:#fff!important;color:var(--
     return nuevo;
   };
   window.__gps205 = { version: 205 };
+})();
+</script>
+<style id="menu205Css">
+/* v205: «Ubicación activa» y «Sesión iniciada» van al final del menú */
+#menuLista > #uvMenuLinea{margin:14px 4px 6px}
+#menuLista > #menuSesion{margin-top:6px}
+</style>
+<script id="menu205">
+/* v205 · el menú empieza por las pantallas (Ángel 08/12: «eso que marqué —Ubicación activa y Sesión iniciada—
+   ponerlo debajo de todo… que no esté ahí»): las dos cajas pasan al final de la lista del menú. Bandera __v205No. */
+(function () {
+  "use strict";
+  if (window.__v205No) return;
+  let ocupado = false;
+  function acomodar() {
+    if (ocupado) return;
+    const L = document.getElementById("menuLista"); if (!L) return;
+    const u = document.getElementById("uvMenuLinea"), s = document.getElementById("menuSesion");
+    const quiero = [u, s].filter(Boolean);
+    if (!quiero.length) return;
+    const n = L.children.length, cola = Array.prototype.slice.call(L.children, n - quiero.length);
+    if (quiero.every((e, i) => cola[i] === e)) return;   // ya están al final, en orden
+    ocupado = true;
+    try { quiero.forEach((e) => L.appendChild(e)); } finally { ocupado = false; }
+  }
+  function enganchar() {
+    const L = document.getElementById("menuLista"), P = document.querySelector("#menuLateral .menu-panel");
+    if (!L || !P) return false;
+    const mo = new MutationObserver(acomodar);
+    mo.observe(L, { childList: true }); mo.observe(P, { childList: true });
+    acomodar(); return true;
+  }
+  if (!enganchar()) document.addEventListener("DOMContentLoaded", enganchar);
+  window.__menu205 = { acomodar };
+})();
+</script>
+<script id="rapido205">
+/* v205 · la oficina más liviana: el avance de cada obra buscaba su cálculo recorriendo todos los cálculos y, por cada
+   uno, todas las obras (con 250 obras, ≈ 1 s por vuelta y se hacía al abrir Obras, Pañol y Órdenes). Ahora la obra de
+   cada cálculo se busca una vez y se recuerda mientras la lista de obras no cambie (3 s como mucho). Bandera __v205No. */
+(function () {
+  "use strict";
+  if (window.__v205No) return;
+  let ref = null, largo = -1, t0 = 0, M = new WeakMap();
+  window.__yaReg205 = function (e) {
+    const L = typeof avanceObras !== "undefined" ? avanceObras : null;
+    const ah = Date.now();
+    if (L !== ref || !L || L.length !== largo || ah - t0 > 3000) { ref = L; largo = L ? L.length : -1; t0 = ah; M = new WeakMap(); }
+    if (!e || typeof e !== "object") return window.plazaYaRegistrada(e && e.nombre, e && e.id);
+    if (M.has(e)) return M.get(e);
+    const r = window.plazaYaRegistrada(e.nombre, e.id);
+    M.set(e, r); return r;
+  };
 })();
 </script>
 

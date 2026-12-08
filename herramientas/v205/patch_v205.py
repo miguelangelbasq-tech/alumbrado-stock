@@ -73,6 +73,11 @@ R(': n.pos && Date.now() - (n.pos.ts || 0) < 12e4', f': n.pos && Date.now() - (n
 # la cuadrilla (Llegué, cómo llegar): del celu, hasta 10 s
 R('{ enableHighAccuracy: !0, maximumAge: 3e4, timeout: 9e3 }', f'{{ enableHighAccuracy: !0, maximumAge: {N} ? 3e4 : 1e4, timeout: 9e3 }}')
 
+# el menú: la línea de «Ubicación activa» puede quedar dentro de la lista (al final), no se vuelve a poner arriba
+R('(c.parentNode !== d && (h && h.parentNode === d ? d.insertBefore(c, h) : d.insertBefore(c, d.firstChild)),',
+  f'(c.parentNode !== d && ({N} || !h || c.parentNode !== h) && (h && h.parentNode === d ? d.insertBefore(c, h) : d.insertBefore(c, d.firstChild)),')
+# el avance de cada obra: la obra de cada cálculo, recordada (antes se buscaba entre todas las obras en cada vuelta)
+R('window.plazaYaRegistrada(e.nombre, e.id) === a', f'({N} || !window.__yaReg205 ? window.plazaYaRegistrada(e.nombre, e.id) : window.__yaReg205(e)) === a')
 MOD = open(os.path.join(SRC, 'gps205.html'), encoding='utf-8').read()
 R('<script id="revisarAppDiag">', MOD + '\n<script id="revisarAppDiag">')
 ahora = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime('%Y-%m-%d %H:%M')
