@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v206 — 09/12/2026 · ✅ Cerrar por tarea (en la rama; sin publicar)
+## v206 — 09/12/2026 · ✅ Cerrar por tarea (publicada en GitHub 09/12; sello `2026-12-08 21:29 · c0eb05`)
 **Pedido (Ángel, 09/12):** «un apartado para cerrar órdenes sin la IA… uno a uno… por plaza y por tarea… con el tiempo que estuvieron ahí, la ubicación» · «que sea una sola, más simple… muy pro, no se puede pasar nada: los puntos, quién lo hizo, la ubicación, las imágenes» · (maqueta A) «implementar imágenes, tiempo, quién lo hizo, cómo se cerró, se hizo o no se hizo… los puntos muy importante… analizar el tiempo… dando un aviso a mí o oficina… y que se vea fácil».
 **Cambios (`herramientas/v206/patch_v206.py` sobre el ORIGINAL 205, módulo `cerrar206`, bandera `__v206No`):**
 - Hoja **«✅ Cerrar por tarea»** (menú, arriba del tablero de Órdenes, y el «✅ Cerrar» de cada tarjeta abre esa orden ahí): obra → orden → tarea → cada columna / caja / cantidad con su **foto** (tocar = verla grande), **quién**, **hora de inicio → fin**, **minutos contra lo de siempre** (lo medido de la v157; si no, el diccionario «a confirmar»), **a cuántos metros de la obra** se sacó la foto y si **ya se cobró en otra orden**.
