@@ -200,7 +200,7 @@
   // ----------------------------------------------------------------- tarjeta de puntos (Producción › Cuánto vale cada tarea)
   const vale = (k) => I(() => window.__auditPuntos.vigente(k), null);
   const cat = () => I(() => (typeof ACTIVIDADES_CATALOGO != "undefined" ? ACTIVIDADES_CATALOGO : []), []) || [];
-  const lab = (k) => I(() => (cat().find((t) => t.id === k) || {}).label, k) || k;
+  const lab = (k) => I(() => (cat().find((t) => t.id === k) || {}).label, "") || ({ inspeccion_interna: "Inspección interna" })[k] || k;
   const pendPts = () => Object.keys(PTS).filter((k) => { const v = vale(k); return v != null && Math.abs(v - PTS[k]) > 1e-9; });
   const ptS = { conf: false, msg: "", haciendo: false };
   function tarjeta() {
@@ -209,7 +209,8 @@
     const AP = window.__auditPuntos, ok = !OFF() && AP && AP.puedeBaremo && AP.puedeBaremo() && pb;
     const pend = ok ? pendPts() : [];
     if (!ok || (!pend.length && !ptS.msg)) { el && el.remove(); return; }
-    if (!el) { el = document.createElement("div"); el.id = "pt210"; el.className = "card pt209 no-print"; (top && top.parentNode ? top.parentNode.insertBefore(el, top) : pb.insertBefore(el, pb.firstChild)); }
+    if (!el) { el = document.createElement("div"); el.id = "pt210"; el.className = "card pt209 no-print"; }
+    if (pb.firstElementChild !== el) pb.insertBefore(el, pb.firstChild);   // arriba de todo (antes de «Crear tarea»)
     let h = `<div class="pt209-t">🏷 Puntos nuevos de las tareas (lo que pediste el 09/12)</div>`;
     if (pend.length) {
       h += `<div class="pt209-s">Cambian estas ${pend.length}. La acometida vale 9 por acometida (sola, sin tocar acá) y los extras (racks, cable, pozo sucio, telgopor, sin cable) se suman con lo que tildan.</div><ul class="pt209-l">${pend.map((k) => `<li>${esc(lab(k))}: <s>${fN(vale(k))}</s> → <b>${fN(PTS[k])}</b></li>`).join("")}</ul>`;
