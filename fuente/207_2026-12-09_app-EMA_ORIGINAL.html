@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="ema-version" content="2026-12-08 22:59 · 2c2482">
+<meta name="ema-version" content="2026-12-08 23:19 · 91cf06">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="relojitosAhorro">
 (function () {
@@ -11552,7 +11552,7 @@ html,body{
 <div class="header-divider"></div>
 <div class="header-text">
 <h1>Alumbrado Público</h1>
-<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-08 22:59 · 2c2482</span></div>
+<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-08 23:19 · 91cf06</span></div>
 <p>Calculadora de materiales y gestión de cuadrillas · EMA Servicios</p>
 </div>
 </div>
@@ -130149,16 +130149,23 @@ No va a sumar horas ni puntos de esta orden, y deja de verla en Mis tareas. Si t
       try {
         n = personal.map((i) => h(i.nombre));
       } catch {}
-      const a = U()
+      const a0 = U()
           .slice()
           .sort((i, d) => String(i.nombre).localeCompare(String(d.nombre), "es")),
+        deObra = (i) => {
+          if (window.__v207No || !window.__sec179) return !0;
+          const sc = window.__sec179.de(i);
+          return sc === "alumbrado" || sc === "civil" || n.includes(h(i.nombre));
+        },
+        a = window.__ofOtros207 ? a0 : a0.filter(deObra),
+        otros = a0.length - a0.filter(deObra).length,
         s = a.length
-          ? `<div class="of-rapido-t">Tocá para sumar o sacar a alguien</div><div class="of-rapido">${a
+          ? `<div class="of-rapido-t">Tocá para sumar o sacar a alguien${window.__v207No || !window.__sec179 ? "" : " · Alumbrado"}</div><div class="of-rapido">${a
               .map((i) => {
                 const d = n.includes(h(i.nombre));
                 return `<button type="button" class="${d ? "on" : ""}" data-of-gente="${p(i.nombre)}">${d ? "✓ " : "＋ "}${p(i.nombre)}${i.rol ? " · " + p(i.rol) : ""}${window.__sec179 ? window.__sec179.chip(i) : ""}</button>`;
               })
-              .join("")}</div>`
+              .join("")}</div>${otros ? `<button type="button" class="btn-ghost of-otros207" data-of-otros="1">${window.__ofOtros207 ? "Ocultar otros sectores" : "Ver otros sectores (" + otros + ")"}</button>` : ""}`
           : "";
       r.__h !== s && ((r.innerHTML = s), (r.__h = s));
     }
@@ -130297,6 +130304,10 @@ ${o.map((a, s) => `<label class="op-fila"><input type="checkbox" data-op-k="${p(
       const r = e.closest("[data-of-obra]");
       if (r) {
         (t.preventDefault(), G(r.dataset.ofObra));
+        return;
+      }
+      if (e.closest("[data-of-otros]")) {
+        (t.preventDefault(), (window.__ofOtros207 = !window.__ofOtros207), C());
         return;
       }
       const n = e.closest("[data-of-gente]");

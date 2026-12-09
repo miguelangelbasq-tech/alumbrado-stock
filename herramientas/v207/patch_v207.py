@@ -60,7 +60,14 @@ R('''              .join("")}</div>`
       r.__h !== s && ((r.innerHTML = s), (r.__h = s));''', '''              .join("")}</div>${otros ? `<button type="button" class="btn-ghost of-otros207" data-of-otros="1">${window.__ofOtros207 ? "Ocultar otros sectores" : "Ver otros sectores (" + otros + ")"}</button>` : ""}`
           : "";
       r.__h !== s && ((r.innerHTML = s), (r.__h = s));''')
-.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime('%Y-%m-%d %H:%M')
+R('''      const n = e.closest("[data-of-gente]");
+      if (n) {''', '''      if (e.closest("[data-of-otros]")) {
+        (t.preventDefault(), (window.__ofOtros207 = !window.__ofOtros207), C());
+        return;
+      }
+      const n = e.closest("[data-of-gente]");
+      if (n) {''')
+ahora = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime('%Y-%m-%d %H:%M')
 if os.environ.get('SELLO'): ahora = os.environ['SELLO']
 m = re.search(r'· v (\d{4}-\d\d-\d\d \d\d:\d\d · [0-9a-f]{6})<', t); assert m
 mm = re.search(r'<meta name="ema-version" content="([^"]+)">', t); assert mm and mm.group(1) == m.group(1)

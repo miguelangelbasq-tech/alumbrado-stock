@@ -2,14 +2,15 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v207 — 09/12/2026 · El Inicio al instante (sin publicar)
+## v207 — 09/12/2026 · El Inicio al instante (sin publicar; sello `2026-12-08 23:19 · 91cf06`)
 **Pedido (Ángel, 09/12):** «el temporizador… ¿no ocupa lectura?» · «el inicio tarda mucho… entrás y tarda un rato en ver todo… debería ser al instante» · (captura de Llenar orden) «sacá las otras».
 **Qué pasaba (medido con 250 obras y el celu frenado ×4):** la app es una sola página y el Inicio está casi al final; la pantalla de «Entrando…» no se va hasta que se leyó TODA la página (≈ 22 s en la prueba), y una vez dibujado, si los datos llegaban después, el Inicio esperaba hasta 15 s para ponerse al día («Para atender», 1 minuto). El contador no lee nada de la base (es la hora del aparato contra la fecha del acta que ya está en memoria).
 **Cambios (`herramientas/v207/patch_v207.py` sobre el ORIGINAL 206, bandera `__v207No`):**
 - **Foto del Inicio** (`inicioFoto207`, arriba de todo, + `inicioFotoGuarda207`): el aparato guarda la última foto del Inicio de Administración / Oficina / Dirección (`localStorage ema.ini.foto.<uid>` ≈ 30 KB + el estilo `ema.ini.fotoCss` ≈ 130 KB una vez por versión) y la muestra apenas se sabe que entró la misma persona, con el contador andando y «Actualizando… (lo de las HH:MM)»; la pantalla de «Entrando…» se corre (no se saca: si sale otra persona o nadie, vuelve). El Inicio de verdad la reemplaza en el mismo paso (`inicio186` › `Ea`). Sin lecturas de la base. En la prueba: el Inicio a los 6 s en vez de 22 s.
 - **Los primeros 90 s** el Inicio mira cada 0,5 s si llegó algo y se pone al día 0,3 s después (antes 2,5 + 15 s); «Para atender» 1,5 s (antes 1 min). Con los datos llegando tarde: 1,7 s en vez de 8,8 s.
 - **Llenar orden › «Tocá para sumar o sacar a alguien»**: solo la gente de Alumbrado (y Civil) y los que ya están en la orden; los demás sectores en «Ver otros sectores (N)».
-**Pruebas:** `t_v207` 11/11 (PC y celu).
+**Pruebas:** `t_v207` 15/15 (PC y celu); con la v207 prendida (`V207=1`): `t_v186` 67/67 · 70/70, `t_v161` 38/38 · 40/40, `t_v177` 52/52 · 16/16, `t_v206` 43/43 · 45/45, `t_circuito` 16/16 · 16/16, `t_v155` 85/85 · 86/86; `t_v179` 45/45 y `t_v112` 14/14 (sin la bandera).
+**Huellas:** index `2c3dd441fc1dfa75ea0cda083f45111abdf3c20ab6eaf27914858dbadfa879d4` · ORIGINAL 207 `93f08e9046e0b78bbc93d71b3d525b7c80ebd3e15c9cd0a525aa774aa087cea9`.
 
 ## v206b — 09/12/2026 · ✅ Cerrar por tarea, más rápido (sin publicar; sello `2026-12-08 22:38 · c28908`)
 **Pedido (Ángel, 09/12):** «que se separe por obras… entrás a la obra y están todas las tareas de esa obra del día, entrás a la tarea y tenés la foto de cada una, el tiempo y quién lo hizo… y por persona… que sea más rápido para cerrar: el motivo no hace falta que sea obligatorio… que la app ya detecte cuáles son para cerrar y cuáles tengo que ver yo… que me den ayuda».
