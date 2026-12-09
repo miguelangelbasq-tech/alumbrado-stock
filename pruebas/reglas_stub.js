@@ -86,9 +86,9 @@
         if (leer) return confirmado;
         const n = nuevo || {}, v = viejo || {}, c = miClave();
         if (crear) {
-          const CAMPOS = ['fecha','ts','estado','otId','otNumero','plazaId','obraNombre','k','tarea','un','falta','deUid','deEmail','deClave','deNombre','paraClave','paraNombre','paraClaves','motivo','misOtIds','pendientes'];
+          const CAMPOS = ['fecha','ts','estado','otId','otNumero','plazaId','obraNombre','k','tarea','un','falta','deUid','deEmail','deClave','deNombre','paraClave','paraNombre','paraClaves','motivo','misOtIds','pendientes'].concat(localStorage.getItem('stub.sinReglas208') ? [] : ['modo']);   // v208: «modo»
           return confirmado && ['cuadrilla', 'operario'].includes(rol) && n.deUid === uid && n.deClave === c && c !== '' && n.estado === 'pedida'
-            && !(n.paraClaves || []).includes(n.deClave) && Object.keys(n).every((k) => CAMPOS.includes(k));
+            && !(n.paraClaves || []).includes(n.deClave) && Object.keys(n).every((k) => CAMPOS.includes(k)) && ['ayudar', 'quedar'].includes(n.modo || 'ayudar');
         }
         if (act) {
           if (adminUOficina()) return true;
