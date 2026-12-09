@@ -81,6 +81,7 @@ const FOTO = __dirname + '/foto.jpg', shot = (pg, n) => pg.screenshot({ path: __
   c(r, 'cuadrilla: al tocar «📤 Listo, enviar esta tarea» sale el cartelito de qué hora a qué hora');
   await q.fill('#etPop #etIni', '08:00'); await q.fill('#etPop #etFin', '10:30'); await q.waitForTimeout(300);
   await q.click('#etPop [data-etp="enviar"]'); await q.waitForTimeout(3500);
+  await q.click('#fa208Ov [data-fa208="no"]', { timeout: 1500 }).catch(() => { });   // v208: «¿Faltó algo?» → «No, quedó todo»
   r = await q.evaluate((id) => (((window.__stubDB().ordenesTrabajo[id] || {}).campo || {}).horasTarea || {}).montaje_prfv || {}, otId);
   c(r.ini === '08:00' && r.fin === '10:30', 'cuadrilla: pone de qué hora a qué hora hizo la tarea · ' + JSON.stringify(r));
   r = await q.evaluate((id) => { const o = window.__stubDB().ordenesTrabajo[id] || {}; return { env: Object.keys((o.campo || {}).enviados || {}), marca: (((o.campo || {}).marcas || {}).montaje_prfv || {}).hecho, te: Object.keys(((o.campo || {}).tareaEnv || {}).montaje_prfv || {}) }; }, otId);
