@@ -1,0 +1,18 @@
+/* v211 · tareas repetidas marcadas con color (Ángel 09/12) */
+#r211.card{border:2px solid #E0457B;background:linear-gradient(135deg,#FFF0F5,#FFE0EB)}
+#r211 .r211-t{font-weight:800;font-size:17px;color:#8A1C45}
+#r211 .r211-s{font-size:13.5px;color:#475569;margin:4px 0 8px;line-height:1.4}
+#r211 .r211-g{margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.75)}
+#r211 .r211-gt{font-size:12px;font-weight:700;color:#6E7C93;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+#r211 .r211-f{display:flex;align-items:center;flex-wrap:wrap;margin:4px 0}
+#r211 .r211-f .r211-n{flex:1 1 220px;font-size:14px;line-height:1.35;padding:6px 0}
+#r211 .r211-f .btn-ghost,#r211 .r211-f .btn-primary{width:auto;margin:2px 0 2px 8px;min-height:44px;padding:8px 14px;font-size:13px}
+.r211-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;vertical-align:middle}
+.r211-chip.saca{background:#E0457B;color:#fff}.r211-chip.queda{background:#34C759;color:#fff}.r211-chip.ojo{background:#FFD27A;color:#6B4300}
+#baremoBody tr.r211-saca td{background:#FFE0EB!important}
+#baremoBody tr.r211-ojo td{background:#FFF4D6!important}
+#baremoBody tr.r211-queda td{background:#E6F8EA!important}
+#r211 .r211-q{margin-top:6px;padding:8px 10px;border-radius:12px;background:#fff;font-size:13.5px}
+#r211 .r211-q input{width:100%;margin:6px 0;min-height:44px}
+#r211 .r211-m{margin-top:8px;font-size:13.5px;font-weight:600;color:#1E6B34}
+#r211 .r211-m.mal{color:#B00020}

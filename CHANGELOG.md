@@ -2,6 +2,15 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v211 — 09/12/2026 · Tareas repetidas marcadas con color (sello `2026-12-09 15:21 · a322fc
+([^`)
+**Pedido (Ángel, 09/12):** «hay tareas repetidas?» · «sacá las repetidas o ponele otro color para sacarlas, que queden las que yo puse».
+**Cambios (`herramientas/v211/patch_v211.py` sobre el ORIGINAL 210, módulo `rep211`, bandera `__v211No`; sin reglas nuevas):**
+- En Producción › Cuánto vale cada tarea, tarjeta «🔁 Tareas repetidas» (debajo de la naranja) con 10 grupos que se ven en la lista (armado de vínculos, reparar luminaria, prueba/revisión de funcionamiento, fotos, cable de subida, fusibles y tablerito, cambios en tableros, aplomado, medición de PAT, fallas). Rosa = de la app que repite una propia (sacar), verde = la que puso él (queda), amarillo = dos de la app (elegí); «ojo: mueve lo que se cobra / marca el avance» si la de la app lo hace. Las filas de la tabla con el mismo color.
+- «Sacar» → «Sí» (o «Sacar las N en rosa») por el camino de la v190: deja de ofrecerse para órdenes nuevas, historial con motivo, auditoría, «↶ Volver a activar»; las órdenes que ya la tienen siguen igual. Nada se saca solo.
+- Y la tarjeta naranja de los puntos nuevos pasa arriba de todo (v210).
+**Pruebas:** `t_v211` 12/12 PC y celu; `t_v210` 30/30, `t_v190` 60/60 (también con `V211=1`).
+
 ## v210 — 09/12/2026 · Los puntos de cada tarea, los extras para tildar, la espuma pendiente y la conexión del tablero en el poste (publicada en GitHub el 09/12; sello `2026-12-09 14:04 · 729254`; la tarjeta de los puntos nuevos en naranja)
 **Pedido (Ángel, 09/12):** los puntos del documento «Paso a paso de cada tarea» («cavado 20 y 15 el hormigón», «montaje de columna de PRFV vale 7 y montaje de poste de PRFV 9… sin pasar cables se descuenta 3», «vale 10 el poste de PRFV y sí es la misma que el apoyo de PRFV», «armado de vínculos vale 2», «colocación de vínculos… 3 puntos», «armado de tablerito de columna vale 5», «eso es 8 puntos» (conexión en el poste), «la acometida que es 9 puntos… agregar 1,50 por cada rack con aislador», «si pone se le suma 1 punto», «armado de tablero en galpón son 4… en caso de poner [el cable de alimentación] se le suma 2», «colocación de tablero en el poste… si lo suben otros… vale 5… si lo sube él cuando sube el poste se suma 2», «limpieza de pozo… vale 2», «cavar ese pedazo 1 punto y romper el telgopor otro punto», la espuma de poliuretano «en caso de no poner explicar por qué y dejar pendiente para que se cree como una orden para el día siguiente con la misma persona», «tendrían que poner cuántas columnas cargaron».
 **Cambios (`herramientas/v210/patch_v210.py` sobre el ORIGINAL 209, módulo `extras210`, bandera `__v210No`; sin reglas nuevas):**
