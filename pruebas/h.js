@@ -145,6 +145,7 @@ async function abrir(op = {}) {
   if (!op.v207 && !process.env.V207) await page.addInitScript(() => { window.__v207No = true; });   // v207: las pruebas viejas sin la foto del Inicio; v207:true la prueba
   if (!op.v208 && !process.env.V208) await page.addInitScript(() => { window.__v208No = true; });   // v208: las pruebas viejas sin repartir por especialidad / para elegir / quedármela; v208:true la prueba
   if (!op.v209 && !process.env.V209) await page.addInitScript(() => { window.__v209No = true; });   // v209: las pruebas viejas sin el paso a paso nuevo, el checklist ni las inspecciones a 15; v209:true lo prueba
+  if (!op.v210 && !process.env.V210) await page.addInitScript(() => { window.__v210No = true; });   // v210: las pruebas viejas sin los puntos nuevos ni los extras; v210:true lo prueba
   if (op.antes) await page.addInitScript(op.antes, op.antesArg === undefined ? null : op.antesArg);   // v109: preparar la página (p. ej. simular la app de Android)
   if (op.sesion) await page.addInitScript(e => { if (!sessionStorage.getItem('stub.sesion0')) { sessionStorage.setItem('stub.sesion', e); sessionStorage.setItem('stub.sesion0', '1'); } }, op.sesion + '@' + DOM);
   const errores = [];
