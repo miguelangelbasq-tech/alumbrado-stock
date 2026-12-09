@@ -2,8 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v211 — 09/12/2026 · Tareas repetidas marcadas con color (sello `2026-12-09 15:21 · a322fc
-([^`)
+## v211 — 09/12/2026 · Tareas repetidas marcadas con color (sello `2026-12-09 15:21 · a322fc`)
 **Pedido (Ángel, 09/12):** «hay tareas repetidas?» · «sacá las repetidas o ponele otro color para sacarlas, que queden las que yo puse».
 **Cambios (`herramientas/v211/patch_v211.py` sobre el ORIGINAL 210, módulo `rep211`, bandera `__v211No`; sin reglas nuevas):**
 - En Producción › Cuánto vale cada tarea, tarjeta «🔁 Tareas repetidas» (debajo de la naranja) con 10 grupos que se ven en la lista (armado de vínculos, reparar luminaria, prueba/revisión de funcionamiento, fotos, cable de subida, fusibles y tablerito, cambios en tableros, aplomado, medición de PAT, fallas). Rosa = de la app que repite una propia (sacar), verde = la que puso él (queda), amarillo = dos de la app (elegí); «ojo: mueve lo que se cobra / marca el avance» si la de la app lo hace. Las filas de la tabla con el mismo color.
