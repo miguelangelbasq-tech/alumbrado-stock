@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="ema-version" content="2026-12-09 12:09 · 35715a">
+<meta name="ema-version" content="2026-12-09 13:09 · 917ea0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="relojitosAhorro">
 (function () {
@@ -11552,7 +11552,7 @@ html,body{
 <div class="header-divider"></div>
 <div class="header-text">
 <h1>Alumbrado Público</h1>
-<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-09 12:09 · 35715a</span></div>
+<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-09 13:09 · 917ea0</span></div>
 <p>Calculadora de materiales y gestión de cuadrillas · EMA Servicios</p>
 </div>
 </div>
@@ -14713,7 +14713,7 @@ const TIPOS_CRUCE = [
   CABLE_SUBIDA_ALT_DEF = 7,
   CABLE_SUBIDA_BRAZO_BASE = 0.4,
   CABLE_SUBIDA_V183 = [
-    { h: 7, b: 0.4, m: 4 },
+    { h: 7, b: 0.4, m: 5 },
     { h: 10, b: 1, m: 7.5 },
   ];
 function cableSubida183(e, a, t) {
@@ -17248,7 +17248,7 @@ const ROLES_CUADRILLA = ["Oficial", "Medio oficial", "Ayudante", "Capataz", "Cho
       pasos: `1) Montar las luminarias LED en el vínculo/acople correspondiente y PROBAR que enciendan antes de llevarlas a la plaza.
 2) Perforar el vínculo para el prensacable y para el bulón pasante antivandálico — perforar SIEMPRE antes de pasar el cable, para no dañarlo.
 3) Armar el tablerito de columna completo (BPN fase/neutro/tierra, separador, puente fijo cortado a medida, portafusibles con fusible y punteras TIFF) — ver actividad "Conexionado de bornera BPN".
-4) Cortar y dejar preparado el cable de subida 3×1,5 mm²: ${window.__v183No ? "7 m por columna (14 m si el circuito continúa de esa columna a la siguiente)." : "uno por artefacto: 4 m en columna de 7 m con brazo de 0,40 m · 7,5 m en columna de 10 m con brazo de 1 m."}
+4) Cortar y dejar preparado el cable de subida 3×1,5 mm²: ${window.__v183No ? "7 m por columna (14 m si el circuito continúa de esa columna a la siguiente)." : "uno por artefacto: 5 m en columna de 7 m con brazo de 0,40 m · 7,5 m en columna de 10 m con brazo de 1 m."}
 5) Identificar y separar las columnas por altura/tipo según plano antes de cargar el camión.`,
     },
     {
@@ -28979,7 +28979,7 @@ function calcular() {
           un: "m",
           ref: window.__v183No
             ? `(${fmt(R, 0)} − ${fmt(alturaCajaColumna(ne), 2)}) + brazo + 0,60 · ítem 7.7 del proyecto`
-            : "Regla EMA 19/11/2026: 4 m (7 m · brazo 0,4) · 7,5 m (10 m · brazo 1 m)",
+            : "Regla EMA 09/12/2026: 5 m (7 m · brazo 0,4) · 7,5 m (10 m · brazo 1 m)",
         }));
       {
         const te = (document.getElementById("cable30Todas") || { checked: !0 }).checked;
@@ -40753,7 +40753,7 @@ Lo que tenés en pantalla NO se reemplazó. Si guardás, se va a pisar lo que ca
     (d(
       30,
       g - b(30),
-      `${r(Math.round(g * 100) / 100)} m de cable 3×1,5 subiendo a los artefactos. El cable lo da EPEC, pero la INSTALACIÓN en columna es el ítem 30 y la hizo EMA. ${window.__v183No ? "Sale de la fórmula (altura − caja) + brazo + 0,60, verificada contra seis cómputos oficiales." : "Sale de la regla de EMA del 19/11/2026: 4 m por artefacto en columna de 7 m con brazo de 0,4 m y 7,5 m en la de 10 m con brazo de 1 m (antes era (altura − caja) + brazo + 0,60, verificada contra seis cómputos oficiales: a confirmar en las metálicas)."}`,
+      `${r(Math.round(g * 100) / 100)} m de cable 3×1,5 subiendo a los artefactos. El cable lo da EPEC, pero la INSTALACIÓN en columna es el ítem 30 y la hizo EMA. ${window.__v183No ? "Sale de la fórmula (altura − caja) + brazo + 0,60, verificada contra seis cómputos oficiales." : "Sale de la regla de EMA del 09/12/2026: 5 m por artefacto en columna de 7 m con brazo de 0,4 m y 7,5 m en la de 10 m con brazo de 1 m (antes era (altura − caja) + brazo + 0,60, verificada contra seis cómputos oficiales: a confirmar en las metálicas)."}`,
       "falta",
     ),
       d(
@@ -121218,7 +121218,7 @@ ${o.resto > 0 ? `<div class="rp-pie">👥 ${i(u(o.resto))} ${i(E(b, o.resto))} e
   const colTipo = (k) => COLS.find((x) => x.k === k) || COLS[0];
   // Niveles de iluminación de referencia: EN 13201-2, clases P (zonas peatonales). El que pide la Inspección: a confirmar.
   const CLASES = { P1: [15, 3], P2: [10, 2], P3: [7.5, 1.5], P4: [5, 1], P5: [3, 0.6], P6: [2, 0.4] };
-  const CFG0 = { vll: 380, cond: 5, lim: 3, temp: 70, reserva: 5, subida: 3.5, subLum: (window.__v183No ? 7 : 4), x: 0.08, minIn: 10, fm: 0.8, clase: "P3", emReq: 7.5, eminReq: 1.5, umbral: 0, brazo: 0.4, alt: { P7: 7, P10: 10, M7: 7, M10: 10, EX: 7 } };
+  const CFG0 = { vll: 380, cond: 5, lim: 3, temp: 70, reserva: 5, subida: 3.5, subLum: (window.__v183No ? 7 : 5), x: 0.08, minIn: 10, fm: 0.8, clase: "P3", emReq: 7.5, eminReq: 1.5, umbral: 0, brazo: 0.4, alt: { P7: 7, P10: 10, M7: 7, M10: 10, EX: 7 } };
   function cfgDe(p) {
     const c = (p && p.calc) || {};
     const o = Object.assign({}, CFG0, c);
@@ -122529,7 +122529,7 @@ ${o.resto > 0 ? `<div class="rp-pie">👥 ${i(u(o.resto))} ${i(E(b, o.resto))} e
       campoNum("temp", "Temperatura del cable (°C)", c.temp, "70 °C: cable cargado en uso normal") +
       campoNum("reserva", "Reserva de recorrido (%)", c.reserva, "la zanja no va en línea recta (a confirmar)") +
       campoNum("subida", "Subida a la caja de la columna (m)", c.subida, "caja bornera a 3,50 m del piso (PRFV)") +
-      campoNum("subLum", "Cable de subida 3×1,5 por artefacto (m)", c.subLum, (window.__v183No ? "regla de la calculadora: 7 m" : "regla de la calculadora: 4 m (7 m, brazo 0,4) · 7,5 m (10 m, brazo 1 m)")) +
+      campoNum("subLum", "Cable de subida 3×1,5 por artefacto (m)", c.subLum, (window.__v183No ? "regla de la calculadora: 7 m" : "regla de la calculadora: 5 m (7 m, brazo 0,4) · 7,5 m (10 m, brazo 1 m)")) +
       campoNum("x", "Reactancia del cable (Ω/km)", c.x, "valor típico; a confirmar con el fabricante") +
       campoNum("minIn", "Térmica mínima por circuito (A)", c.minIn, "por el arranque de los drivers LED (a confirmar)") +
       "</div></div>";
@@ -194879,7 +194879,7 @@ ${s.extra.map((x, i) => `<div class="lum183-fila" data-l183i="${i}"><div class="
     if (hi && hi.classList.contains("hint") && !hi.__v183) { hi.__v183 = 1; hi.innerHTML = '<b>Manda lo que escribas acá.</b> Es lo que sube <b>un cable</b> por <b>una columna</b>; la calculadora ya sabe, por el orden de los puntos, que en una columna intermedia suben <b>2 cables</b> (el que llega y el que sigue) y en la última del circuito <b>1</b>. Ej.: con <b>6</b>, una intermedia suma 12 m y la última 6 m. Vacío = <b>6 m por subida</b>, de abajo hacia arriba, en columnas de 7 y de 10 m (Ángel, 19/11/2026; en metálica: <b>a confirmar</b>). <b>0</b> = no sumar nada (ya cargaste los largos con la ganancia adentro). El total se ve abajo apenas lo escribís y se suma solo a los metros de cada calibre.'; }
   }
   function hintCable(j, ce, mezcla, conCols) {
-    return `ℹ <b>Cable 3×1,5 a la luminaria, uno por artefacto</b> (regla de EMA, Ángel 19/11/2026): <b>4 m</b> en columna de <b>7 m con brazo de 0,40 m</b> y <b>7,5 m</b> en columna de <b>10 m con brazo de 1 m</b>. Otra combinación (7 m con brazo de 1 m, 10 m con brazo de 0,40 m, brazo de 1,5 m…) sale de la más parecida más la diferencia de altura y de brazo: <b>a confirmar</b>. Altura usada: ${f0(j, 0)} m${conCols ? "" : " (por defecto: la sección Columnas está apagada)"}.${ce === "Metálica" ? " <b>⚠ En metálica, a confirmar:</b> con la fórmula de antes ((altura − 2,50 m de la caja) + brazo + 0,60) una de 7 m con brazo de 400 mm daba 5,50 m por artefacto, verificado contra el ítem 7.7 de cuatro cómputos oficiales." : ""}${mezcla ? " <b>Esta plaza tiene columnas de varias alturas:</b> los vínculos con brazo de 1 m o más se cuentan en la de 10 m y los de brazo corto en la de 7 m (a confirmar si no es así)." : ""}`;
+    return `ℹ <b>Cable 3×1,5 a la luminaria, uno por artefacto</b> (regla de EMA, Ángel 09/12/2026): <b>5 m</b> en columna de <b>7 m con brazo de 0,40 m</b> y <b>7,5 m</b> en columna de <b>10 m con brazo de 1 m</b>. Otra combinación (7 m con brazo de 1 m, 10 m con brazo de 0,40 m, brazo de 1,5 m…) sale de la más parecida más la diferencia de altura y de brazo: <b>a confirmar</b>. Altura usada: ${f0(j, 0)} m${conCols ? "" : " (por defecto: la sección Columnas está apagada)"}.${ce === "Metálica" ? " <b>⚠ En metálica, a confirmar:</b> con la fórmula de antes ((altura − 2,50 m de la caja) + brazo + 0,60) una de 7 m con brazo de 400 mm daba 5,50 m por artefacto, verificado contra el ítem 7.7 de cuatro cómputos oficiales." : ""}${mezcla ? " <b>Esta plaza tiene columnas de varias alturas:</b> los vínculos con brazo de 1 m o más se cuentan en la de 10 m y los de brazo corto en la de 7 m (a confirmar si no es así)." : ""}`;
   }
   window.__lum183 = { leer, resHtml, parcial, escribir, multi, tipos, productos, lineas, pintar, aplicarForm, txtForm, electrico, hintCable, textos };
   const ini = () => { textos(); pintar(); };

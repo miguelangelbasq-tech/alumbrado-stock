@@ -16,6 +16,14 @@ def R(a, b, n=1):
 rd = lambda f: open(os.path.join(SRC, f), encoding='utf-8').read()
 R('<style id="qz195Css">', '<script id="pasos209">\n' + rd('pasos209.js') + '</script>\n<style id="check209Css">\n' + rd('check209.css') + '</style>\n<script id="check209">\n' + rd('check209.js') + '</script>\n<style id="qz195Css">')
 # «Cerrar por tarea» (v206): lo que tildó la cuadrilla, debajo de la cuenta de la tarea
+# v209 · Ángel 09/12: el cable 3×1,5 a la luminaria en columna de 7 m es de 5 m (antes 4 m)
+R('{ h: 7, b: 0.4, m: 4 },', '{ h: 7, b: 0.4, m: 5 },')
+R('uno por artefacto: 4 m en columna de 7 m con brazo de 0,40 m', 'uno por artefacto: 5 m en columna de 7 m con brazo de 0,40 m')
+R('"Regla EMA 19/11/2026: 4 m (7 m · brazo 0,4) · 7,5 m (10 m · brazo 1 m)"', '"Regla EMA 09/12/2026: 5 m (7 m · brazo 0,4) · 7,5 m (10 m · brazo 1 m)"')
+R('regla de EMA del 19/11/2026: 4 m por artefacto en columna de 7 m', 'regla de EMA del 09/12/2026: 5 m por artefacto en columna de 7 m')
+R('regla de la calculadora: 4 m (7 m, brazo 0,4)', 'regla de la calculadora: 5 m (7 m, brazo 0,4)')
+R('(regla de EMA, Ángel 19/11/2026): <b>4 m</b> en columna de', '(regla de EMA, Ángel 09/12/2026): <b>5 m</b> en columna de')
+R('subLum: (window.__v183No ? 7 : 4),', 'subLum: (window.__v183No ? 7 : 5),')
 R('<div class="c6-cnt">${cntHtml(c)}</div>${us.map((u) => unidadHtml(o, u, t)).join("")}',
   '<div class="c6-cnt">${cntHtml(c)}</div>${window.__ch209 && !window.__v209No ? window.__ch209.oficinaHtml(o, t.k) : ""}${us.map((u) => unidadHtml(o, u, t)).join("")}')
 # ---------------------------------------------------------------- sello

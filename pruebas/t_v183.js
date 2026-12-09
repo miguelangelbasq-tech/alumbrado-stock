@@ -1,7 +1,7 @@
 // v183 · Calculadora (Ángel 19/11/2026): «4 metros para cables 3x1,5 brazo de 0.4 m columnas de 7 metros … la ganancia de abajo
 // hacia arriba es de 6 metros, para columna de 10 metros también 6 … el 3x1.5 son 7,5 metros con brazo de un metro … a veces usamos
 // en la misma obra luminarias de distinta potencia».
-//  0) cable 3×1,5: 7 m / 0,4 → 4 m por artefacto; 10 m / 1 m → 7,5; otra combinación «a confirmar»; en el cómputo (6001).
+//  0) cable 3×1,5: 7 m / 0,4 → 5 m por artefacto (Ángel 09/12); 10 m / 1 m → 7,5; otra combinación «a confirmar»; en el cómputo (6001).
 //  1) ganancia del troncal: 6 m por subida (7 y 10 m, PRFV y metálica) en los circuitos, el resumen y el material.
 //  2) obra con 75 W y 180 W: renglón por potencia (producto del pañol o «a confirmar»), consumo, provisiones 85.1 / 85.2,
 //     editar el cómputo vuelve a traer las potencias, un cómputo viejo sale como antes (una potencia).
@@ -47,21 +47,21 @@ const W = 'https://ema-ia.mdiaz-60f.workers.dev';
       const A = await sesion(); const p = A.page;
       if (SOLO(0)) {
         let r = await p.evaluate(() => ({ a: cableSubidaPorArtefacto(0.4, 7, 'PRFV'), b: cableSubidaPorArtefacto(1, 10, 'PRFV'), c: cableSubidaPorArtefacto(0.425, 7, 'PRFV'), d: cableSubidaPorArtefacto(1.025, 10, 'PRFV'), e: cableSubida183(1, 7, 'PRFV'), f: cableSubida183(0.4, 10, 'PRFV'), g: cableSubida183(0.4, 7, 'PRFV'), m: cableSubida183(0.4, 7, 'Metálica') }));
-        c(r.a === 4 && r.c === 4, '7 m con brazo de 0,4 m (y el capuchón de 0,425) → 4 m por artefacto · ' + JSON.stringify([r.a, r.c]));
+        c(r.a === 5 && r.c === 5, '7 m con brazo de 0,4 m (y el capuchón de 0,425) → 5 m por artefacto (Ángel 09/12) · ' + JSON.stringify([r.a, r.c]));
         c(r.b === 7.5 && r.d === 7.5, '10 m con brazo de 1 m (y el cuádruple de 1,025) → 7,5 m por artefacto · ' + JSON.stringify([r.b, r.d]));
-        c(r.e.m === 4.6 && r.e.aConf && r.f.m === 6.9 && r.f.aConf && !r.g.aConf && r.m.aConf, 'otra combinación = la más parecida + la diferencia, «a confirmar» (7 m/1 m 4,6 · 10 m/0,4 6,9; metálica a confirmar) · ' + JSON.stringify([r.e, r.f.m]));
+        c(r.e.m === 5.6 && r.e.aConf && r.f.m === 6.9 && r.f.aConf && !r.g.aConf && r.m.aConf, 'otra combinación = la más parecida + la diferencia, «a confirmar» (7 m/1 m 5,6 · 10 m/0,4 6,9; metálica a confirmar) · ' + JSON.stringify([r.e, r.f.m]));
         r = await calc(p, { cols: [[7, 8]], vin: [['simple_400', 8]] });
         const l7 = linea(r, /^Cable Cu 3×1,5/)[0] || {};
-        c(l7.cod === 6001 && l7.c === 32, 'cómputo: 8 columnas de 7 m simples → 32 m del 6001 (8 × 4 m) · ' + JSON.stringify([l7.cod, l7.c]));
-        c(linea(r, /Cable 3×1,5 a la luminaria, uno por artefacto/).length === 1, 'la explicación del cable dice la regla nueva (4 m · 7,5 m)');
+        c(l7.cod === 6001 && l7.c === 40, 'cómputo: 8 columnas de 7 m simples → 40 m del 6001 (8 × 5 m) · ' + JSON.stringify([l7.cod, l7.c]));
+        c(linea(r, /Cable 3×1,5 a la luminaria, uno por artefacto/).length === 1, 'la explicación del cable dice la regla nueva (5 m · 7,5 m)');
         r = await calc(p, { cols: [[10, 4]], vin: [['simple_1000', 4]] });
         const l10 = linea(r, /^Cable Cu 3×1,5/)[0] || {};
         c(l10.c === 30, '4 columnas de 10 m con brazo de 1 m → 30 m (4 × 7,5) · ' + l10.c);
         r = await calc(p, { cols: [[7, 6], [10, 2]], vin: [['triple_400', 6], ['cuadruple_1025', 2]] });
         const lm = linea(r, /^Cable Cu 3×1,5/)[0] || {};
-        c(lm.c === 18 * 4 + 8 * 7.5, 'plaza con 7 y 10 m: los triples de 0,4 en la de 7 (18 × 4) y los cuádruples de 1,025 en la de 10 (8 × 7,5) = 132 m · ' + lm.c);
+        c(lm.c === 18 * 5 + 8 * 7.5, 'plaza con 7 y 10 m: los triples de 0,4 en la de 7 (18 × 5) y los cuádruples de 1,025 en la de 10 (8 × 7,5) = 150 m · ' + lm.c);
         r = await p.evaluate(() => { const o = avanceObras.find((x) => x.id === 'p1'); const pv = window.epecPreviaDe(o); const f = ((pv && pv.filas) || []).find((x) => String(x.item) === '30'); return f && f.cantidad; });
-        c(Math.abs(r - 132) < 0.01, 'el ítem 30 de la vista previa del itemizado sale con esos metros · ' + r);
+        c(Math.abs(r - 150) < 0.01, 'el ítem 30 de la vista previa del itemizado sale con esos metros · ' + r);
       }
       // ================================================================= 1) ganancia 6 m
       if (SOLO(1)) {
