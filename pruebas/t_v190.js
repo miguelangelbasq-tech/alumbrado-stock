@@ -86,7 +86,7 @@ const W = 'https://ema-ia.mdiaz-60f.workers.dev';
     await p.evaluate(() => window.editarOrdenTrabajo('o390')); await p.waitForTimeout(1800);
     await p.evaluate(() => { const b = document.querySelector('#ofPasos .of-paso[data-of-ir="3"]'); b && b.click(); }); await p.waitForTimeout(1700);
     const ed = await p.evaluate(() => { const r = {}; ['acometida', 'tablero'].forEach((k) => { const x = document.querySelector('#otActividades .ot-act-check[value="' + k + '"]'); const t = x && x.closest('.ot-tarea'); r[k] = { on: !!x && x.checked, ve: !!t && getComputedStyle(t).display !== 'none', hint: t ? (t.querySelector('.v190-hint') || {}).textContent || '' : '' }; }); return r; });
-    c(ed.acometida.on && ed.acometida.ve && /Tarea vieja: cambiala por «Acometida aérea al tablero» o «Acometida subterránea al tablero»/.test(ed.acometida.hint) && ed.tablero.on && ed.tablero.ve && /Armado y conexionado del tablero general/.test(ed.tablero.hint), 'al editarla, las viejas se ven tildadas con «⚠ Tarea vieja: cambiala por…» · ' + ed.acometida.hint);
+    c(ed.acometida.on && ed.acometida.ve && /Tarea vieja: cambiala por «Acometida aérea al tablero» o «Acometida subterránea al tablero»/.test(ed.acometida.hint) && ed.tablero.on && ed.tablero.ve && /Armado (y conexionado del tablero general|del tablero en galpón)/.test(ed.tablero.hint), 'al editarla, las viejas se ven tildadas con «⚠ Tarea vieja: cambiala por…» · ' + ed.acometida.hint);
     await foto(p, 'editar_vieja', '#otActividades .v190-vieja');
     await p.evaluate(() => { try { window.__salirEdicionOt && window.__salirEdicionOt(); } catch (e) { } });
     await p.evaluate(() => mostrarVista('parte')); await p.waitForTimeout(400);
