@@ -52,6 +52,7 @@ const prep = () => {
     c(/2 de 4/.test(pr), 'el contador al toque: «' + pr + '»');
     if (SOLO(1)) {
       await p.waitForTimeout(6000);
+      await require('./tildar209')(p, T);   // v209
       await p.click(T + ' [data-a3="listo"]');
       for (let i = 0; i < 20 && !(await p.$('#etPop')); i++) await p.waitForTimeout(300);
       if (await p.$('#etPop')) { await p.evaluate(() => { const b = document.querySelector('#etPop [data-etp="enviar"]'); b && b.click(); }); await p.waitForTimeout(2500); }

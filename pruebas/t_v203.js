@@ -99,6 +99,7 @@ const datos = () => { const d = datos147(); d.db.herramientas = Object.assign({}
     const r2 = await p.evaluate((T) => { const t = document.querySelector(T); return { ok: t.querySelectorAll('.a3-slot.ok').length, img: !!t.querySelector('.a3-slot.ok img'), prog: (t.querySelector('.a3-prog') || {}).textContent || '' }; }, T);
     c(r2.ok === 1 && r2.img && /1 de 4/.test(r2.prog), 'con la foto, la Col 1 queda hecha (' + r2.prog + ')');
     // «Listo, mandar»: se hizo, cantidad = 1, se manda
+    await require('./tildar209')(p, T);   // v209
     await p.click(T + ' [data-a3="listo"]'); await p.waitForTimeout(1200);
     if (await p.$('#viOv')) { await p.evaluate(() => { const b = document.querySelector('#viOv .vi-no') || document.querySelector('#viOv [data-vi="iniciar"]'); b && b.click(); }); await p.waitForTimeout(1500); }
     for (let i = 0; i < 20 && !(await p.$('#etPop')); i++) await p.waitForTimeout(300);

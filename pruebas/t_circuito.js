@@ -75,6 +75,7 @@ const FOTO = __dirname + '/foto.jpg', shot = (pg, n) => pg.screenshot({ path: __
   // v123: cada tarea se manda sola; el botón general queda escondido hasta que estén todas
   r = await q.evaluate((id) => { const b = document.querySelector(`.mt-ot[data-ot="${id}"] .mt-enviar`); return { oculto: !b || b.offsetParent === null, guia: ((document.querySelector(`.mt-ot[data-ot="${id}"] .et-guia`) || {}).textContent || '') }; }, otId);
   c(r.oculto && /Mandá cada tarea/.test(r.guia), 'cuadrilla: le explica que mande cada tarea apenas la termina · ' + r.guia.slice(0, 80));
+  await require('./tildar209')(q, T);   // v209
   await q.click(`${T} [data-et="si"]`, { timeout: 5000 }).catch((e) => console.log('   et:', e.message.split('\n')[0])); await q.waitForTimeout(700);
   await shot(q, '6b_horas');
   r = await q.evaluate(() => !!document.querySelector('#etPop #etIni'));
