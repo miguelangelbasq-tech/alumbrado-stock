@@ -2,3 +2,8 @@
 .ex210-e{margin-top:8px;padding:8px 10px;border-radius:12px;background:#FFF4E0;color:#7A4B00;font-size:13.5px;line-height:1.4}
 .ex210-e.ok{background:#E8F7EC;color:#1E6B34}
 .ex210-e .btn-primary{margin:6px 0 0;min-height:44px}
+/* la tarjeta de los puntos nuevos, que se note (Ángel 09/12) */
+#viewProduccion #pt210.card,#pt210{background:linear-gradient(135deg,#FFF1D6,#FFE2B0)!important;border:2px solid #FF9F0A!important;box-shadow:0 6px 18px rgba(255,159,10,.25)!important}
+#pt210 .pt209-t{color:#7A4B00!important;font-size:17px}
+#pt210 .pt209-l b{color:#B35A00}
+#pt210 .btn-primary{background:linear-gradient(135deg,#C96A00,#F08C00)!important;border-color:#C96A00!important;color:#fff!important}
