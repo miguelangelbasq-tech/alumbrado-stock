@@ -4,10 +4,10 @@
 #ct206Ov .c6-cab{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 #ct206Ov .c6-cab h2{margin:0;font-size:20px;font-weight:800;flex:1}
 #ct206Ov .c6-x{min-width:44px;min-height:44px;border-radius:50%;border:1px solid #d9e3ec;background:#fff;font-size:18px;cursor:pointer}
-#ct206Ov .c6-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:8px;margin:6px 0 10px}
+#ct206Ov .c6-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 10px}
 #ct206Ov .c6-kp div{background:#fff;border-radius:14px;padding:8px 10px;border:1px solid #e3e9f0}
 #ct206Ov .c6-kp b{display:block;font:700 22px/1.1 var(--mono,monospace)}
-#ct206Ov .c6-kp span{font-size:12.5px;color:var(--text-soft,#475569)}
+#ct206Ov .c6-kp span{font-size:12px;line-height:1.2;display:block;color:var(--text-soft,#475569)}
 #ct206Ov .c6-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 #ct206Ov .c6-ot{background:rgba(255,255,255,.85);border:1px solid #fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(40,40,94,.06)}
 #ct206Ov .c6-oh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
@@ -33,7 +33,7 @@
 #ct206Ov .c6-ck li.xx::before{content:"✕ ";color:#c62d25}
 #ct206Ov .c6-acc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 #ct206Ov .c6-acc button{min-height:44px;flex:0 1 auto}
-#ct206Ov .c6-no{color:#c62d25!important;border-color:#f3c2be!important}
+#ct206Ov .btn-ghost.c6-no{color:#c62d25!important;border-color:#f3c2be!important}
 #ct206Ov .c6-mot{grid-column:1/-1}
 #ct206Ov .c6-mot input{width:100%;font-size:16px;padding:9px 10px;border-radius:12px;border:1px solid #d9e3ec;box-sizing:border-box}
 #ct206Ov .c6-est{grid-column:1/-1;font-size:13.5px;font-weight:700}
@@ -47,8 +47,28 @@
 #ct206Ov .c6-fin button{min-height:44px}
 #ct206Ov .c6-msg{font-size:13.5px;margin-top:8px;font-weight:600}
 #ct206Ov .c6-bar{position:sticky;bottom:0;background:var(--bg,#ECEFF7);padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #dbe4ec;margin-top:6px}
-#ct206Ov .c6-bar button{flex:1 1 200px;min-height:46px}
+#ct206Ov .c6-bar button{flex:1 1 130px;min-height:46px}
+#ct206Ov .c6-bar .btn-ghost{flex:0 1 110px}
 #ct206Ov .c6-cant{width:90px;font-size:16px;padding:6px 8px;border-radius:10px;border:1px solid #d9e3ec}
+#ct206Ov .c6-cab .c6-back{min-height:44px;padding:0 12px;flex:none}
+#ct206Ov .c6-h3{margin:4px 0 8px;font-size:18px;font-weight:800}
+#ct206Ov .c6-g{background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:20px;margin-bottom:10px;box-shadow:0 4px 14px rgba(40,40,94,.06);overflow:hidden}
+#ct206Ov .c6-gb,#ct206Ov .c6-tr{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;padding:14px;cursor:pointer;font:inherit;color:inherit;min-height:56px}
+#ct206Ov .c6-tr{border-top:1px solid #e3e9f0;padding:12px 4px;border-radius:0}
+#ct206Ov .c6-tr.ok b{color:#1f8a3e}
+#ct206Ov .c6-gv{margin:0 14px 12px;min-height:44px}
+#ct206Ov .c6-trt{flex:1;min-width:0;display:grid;gap:3px}
+#ct206Ov .c6-trt b{font-size:16px}
+#ct206Ov .c6-fl{font-size:26px;color:#1E6F91;flex:none}
+#ct206Ov .c6-cnt{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+#ct206Ov .c6-d{background:#e8eef4;color:#475569}
+#ct206Ov .c6-sug{grid-column:1/-1;font-size:13.5px;border-radius:12px;padding:8px 10px;background:#eaf6ee;color:#17602d}
+#ct206Ov .c6-sug-a{background:#fff4e2;color:#8a4f00}
+#ct206Ov .c6-sug-r{background:#fdeceb;color:#a3251e}
+#ct206Ov .c6-ph{position:relative}
+#ct206Ov .c6-ph i{position:absolute;right:3px;bottom:3px;background:rgba(0,0,0,.6);color:#fff;font:700 11px sans-serif;border-radius:8px;padding:1px 5px;font-style:normal}
+#ct206Ov .c6-yo{background:#eaf3fa;border-radius:6px}
+#ct206Ov .c6-sugb{box-shadow:0 0 0 3px rgba(30,111,145,.18)}
 #ct206Tb{margin:0 0 10px}
 #ct206Tb button{width:100%;min-height:48px;text-align:left;display:flex;gap:10px;align-items:center}
 </style>
@@ -62,7 +82,10 @@
 //    la foto (v144) y si esa unidad ya se cobró en otra orden cerrada.
 //  · Semáforo SIN IA: verde = todo cuadra; ámbar = la mirás vos (sin foto, foto lejos o GPS dudoso, tiempo raro, sin detalle
 //    por columna); rojo = no se hizo, no la mandaron o ya cobrada. Cada unidad: «✓ Aprobar» / «↷ A mañana» / «✕ No va»;
-//    las ámbar y rojas piden el motivo. «✓ Aprobar las verdes» de un toque. «✨ Preguntar» solo en las dudosas.
+//    la nota es opcional. «✓ Aprobar las listas» de un toque (solo las verdes). «✨ Preguntar» solo en las dudosas.
+//  · v206b (Ángel 09/12: «primero las obras, entrás y están las tareas del día, entrás a la tarea y la foto, el tiempo y quién;
+//    y por persona; que no pida el motivo; que la app me diga cuáles están listas y cuáles las tengo que ver yo»):
+//    🏗 Por obra / 👷 Por persona → tareas de cada orden → las unidades con «💡 La app sugiere…» y el botón sugerido marcado.
 //  · La orden se cierra recién cuando TODAS sus unidades están decididas (nada se pasa). Antes de cerrar: los puntos de cada
 //    tarea (cantidad × valor) y de cada persona con la cuenta de siempre (puntosDeOrden con lo aprobado) y lo que está raro
 //    (tarea sin valor, alguien de la orden con 0, alguien que sacó fotos y no está en la orden).
@@ -183,15 +206,56 @@
     u.ck = ck; u.q = r ? "r" : a ? "a" : "v"; u.sug = r ? "no" : "si";
   }
 
+  // ---------------------------------------------------------------- lo que sugiere la app (sin IA)
+  function sugerencia(u) {
+    const x = ((u.ck || []).find((c) => c[1] === "xx") || (u.ck || []).find((c) => c[1] === "x") || [])[0] || "";
+    if (u.q === "v") return { e: "si", txt: "Está lista: foto, hora y ubicación cuadran. Aprobala." };
+    if (u.cob) return { e: "no", txt: "Ya se cobró en la " + u.cob + ": no la cobres dos veces." };
+    if (u.tipo === "no") return { e: "man", txt: "No se hizo" + (u.motivo ? " («" + u.motivo + "»)" : "") + ": pasala a mañana, o sacala si ya no va." };
+    if (u.tipo === "falta") return { e: "man", txt: "La cuadrilla no mandó nada de esto: lo normal es pasarlo a mañana." };
+    if (u.tipo === "cant") return { e: "si", txt: "No hay detalle por columna: fijate la cantidad" + (u.fotos.length ? " y la foto" : "") + "; si está bien, aprobala." };
+    if (!u.fotos.length) return { e: "si", txt: "No tiene foto: si sabés que se hizo, aprobala; si no, pasala a mañana." };
+    if (u.lento) return { e: "si", txt: "Tardó mucho más que lo de siempre: mirá la foto; si está bien, aprobala (al cerrar se avisa del tiempo)." };
+    if (/de la obra|GPS/.test(x)) return { e: "si", txt: "La foto parece sacada en otro lugar: mirala; si es de esta obra, aprobala." };
+    return { e: "si", txt: x + ": mirala y decidí." };
+  }
+
   // ---------------------------------------------------------------- estado de la hoja
-  const S = { abierta: false, ot: "", fil: "todas", D: {}, msg: {}, cerrando: "", hechas: {} };
+  // vista: obra | persona | cer · sel: «o:<obra>» / «p:<persona>» (nivel 2) · t: «oid§tarea» (nivel 3) · ot: solo esa orden
+  const S = { abierta: false, vista: "obra", sel: "", t: "", ot: "", D: {}, msg: {}, aviso: "", cerrando: "", hechas: {}, arriba: false };
   const dec = (o, u) => obj(S.D[o.id])[u.id];
   function lista() {
     const h = HOY();
-    return ots().filter((o) => (S.hechas[o.id] || abierta(o)) && String(o.fecha || "") <= h && tareasDe(o).length && (!S.ot || o.id === S.ot))
+    return ots().filter((o) => (S.hechas[o.id] || abierta(o)) && String(o.fecha || "") <= h && tareasDe(o).length)
       .sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)) || String(a.numero).localeCompare(String(b.numero)));
   }
   function armar(o) { return tareasDe(o).map((k) => unidades(o, k)); }
+  let MEMO = null;                                   // durante un dibujo, cada orden se arma una vez
+  const TT = (o) => { if (!MEMO) return armar(o); let t = MEMO.get(o.id); if (!t) MEMO.set(o.id, (t = armar(o))); return t; };
+  const obraKey = (o) => String(o.plazaId || obraN(o));
+  const pkDe = (key) => (String(key || "").indexOf("p:") === 0 ? key.slice(2) : "");
+  const okP = (u, pk) => !pk || !u.por || String(u.por).split(/\s*,\s*/).some((n) => nk(n) === pk);
+  const enOt = (o, pk) => !pk || nombresOt(o).some((n) => nk(n) === pk);
+  const C0 = () => ({ v: 0, a: 0, r: 0, d: 0, n: 0 });
+  function cuenta(o, pk, k) {
+    const c = C0(); if (S.hechas[o.id]) return c;
+    TT(o).forEach((t) => { if (k && t.k !== k) return; t.U.forEach((u) => { if (!okP(u, pk)) return; c.n++; if (dec(o, u)) c.d++; else c[u.q]++; }); });
+    return c;
+  }
+  const suma = (a, b) => { ["v", "a", "r", "d", "n"].forEach((x) => (a[x] += b[x])); return a; };
+  function grupos() {
+    const G = new Map();
+    const add = (key, tit, o) => { let g = G.get(key); if (!g) G.set(key, (g = { key, tit, ots: [] })); g.ots.indexOf(o) < 0 && g.ots.push(o); };
+    lista().forEach((o) => { if (S.vista === "persona") nombresOt(o).forEach((n) => add("p:" + nk(n), n, o)); else add("o:" + obraKey(o), obraN(o), o); });
+    return Array.from(G.values()).map((g) => { g.c = g.ots.reduce((s, o) => suma(s, cuenta(o, pkDe(g.key))), C0()); return g; })
+      .sort((a, b) => (b.c.n - b.c.d > 0) - (a.c.n - a.c.d > 0) || (b.c.a + b.c.r) - (a.c.a + a.c.r) || a.tit.localeCompare(b.tit));
+  }
+  function grupoDe(key) {
+    const pk = pkDe(key), ok = key.slice(2);
+    const L = lista().filter((o) => (pk ? enOt(o, pk) : obraKey(o) === ok) && (!S.ot || o.id === S.ot));
+    const tit = pk ? (L.length ? nombresOt(L[0]).find((n) => nk(n) === pk) : pk) : (L.length ? obraN(L[0]) : "");
+    return { key, pk, tit: tit || "", ots: L };
+  }
   function cantidades(o, T) {
     const c = {};
     T.forEach((t) => { c[t.k] = r2(t.U.reduce((s, u) => { const d = dec(o, u); return s + (d && d.e === "si" ? num(d.cant != null ? d.cant : u.cant) : 0); }, 0)); });
@@ -220,42 +284,58 @@
   }
 
   // ---------------------------------------------------------------- dibujo
-  const TAG = { v: ["c6-v", "✓ Verde"], a: ["c6-a", "! Revisar"], r: ["c6-r", "✕ Rojo"] };
+  const TAG = { v: ["c6-v", "✓ Lista"], a: ["c6-a", "👁 Mirala"], r: ["c6-r", "✕ Mirala"] };
+  const cntHtml = (c) => (c.v ? `<span class="c6-tag c6-v">✓ ${c.v} ${c.v === 1 ? "lista" : "listas"}</span>` : "") + (c.a + c.r ? `<span class="c6-tag ${c.r ? "c6-r" : "c6-a"}">👁 ${c.a + c.r} para mirar</span>` : "") + (c.d ? `<span class="c6-tag c6-d">${c.d} de ${c.n} decididas</span>` : "") + (!c.n ? `<span class="c6-tag c6-d">nada para decidir</span>` : "");
+  const aprobarTxt = (n) => "✓ " + (n === 1 ? "Aprobar la lista" : "Aprobar las " + n + " listas");
   function unidadHtml(o, u, t) {
     const d = dec(o, u), key = o.id + "§" + u.id, f = u.fotos[0];
-    const ph = f && f.mini ? `<button type="button" class="c6-ph" style="background-image:url('${esc(f.mini)}')" data-c6f="${esc(f.id)}" aria-label="Ver la foto de ${esc(u.num)}"></button>` : `<button type="button" class="c6-ph" disabled aria-label="Sin foto">📷</button>`;
-    const quien = u.por ? `<span>${esc(u.por)}</span>` : "";
-    const hora = u.ini || u.fin ? (u.ini || "?") + " → " + (u.fin || "?") : "";
+    const ph = f && f.mini ? `<button type="button" class="c6-ph" style="background-image:url('${esc(f.mini)}')" data-c6f="${esc(f.id)}" aria-label="Ver la foto de ${esc(u.num)}">${u.fotos.length > 1 ? `<i>${u.fotos.length}</i>` : ""}</button>` : `<button type="button" class="c6-ph" disabled aria-label="Sin foto">📷</button>`;
+    const quien = u.por ? `<span>👷 ${esc(u.por)}</span>` : "";
+    const hora = u.ini || u.fin ? "🕐 " + (u.ini || "?") + " → " + (u.fin || "?") : "";
     let pie;
     if (d) {
-      const t2 = d.e === "si" ? `<span style="color:#1f8a3e">✓ Aprobada${u.tipo === "cant" || u.tipo === "falta" ? " · " + fN(d.cant != null ? d.cant : u.cant) + (t.un ? " " + t.un : "") : ""}${d.mot ? " · " + esc(d.mot) : ""}</span>` : d.e === "man" ? `<span style="color:#1E6F91">↷ Pasa a mañana${d.mot ? " · " + esc(d.mot) : ""}</span>` : `<span style="color:#c62d25">✕ No va · ${esc(d.mot)}</span>`;
+      const t2 = d.e === "si" ? `<span style="color:#1f8a3e">✓ Aprobada${u.tipo === "cant" || u.tipo === "falta" ? " · " + fN(d.cant != null ? d.cant : u.cant) + (t.un ? " " + t.un : "") : ""}${d.mot ? " · " + esc(d.mot) : ""}</span>` : d.e === "man" ? `<span style="color:#1E6F91">↷ Pasa a mañana${d.mot ? " · " + esc(d.mot) : ""}</span>` : `<span style="color:#c62d25">✕ No va${d.mot ? " · " + esc(d.mot) : ""}</span>`;
       pie = `<div class="c6-est">${t2} <small class="c6-mini">· ${esc(d.porNombre || "")} ${esc(d.hora || "")}</small></div><div class="c6-acc"><button type="button" class="btn-ghost" data-c6="des" data-c6k="${esc(key)}">↶ Deshacer</button></div>`;
     } else {
-      const pide = u.q !== "v";
+      const s = sugerencia(u), cl = (e) => (s.e === e ? "btn-primary c6-sugb" : "btn-ghost") + (e === "no" ? " c6-no" : "");
       const cant = u.tipo === "cant" || u.tipo === "falta" ? `<div class="c6-mot"><label class="c6-mini">Cantidad que aprobás (${esc(t.un || "unidades")})<br><input type="number" inputmode="decimal" min="0" step="any" class="c6-cant" data-c6cant="${esc(key)}" value="${esc(String(u.tipo === "falta" ? 0 : u.cant))}"></label></div>` : "";
-      pie = `${cant}${pide ? `<div class="c6-mot"><input type="text" data-c6mot="${esc(key)}" placeholder="Motivo (obligatorio para aprobar esta, pasarla o sacarla)" aria-label="Motivo de ${esc(u.num)}"></div>` : ""}<div class="c6-acc"><button type="button" class="btn-primary" data-c6="si" data-c6k="${esc(key)}">✓ Aprobar</button><button type="button" class="btn-ghost" data-c6="man" data-c6k="${esc(key)}">↷ A mañana</button><button type="button" class="btn-ghost c6-no" data-c6="no" data-c6k="${esc(key)}">✕ No va</button>${u.q === "a" && window.__asistenteAbrir ? `<button type="button" class="btn-ghost" data-c6="ia" data-c6k="${esc(key)}">✨ Preguntar</button>` : ""}</div>`;
+      const nota = u.q !== "v" ? `<div class="c6-mot"><input type="text" data-c6mot="${esc(key)}" placeholder="Nota (opcional)" aria-label="Nota de ${esc(u.num)}"></div>` : "";
+      pie = `<div class="c6-sug c6-sug-${u.q}">💡 ${esc(s.txt)}</div>${cant}${nota}<div class="c6-acc"><button type="button" class="${cl("si")}" data-c6="si" data-c6k="${esc(key)}">✓ Aprobar</button><button type="button" class="${cl("man")}" data-c6="man" data-c6k="${esc(key)}">↷ A mañana</button><button type="button" class="${cl("no")}" data-c6="no" data-c6k="${esc(key)}">✕ No va</button>${u.q !== "v" && window.__asistenteAbrir ? `<button type="button" class="btn-ghost" data-c6="ia" data-c6k="${esc(key)}">✨ Preguntar</button>` : ""}</div>`;
     }
     return `<div class="c6-u${d ? " dec" : ""}" data-c6u="${esc(key)}">${ph}<div><div class="c6-uh"><b>${esc(u.num)}</b><span class="c6-tag ${TAG[u.q][0]}">${TAG[u.q][1]}</span></div>${hora || quien ? `<div class="c6-dat">${esc(hora)}${hora && quien ? " · " : ""}${quien}</div>` : ""}<ul class="c6-ck">${u.ck.map(([x, c]) => `<li class="${c}">${esc(x)}</li>`).join("")}</ul></div>${pie}</div>`;
   }
-  function otHtml(o) {
-    if (S.hechas[o.id]) return `<div class="c6-ot"><div class="c6-oh"><b>${esc(obraN(o))}</b><span class="c6-mini">${esc(o.numero || "")}</span></div>${S.hechas[o.id]}</div>`;
-    const T = armar(o), todas = [].concat.apply([], T.map((t) => t.U)), falta = todas.filter((u) => !dec(o, u)).length;
-    const filtro = (u) => S.fil === "todas" || (S.fil === "rev" ? u.q !== "v" : u.q === S.fil);
-    if (S.fil !== "todas" && !todas.some((u) => filtro(u) && !dec(o, u))) return "";
-    const P = puntos(o, T), av = avisosPuntos(o, T, P), ren = {};
-    arr(P && P.renglones).forEach((r) => (ren[r.k] = r));
-    const lentas = todas.filter((u) => u.lento);
-    const tareas = T.map((t) => {
-      const r = ren[t.k], apr = cantidades(o, [t])[t.k], pu = valorDe(o, t.k);
-      const vale = pu ? fN(pu) + " pts por " + (t.un || "unidad") : "sin valor cargado";
-      const us = t.U.filter((u) => filtro(u) || dec(o, u));
-      return `<div class="c6-t"><div class="c6-th"><b>${esc(t.label)}</b><span class="c6-pts">${esc(vale)} · aprobado ${esc(fN(apr))} de ${esc(fN(t.pedidas))} → ${esc(fN(r ? r.pts : 0))} pts</span></div>${us.map((u) => unidadHtml(o, u, t)).join("") || `<div class="c6-mini">Nada en este filtro.</div>`}</div>`;
-    }).join("");
-    const verdes = todas.filter((u) => u.q === "v" && !dec(o, u)).length;
-    const pp = P ? `<div class="c6-pp"><h4>⭐ Puntos si cerrás así</h4>${arr(P.renglones).filter((r) => num(r.cant) > 0).map((r) => `<div class="c6-row"><span>${esc(r.tarea)}: ${esc(fN(r.cant))} × ${esc(fN(r.ptsUnit))}</span><span>${esc(fN(r.pts))} pts</span></div>`).join("") || `<div class="c6-mini">Todavía no aprobaste nada.</div>`}${arr(P.porPersona).map((p) => `<div class="c6-row"><span>${esc(p.nombre)}${p.rol ? " · " + esc(p.rol) : ""}</span><span>${esc(fN(p.pts))} pts</span></div>`).join("")}<div class="c6-row"><span><b>Total</b></span><span>${esc(fN(P.total))} pts</span></div>${av.length ? `<div class="c6-av">${av.map((x) => `<div>⚠ ${esc(x)}</div>`).join("")}</div>` : `<div class="c6-av" style="color:#1f8a3e">✓ Los puntos están bien tomados.</div>`}</div>` : "";
-    const lent = lentas.length ? `<div class="c6-av" style="color:#b06400">⏱ ${lentas.length === 1 ? "Una unidad tardó" : lentas.length + " unidades tardaron"} más del doble de lo de siempre: se le avisa a Administración y Oficina al cerrar.</div>` : "";
+  // los puntos de la orden si se cierra así, sus avisos y el botón de cerrar
+  function finOtHtml(o, pk) {
+    const T = TT(o), todas = [].concat.apply([], T.map((t) => t.U)), falta = todas.filter((u) => !dec(o, u)).length;
+    const P = puntos(o, T), av = avisosPuntos(o, T, P), lentas = todas.filter((u) => u.lento);
+    const pp = P ? `<div class="c6-pp"><h4>⭐ Puntos si cerrás así</h4>${arr(P.renglones).filter((r) => num(r.cant) > 0).map((r) => `<div class="c6-row"><span>${esc(r.tarea)}: ${esc(fN(r.cant))} × ${esc(fN(r.ptsUnit))}</span><span>${esc(fN(r.pts))} pts</span></div>`).join("") || `<div class="c6-mini">Todavía no aprobaste nada.</div>`}${arr(P.porPersona).map((p) => `<div class="c6-row${pk && nk(p.nombre) === pk ? " c6-yo" : ""}"><span>${esc(p.nombre)}${p.rol ? " · " + esc(p.rol) : ""}</span><span>${esc(fN(p.pts))} pts</span></div>`).join("")}<div class="c6-row"><span><b>Total</b></span><span>${esc(fN(P.total))} pts</span></div>${av.length ? `<div class="c6-av">${av.map((x) => `<div>⚠ ${esc(x)}</div>`).join("")}</div>` : `<div class="c6-av" style="color:#1f8a3e">✓ Los puntos están bien tomados.</div>`}</div>` : "";
+    const lent = lentas.length ? `<div class="c6-av" style="color:#b06400">⏱ ${lentas.length === 1 ? "Una unidad tardó" : lentas.length + " unidades tardaron"} más del doble de lo de siempre: al cerrar se le avisa a Administración y Oficina.</div>` : "";
     const msg = S.msg[o.id] ? `<div class="c6-msg" role="status">${esc(S.msg[o.id])}</div>` : "";
-    return `<div class="c6-ot" data-c6ot="${esc(o.id)}"><div class="c6-oh"><b>${esc(obraN(o))}</b><span class="c6-mini">${esc(o.numero || "")} · ${esc(fCorta(o.fecha))}</span></div><div class="c6-mini">${esc(nombresOt(o).join(" · "))}</div>${tareas}${pp}${lent}<div class="c6-fin">${verdes ? `<button type="button" class="btn-ghost" data-c6="verdes" data-c6o="${esc(o.id)}">✓ ${verdes === 1 ? "Aprobar la verde" : "Aprobar las " + verdes + " verdes"}</button>` : ""}<button type="button" class="btn-primary" data-c6="cerrar" data-c6o="${esc(o.id)}" ${falta || S.cerrando ? "disabled" : ""}>${S.cerrando === o.id ? "Cerrando…" : falta ? "Faltan " + falta + " por decidir" : "Cerrar " + esc(o.numero || "la orden")}</button><button type="button" class="btn-ghost" data-c6="viejo" data-c6o="${esc(o.id)}">Abrir el cierre de antes</button></div>${msg}</div>`;
+    const cv = cuenta(o, pk).v;
+    return `${pp}${lent}<div class="c6-fin">${cv ? `<button type="button" class="btn-ghost" data-c6="verdes" data-c6g="ot:${esc(o.id)}">${aprobarTxt(cv)}</button>` : ""}<button type="button" class="btn-primary" data-c6="cerrar" data-c6o="${esc(o.id)}" ${falta || S.cerrando ? "disabled" : ""}>${S.cerrando === o.id ? "Cerrando…" : falta ? "Faltan " + falta + " por decidir" + (pk ? " (de toda la orden)" : "") : "Cerrar " + esc(o.numero || "la orden")}</button><button type="button" class="btn-ghost" data-c6="viejo" data-c6o="${esc(o.id)}">Abrir el cierre de antes</button></div>${msg}`;
+  }
+  function otHtml(o, pk) {
+    const cab = `<div class="c6-oh"><b>${esc(o.numero || "")}</b><span class="c6-mini">${esc(fCorta(o.fecha))}${pk ? " · " + esc(obraN(o)) : ""}</span></div><div class="c6-mini">${esc(nombresOt(o).join(" · "))}</div>`;
+    if (S.hechas[o.id]) return `<div class="c6-ot" data-c6ot="${esc(o.id)}">${cab}${S.hechas[o.id]}</div>`;
+    const filas = TT(o).filter((t) => t.U.some((u) => okP(u, pk))).map((t) => {
+      const c = cuenta(o, pk, t.k), apr = cantidades(o, [t])[t.k], pu = valorDe(o, t.k);
+      const vale = pu ? fN(pu) + " pts por " + (t.un || "unidad") : "sin valor cargado";
+      const todo = c.n && c.d === c.n;
+      return `<button type="button" class="c6-tr${todo ? " ok" : ""}" data-c6t="${esc(o.id + "§" + t.k)}"><span class="c6-trt"><b>${todo ? "✓ " : ""}${esc(t.label)}</b><span class="c6-pts">pedidas ${esc(fN(t.pedidas))} · aprobadas ${esc(fN(apr))} · ${esc(vale)}</span><span class="c6-cnt">${cntHtml(c)}</span></span><span class="c6-fl" aria-hidden="true">›</span></button>`;
+    }).join("");
+    return `<div class="c6-ot" data-c6ot="${esc(o.id)}">${cab}${filas || `<div class="c6-mini">Nada de ${esc(S.sel ? "esta persona" : "esta orden")}.</div>`}${finOtHtml(o, pk)}</div>`;
+  }
+  function tareaHtml(G) {
+    const [oid, k] = S.t.split("§"), o = G.ots.find((x) => x.id === oid) || lista().find((x) => x.id === oid);
+    const t = o && TT(o).find((x) => x.k === k);
+    if (!o || !t) { S.t = ""; return null; }
+    const us = t.U.filter((u) => okP(u, G.pk)), c = cuenta(o, G.pk, k);
+    const apr = cantidades(o, [t])[t.k], pu = valorDe(o, t.k), pts = pu ? r2(pu * apr) : 0;
+    // la que sigue: la próxima tarea con algo sin decidir (de la obra o de la persona)
+    const sig = [].concat.apply([], G.ots.filter((x) => !S.hechas[x.id]).map((x) => TT(x).map((y) => ({ o: x, t: y }))));
+    const i = sig.findIndex((x) => x.o.id === oid && x.t.k === k);
+    const prox = sig.slice(i + 1).concat(sig.slice(0, Math.max(0, i))).find((x) => cuenta(x.o, G.pk, x.t.k).n > cuenta(x.o, G.pk, x.t.k).d);
+    return `<div class="c6-ot"><div class="c6-oh"><b>${esc(t.label)}</b><span class="c6-mini">${esc(o.numero || "")} · ${esc(fCorta(o.fecha))}${G.pk ? " · " + esc(obraN(o)) : ""}</span></div><div class="c6-pts">pedidas ${esc(fN(t.pedidas))} · aprobadas ${esc(fN(apr))}${pu ? " × " + esc(fN(pu)) + " = " + esc(fN(pts)) + " pts" : " · sin valor cargado"}</div><div class="c6-cnt">${cntHtml(c)}</div>${us.map((u) => unidadHtml(o, u, t)).join("")}<div class="c6-fin">${c.v ? `<button type="button" class="btn-ghost" data-c6="verdes" data-c6g="t:${esc(S.t)}">${aprobarTxt(c.v)}</button>` : ""}${prox ? `<button type="button" class="btn-primary" data-c6t="${esc(prox.o.id + "§" + prox.t.k)}">Siguiente: ${esc(prox.t.label)} ›</button>` : `<button type="button" class="btn-primary" data-c6="atras">‹ Volver a ${G.pk ? "sus tareas" : "la obra"}</button>`}</div>${S.msg[o.id] ? `<div class="c6-msg" role="status">${esc(S.msg[o.id])}</div>` : ""}</div>`;
   }
   function cerradasHtml() {
     const desde = iso(new Date(Date.now() - 7 * 864e5));
@@ -268,12 +348,33 @@
     }).join("");
   }
   function hojaHtml() {
-    const L = lista();
-    let v = 0, a = 0, r = 0, d = 0;
-    L.forEach((o) => !S.hechas[o.id] && armar(o).forEach((t) => t.U.forEach((u) => { if (dec(o, u)) d++; else if (u.q === "v") v++; else if (u.q === "a") a++; else r++; })));
-    const chips = [["todas", "Todas"], ["rev", "Para revisar"], ["r", "Rojas"], ["v", "Verdes"], ["cer", "Cerradas (7 días)"]].map(([k, l]) => `<button type="button" class="chip${S.fil === k ? " activo" : ""}" data-c6fil="${k}">${l}</button>`).join("");
-    const cuerpo = S.fil === "cer" ? cerradasHtml() : (L.map(otHtml).join("") || `<div class="c6-ot">${S.ot ? "Esta orden ya no está para cerrar." : "No hay órdenes para cerrar hasta hoy. 👍"}</div>`);
-    return `<div class="v7-caja"><div class="c6-cab"><h2>✅ Cerrar por tarea</h2><button type="button" class="c6-x" data-c6="x" aria-label="Cerrar">✕</button></div><div class="c6-mini">Cada columna, caja o acometida con su foto, su hora y quién la hizo. Las verdes cuadran solas; lo ámbar y lo rojo lo decidís vos.${S.ot ? ` <a href="#" data-c6="todas">Ver todas las órdenes</a>` : ""}</div><div class="c6-kp"><div><b>${L.length}</b><span>órdenes</span></div><div><b>${v}</b><span>verdes</span></div><div><b>${a}</b><span>para revisar</span></div><div><b>${r}</b><span>rojas</span></div><div><b>${d}</b><span>decididas</span></div></div><div class="c6-chips">${chips}</div>${cuerpo}<div class="c6-bar">${v && S.fil !== "cer" ? `<button type="button" class="btn-primary" data-c6="verdes">✓ ${v === 1 ? "Aprobar la verde" : "Aprobar las " + v + " verdes"}</button>` : ""}<button type="button" class="btn-ghost" data-c6="x">Listo</button></div></div>`;
+    const vistas = [["obra", "🏗 Por obra"], ["persona", "👷 Por persona"], ["cer", "Cerradas (7 días)"]].map(([k, l]) => `<button type="button" class="chip${S.vista === k ? " activo" : ""}" data-c6vista="${k}">${l}</button>`).join("");
+    const av = S.aviso ? `<div class="c6-msg" role="status">${esc(S.aviso)}</div>` : "";
+    let cuerpo, scope = "", nv = 0, atras = "", sub = "";
+    if (S.vista === "cer") cuerpo = cerradasHtml();
+    else if (!S.sel) {
+      const G = grupos(), tot = G.reduce((s, g) => suma(s, Object.assign({}, g.c)), C0());
+      const L = lista(); nv = 0; L.forEach((o) => (nv += cuenta(o, "").v));
+      sub = `<div class="c6-kp"><div><b>${L.filter((o) => !S.hechas[o.id]).length}</b><span>órdenes</span></div><div><b>${nv}</b><span>listas para aprobar</span></div><div><b>${S.vista === "persona" ? L.reduce((s, o) => { const c = cuenta(o, ""); return s + c.a + c.r; }, 0) : tot.a + tot.r}</b><span>para mirar vos</span></div><div><b>${S.vista === "persona" ? L.reduce((s, o) => s + cuenta(o, "").d, 0) : tot.d}</b><span>decididas</span></div></div>`;
+      cuerpo = G.map((g) => {
+        const c = g.c, sub2 = S.vista === "persona" ? Array.from(new Set(g.ots.map(obraN))).join(" · ") : g.ots.map((o) => o.numero).join(" · ") + " · " + Array.from(new Set([].concat.apply([], g.ots.map(nombresOt)))).join(", ");
+        const hechas = g.ots.filter((o) => S.hechas[o.id]).length;
+        return `<div class="c6-g"><button type="button" class="c6-gb" data-c6ir="${esc(g.key)}"><span class="c6-trt"><b>${esc(g.tit)}</b><span class="c6-mini">${esc(sub2)}</span><span class="c6-cnt">${hechas ? `<span class="c6-tag c6-v">✓ ${hechas} cerrada${hechas > 1 ? "s" : ""}</span>` : ""}${c.n || !hechas ? cntHtml(c) : ""}</span></span><span class="c6-fl" aria-hidden="true">›</span></button>${c.v ? `<button type="button" class="btn-ghost c6-gv" data-c6="verdes" data-c6g="${esc(g.key)}">${aprobarTxt(c.v)}</button>` : ""}</div>`;
+      }).join("") || `<div class="c6-ot">No hay órdenes para cerrar hasta hoy. 👍</div>`;
+      scope = "";
+    } else {
+      const G = grupoDe(S.sel);
+      const t3 = S.t ? tareaHtml(G) : null;
+      atras = `<button type="button" class="btn-ghost c6-back" data-c6="atras">‹ ${S.t ? (G.pk ? "Tareas de " + esc(G.tit) : esc(G.tit || "La obra")) : S.vista === "persona" ? "Personas" : "Obras"}</button>`;
+      if (t3) { cuerpo = t3; scope = "t:" + S.t; nv = cuenta(G.ots.find((o) => o.id === S.t.split("§")[0]) || {}, G.pk, S.t.split("§")[1]).v; }
+      else {
+        cuerpo = `<h3 class="c6-h3">${G.pk ? "👷 " : "🏗 "}${esc(G.tit)}</h3>${S.ot ? `<div class="c6-mini">Solo la orden que tocaste. <a href="#" data-c6="todas">Ver todas las de ${G.pk ? "esta persona" : "esta obra"}</a></div>` : ""}` + (G.ots.map((o) => otHtml(o, G.pk)).join("") || `<div class="c6-ot">${S.ot ? "Esta orden ya no está para cerrar." : "No queda nada para cerrar acá."}</div>`);
+        scope = S.sel; G.ots.forEach((o) => (nv += cuenta(o, G.pk).v));
+        if (S.ot) scope = "ot:" + S.ot;
+      }
+    }
+    const intro = !S.sel && S.vista !== "cer" ? `<div class="c6-mini">Entrá a la ${S.vista === "persona" ? "persona" : "obra"}, después a la tarea, y mirá cada columna con su foto, su hora y quién la hizo. La app te marca cuáles están <b style="color:#1f8a3e">listas</b> y cuáles tenés que <b style="color:#b06400">mirar vos</b>.</div>` : "";
+    return `<div class="v7-caja"><div class="c6-cab">${atras}<h2>✅ Cerrar por tarea</h2><button type="button" class="c6-x" data-c6="x" aria-label="Cerrar">✕</button></div>${S.sel ? "" : `<div class="c6-chips">${vistas}</div>`}${intro}${sub}${av}${cuerpo}<div class="c6-bar">${nv && S.vista !== "cer" ? `<button type="button" class="btn-primary" data-c6="verdes" data-c6g="${esc(scope)}">${aprobarTxt(nv)}</button>` : ""}<button type="button" class="btn-ghost" data-c6="x">Listo</button></div></div>`;
   }
   function pintar() {
     if (!S.abierta) return;
@@ -282,17 +383,25 @@
     if (v.id !== "ct206Ov") { v.id = "ct206Ov"; v.className = "v7-ov v7-arriba no-print"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Cerrar por tarea"); }
     const vals = {}; v.querySelectorAll("[data-c6mot],[data-c6cant]").forEach((i) => (vals[(i.dataset.c6mot ? "m" : "c") + (i.dataset.c6mot || i.dataset.c6cant)] = i.value));
     const fid = document.activeElement && v.contains(document.activeElement) ? document.activeElement.getAttribute("data-c6mot") || document.activeElement.getAttribute("data-c6cant") : null;
-    const h = hojaHtml(); if (v.__h === h) return;
+    MEMO = new Map(); let h; try { h = hojaHtml(); } finally { MEMO = null; }
+    if (v.__h === h && !S.arriba) return;
     const sc = v.querySelector(".v7-caja"), top = sc ? sc.scrollTop : 0;
-    v.innerHTML = h; v.__h = h;
-    const sc2 = v.querySelector(".v7-caja"); if (sc2) sc2.scrollTop = top;
+    if (v.__h !== h) { v.innerHTML = h; v.__h = h; }
+    const sc2 = v.querySelector(".v7-caja"); if (sc2) sc2.scrollTop = S.arriba ? 0 : top; S.arriba = false;
     v.querySelectorAll("[data-c6mot],[data-c6cant]").forEach((i) => { const key = (i.dataset.c6mot ? "m" : "c") + (i.dataset.c6mot || i.dataset.c6cant); if (vals[key] != null) i.value = vals[key]; });
     if (fid) { const i = v.querySelector(`[data-c6mot="${CSS.escape(fid)}"],[data-c6cant="${CSS.escape(fid)}"]`); i && i.focus(); }
   }
-  function abrir(op) { if (!puede()) return false; op = op || {}; S.abierta = true; S.hechas = {}; S.ot = op.ot || ""; if (op.fil) S.fil = op.fil; else if (S.fil === "cer") S.fil = "todas"; pintar(); return true; }
+  function ir(op) { Object.assign(S, op, { arriba: true, aviso: "" }); pintar(); }
+  function abrir(op) {
+    if (!puede()) return false; op = op || {}; S.abierta = true; S.hechas = {}; S.t = ""; S.aviso = ""; S.arriba = true;
+    const o = op.ot && ots().find((x) => x.id === op.ot);
+    if (o) { S.vista = "obra"; S.sel = "o:" + obraKey(o); S.ot = o.id; }
+    else { S.sel = ""; S.ot = ""; if (op.vista) S.vista = op.vista; else if (S.vista === "cer") S.vista = "obra"; }
+    pintar(); return true;
+  }
   function cerrar() { const v = $("ct206Ov"); v && v.remove(); S.abierta = false; }
 
-  // ---------------------------------------------------------------- decidir
+  // ---------------------------------------------------------------- decidir (la nota es opcional)
   function buscar(key) {
     const [oid, uid] = key.split("§"); const o = ots().find((x) => x.id === oid); if (!o) return null;
     for (const t of armar(o)) { const u = t.U.find((x) => x.id === uid); if (u) return { o, t, u }; }
@@ -301,14 +410,25 @@
   function decidir(key, e, mot, cant) {
     const x = buscar(key); if (!x) return "No encontré esa unidad.";
     const { o, u } = x; mot = String(mot || "").trim();
-    if (e !== "si" || u.q !== "v") { if (!mot && !(e === "man" && (u.tipo === "falta" || u.tipo === "no"))) return "Escribí el motivo antes de " + (e === "si" ? "aprobarla" : e === "man" ? "pasarla a mañana" : "sacarla") + "."; }
     if (e === "si" && (u.tipo === "cant" || u.tipo === "falta")) { if (!(num(cant) > 0)) return "Poné la cantidad que aprobás."; }
     const D = (S.D[o.id] = S.D[o.id] || {});
     D[u.id] = { e, mot, cant: u.tipo === "cant" || u.tipo === "falta" ? (e === "si" ? num(cant) : u.cant) : 1, por: (window.__fbUser && window.__fbUser.email) || "", porNombre: yoNombre(), ts: Date.now(), hora: new Date().toTimeString().slice(0, 5) };
     S.msg[o.id] = ""; return "";
   }
-  function verdes(oid) {
-    lista().filter((o) => !oid || o.id === oid).forEach((o) => armar(o).forEach((t) => t.U.forEach((u) => { if (u.q === "v" && !dec(o, u)) decidir(o.id + "§" + u.id, "si", "", u.cant); })));
+  // «Aprobar las listas»: solo las verdes; lo que hay que mirar se decide de a una
+  function alcance(sc) {
+    sc = String(sc || "");
+    if (!sc) return () => true;
+    if (sc.indexOf("t:") === 0) { const [oid, k] = sc.slice(2).split("§"), pk = pkDe(S.sel); return (o, t, u) => o.id === oid && t.k === k && okP(u, pk); }
+    if (sc.indexOf("ot:") === 0) { const oid = sc.slice(3), pk = pkDe(S.sel); return (o, t, u) => o.id === oid && okP(u, pk); }
+    const pk = pkDe(sc); if (pk) return (o, t, u) => enOt(o, pk) && okP(u, pk);
+    if (sc.indexOf("o:") === 0) { const ok = sc.slice(2); return (o) => obraKey(o) === ok; }
+    return (o) => o.id === sc;                                         // compatibilidad: el id de una orden
+  }
+  function verdes(sc) {
+    const f = alcance(sc); let n = 0;
+    lista().forEach((o) => { if (S.hechas[o.id]) return; armar(o).forEach((t) => t.U.forEach((u) => { if (u.q === "v" && !dec(o, u) && f(o, t, u) && !decidir(o.id + "§" + u.id, "si", "", u.cant)) n++; })); });
+    return n;
   }
   const manana = (f) => { const d = new Date((f && f > HOY() ? f : HOY()) + "T12:00:00"); do d.setDate(d.getDate() + 1); while (d.getDay() === 0); return iso(d); };
   async function admins() {
@@ -327,7 +447,7 @@
       if (c > 0 && !obj(o.pasadoA)[t.k]) { try { const ref = await window.__cierreVoz.pasarTarea(o, t.k, c, manana(o.fecha), null, {}); pasadas.push(t.label + " → " + (ref.numero || "mañana")); } catch (e) { return { ok: false, motivo: "No pude pasar «" + t.label + "» a mañana: " + (e && e.code === "permission-denied" ? "sin permiso" : "sin conexión") }; } }
     }
     // 2) cerrar por el camino de siempre (puntos, avance, avisos)
-    const no = todas.filter((u) => dec(o, u).e === "no").map((u) => u.num + ": " + dec(o, u).mot);
+    const no = todas.filter((u) => dec(o, u).e === "no").map((u) => u.num + (dec(o, u).mot ? ": " + dec(o, u).mot : ""));
     const obs = ["Cerrada por tarea (v206)"].concat(no.length ? ["No va: " + no.join("; ")] : []).join(". ");
     const r = await window.__cierreVoz.cerrarUna(o, { cantidades: cant, horas: {}, obs });
     if (!r.ok) return r;
@@ -352,7 +472,7 @@
   // ---------------------------------------------------------------- toques
   document.addEventListener("click", async (ev) => {
     const t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;
-    // el «✅ Cerrar» del tablero de Órdenes abre esta hoja
+    // el «✅ Cerrar» del tablero de Órdenes abre esta hoja en la obra de esa orden
     const vb = t.closest('#otTablero [data-ota="cerrar"]');
     if (vb && puede() && !window.__ct206Viejo) {
       const card = vb.closest("[data-otid]"); const id = card && card.dataset.otid;
@@ -361,13 +481,16 @@
     }
     if (t.closest("[data-c6abrir]")) { ev.preventDefault(); I(() => window.cerrarMenuLateral && t.closest("#menuLateral") && cerrarMenuLateral()); abrir({}); return; }
     if (!t.closest("#ct206Ov")) return;
-    const fl = t.closest("[data-c6fil]"); if (fl) { S.fil = fl.dataset.c6fil; pintar(); return; }
+    const vi = t.closest("[data-c6vista]"); if (vi) { ir({ vista: vi.dataset.c6vista, sel: "", t: "", ot: "" }); return; }
+    const gi = t.closest("[data-c6ir]"); if (gi) { ir({ sel: gi.dataset.c6ir, t: "", ot: "" }); return; }
+    const ti = t.closest("[data-c6t]"); if (ti) { ir({ t: ti.dataset.c6t }); return; }
     const ft = t.closest("[data-c6f]"); if (ft) { I(() => window.verAdjunto && window.verAdjunto(ft.dataset.c6f)); return; }
     const b = t.closest("[data-c6]"); if (!b) return;
     const a = b.dataset.c6, key = b.dataset.c6k || "", oid = b.dataset.c6o || "";
     if (a === "x") { cerrar(); return; }
+    if (a === "atras") { if (S.t) ir({ t: "" }); else ir({ sel: "", ot: "" }); return; }
     if (a === "todas") { ev.preventDefault(); S.ot = ""; pintar(); return; }
-    if (a === "verdes") { verdes(oid); pintar(); return; }
+    if (a === "verdes") { const n = verdes(b.dataset.c6g || ""); S.aviso = n ? "✓ " + (n === 1 ? "Aprobaste 1 lista." : "Aprobaste " + n + " listas.") : ""; pintar(); return; }
     if (a === "des") { const [o2, u2] = key.split("§"); if (S.D[o2]) delete S.D[o2][u2]; pintar(); return; }
     if (a === "viejo") { window.__ct206Viejo = true; cerrar(); I(() => window.abrirCierreOt(oid)); setTimeout(() => (window.__ct206Viejo = false), 500); return; }
     if (a === "ia") {
@@ -383,7 +506,7 @@
     if (a === "si" || a === "man" || a === "no") {
       const box = b.closest("[data-c6u]"), mi = box && box.querySelector("[data-c6mot]"), ci = box && box.querySelector("[data-c6cant]");
       const err = decidir(key, a, mi ? mi.value : "", ci ? ci.value : null);
-      if (err) { const oid2 = key.split("§")[0]; S.msg[oid2] = "⚠ " + err; pintar(); const m2 = $("ct206Ov") && $("ct206Ov").querySelector(`[data-c6u="${CSS.escape(key)}"] [data-c6mot]`); m2 && m2.focus(); return; }
+      if (err) { const oid2 = key.split("§")[0]; S.msg[oid2] = "⚠ " + err; pintar(); const c2 = $("ct206Ov") && $("ct206Ov").querySelector(`[data-c6u="${CSS.escape(key)}"] [data-c6cant]`); c2 && c2.focus(); return; }
       pintar();
     }
   }, true);
@@ -402,6 +525,6 @@
   setInterval(() => { if (OFF()) return; entradas(); if (S.abierta && !$("ct206Ov")) S.abierta = false; else if (S.abierta && !(document.activeElement && document.activeElement.closest && document.activeElement.closest("#ct206Ov input"))) pintar(); }, 2000);
   document.addEventListener("permisos-listos", () => setTimeout(entradas, 0));
 
-  window.__ct206 = { abrir, cerrar, pintar, unidades, armar, puntos, avisosPuntos, decidir, verdes, cerrarOt, esperado, cobradaEn, lista, puede, estado: () => S };
+  window.__ct206 = { abrir, cerrar, pintar, ir, unidades, armar, puntos, avisosPuntos, decidir, verdes, sugerencia, grupos, cerrarOt, esperado, cobradaEn, lista, puede, estado: () => S };
 })();
 </script>

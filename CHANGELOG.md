@@ -2,6 +2,16 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v206b — 09/12/2026 · ✅ Cerrar por tarea, más rápido (sin publicar; sello `2026-12-08 22:38 · c28908`)
+**Pedido (Ángel, 09/12):** «que se separe por obras… entrás a la obra y están todas las tareas de esa obra del día, entrás a la tarea y tenés la foto de cada una, el tiempo y quién lo hizo… y por persona… que sea más rápido para cerrar: el motivo no hace falta que sea obligatorio… que la app ya detecte cuáles son para cerrar y cuáles tengo que ver yo… que me den ayuda».
+**Cambios (mismo módulo `cerrar206`, mismo parche):**
+- **Tres pasos:** «🏗 Por obra» / «👷 Por persona» (tarjetas con «✓ N listas · 👁 M para mirar» y «Aprobar las listas» en la misma tarjeta) → las órdenes y tareas de esa obra o persona (lo pedido, lo aprobado, lo que vale, los puntos si cerrás así y «Cerrar OT-…») → la tarea con cada columna (foto, hora, quién, metros, minutos contra lo de siempre). «‹ Volver» y «Siguiente: <tarea> ›».
+- **La app marca:** «✓ Lista» (todo cuadra) o «👁 Mirala» (lo que tenés que ver vos) y en cada una «💡» qué conviene hacer y por qué (aprobarla, mirar la foto, pasarla a mañana, no cobrarla dos veces); el botón sugerido queda resaltado.
+- **El motivo ya no es obligatorio:** queda «Nota (opcional)» en lo que hay que mirar. «Aprobar las listas» aprueba solo las verdes (de la tarea, la orden, la obra, la persona o todo).
+- El «✅ Cerrar» del tablero abre la obra de esa orden con solo esa orden. Por persona: se ve y se aprueba lo suyo; la orden se cierra cuando está decidida entera.
+**Pruebas:** `t_v206` 43/43 (PC) · 45/45 (celu); `t_circuito` 16/16.
+**Huellas:** index `f192959fc786f2ea61d68bd8a27e2d9f14396539850dcacc64e551dbc315dfbf` · ORIGINAL 206 `42c626b0313d79d4fcea8067d33cbb67a5035a3f2502655b853ce5a45592567b`.
+
 ## v206 — 09/12/2026 · ✅ Cerrar por tarea (publicada en GitHub 09/12; sello `2026-12-08 21:29 · c0eb05`)
 **Pedido (Ángel, 09/12):** «un apartado para cerrar órdenes sin la IA… uno a uno… por plaza y por tarea… con el tiempo que estuvieron ahí, la ubicación» · «que sea una sola, más simple… muy pro, no se puede pasar nada: los puntos, quién lo hizo, la ubicación, las imágenes» · (maqueta A) «implementar imágenes, tiempo, quién lo hizo, cómo se cerró, se hizo o no se hizo… los puntos muy importante… analizar el tiempo… dando un aviso a mí o oficina… y que se vea fácil».
 **Cambios (`herramientas/v206/patch_v206.py` sobre el ORIGINAL 205, módulo `cerrar206`, bandera `__v206No`):**
