@@ -1,0 +1,47 @@
+<script id="inicioFotoGuarda207">
+// v207 · guarda la foto del Inicio (ver inicioFoto207). Cada vez que el Inicio de verdad cambia (y está a la vista),
+// 2 s después: el HTML de #ini186 sin el mapa (los pines de Leaflet no sirven fuera de su mapa), el estilo que lo dibuja
+// (una vez por versión) y cuándo termina el contrato para que el contador siga. Solo en el aparato (localStorage).
+(function () {
+  "use strict";
+  if (window.__v207No || window.__v186No || window.__iniFotoGuarda207) return;
+  window.__iniFotoGuarda207 = true;
+  var tm = 0, ult = "";
+  var ver = function () { var m = document.querySelector('meta[name="ema-version"]'); return (m && m.content) || ""; };
+  function guardar() {
+    tm = 0;
+    try {
+      var el = document.getElementById("ini186"), uid = window.__fbUser && window.__fbUser.uid;
+      if (!el || el.dataset.foto || !uid || el.offsetParent === null || !window.__ini186 || !window.__ini186.on()) return;
+      var c = el.cloneNode(true);
+      var mp = c.querySelector("#i186Mapa"); if (mp) { mp.innerHTML = ""; mp.removeAttribute("class"); mp.className = "i6-mapa"; mp.removeAttribute("style"); mp.removeAttribute("tabindex"); }
+      c.querySelectorAll(".i6-foto207").forEach(function (x) { x.remove(); });
+      c.querySelectorAll("[data-cd]").forEach(function (x) { x.textContent = x.getAttribute("data-cd") === "d" || x.getAttribute("data-cd") === "van" ? x.textContent : "00"; });
+      var html = c.outerHTML;
+      if (html === ult) return;
+      if (html.length > 400000) return;              // muy grande: no se guarda
+      var fin = 0;
+      try { var e = window.__inicioDir && window.__inicioDir.contrato && window.__ini186.tiempo(window.__inicioDir.contrato()); if (e && e.fin) fin = +e.fin; } catch (x) {}
+      var vi = document.getElementById("viewInicio");
+      var dat = { v: 207, ts: Date.now(), ancho: window.innerWidth > 900, fin: fin, html: html,
+        html_cls: String(document.documentElement.className || "").split(/\s+/).filter(function (k) { return /^v\d+$|^mov-on$/.test(k); }).join(" "),
+        hero: document.body.classList.contains("ie-hero") };
+      localStorage.setItem("ema.ini.foto." + uid, JSON.stringify(dat));
+      ult = html;
+      if (localStorage.getItem("ema.ini.fotoCssV") !== ver()) {
+        var t = [];
+        document.querySelectorAll("style").forEach(function (s) { if (s.id === "iniFoto207Css") return; var x = s.textContent || ""; if (/#ini186|body\.ie-hero|#viewInicio\.ie-on/.test(x)) t.push(x); });
+        var css = t.join("\n");
+        if (css.length < 600000) { localStorage.setItem("ema.ini.fotoCss", css); localStorage.setItem("ema.ini.fotoCssV", ver()); }
+      }
+      window.__iniFoto207.guardada = Date.now();
+    } catch (e) {}
+  }
+  function pedir() { if (!tm) tm = setTimeout(guardar, 2000); }
+  new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) { var n = ms[i].target; if (n && n.closest && n.closest("#ini186") && !n.closest("#i186Mapa") && !n.closest("#i186Cd")) return pedir(); }
+  }).observe(document.getElementById("viewInicio") || document.body, { childList: true, subtree: true, characterData: false });
+  setTimeout(pedir, 4000);
+  window.__iniFotoGuarda = guardar;
+})();
+</script>

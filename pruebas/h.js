@@ -142,6 +142,7 @@ async function abrir(op = {}) {
   if (!op.v204 && !process.env.V204) await page.addInitScript(() => { window.__v204No = true; });
   if (!op.v205 && !process.env.V205) await page.addInitScript(() => { window.__v205No = true; });   // v204: las pruebas viejas sin la foto al instante en el cuadro; v204:true (o V204=1) lo prueba
   if (!op.v206 && !process.env.V206) await page.addInitScript(() => { window.__v206No = true; });   // v206: las pruebas viejas sin «Cerrar por tarea»; v206:true (o V206=1) lo prueba
+  if (!op.v207 && !process.env.V207) await page.addInitScript(() => { window.__v207No = true; });   // v207: las pruebas viejas sin la foto del Inicio; v207:true la prueba
   if (op.antes) await page.addInitScript(op.antes, op.antesArg === undefined ? null : op.antesArg);   // v109: preparar la página (p. ej. simular la app de Android)
   if (op.sesion) await page.addInitScript(e => { if (!sessionStorage.getItem('stub.sesion0')) { sessionStorage.setItem('stub.sesion', e); sessionStorage.setItem('stub.sesion0', '1'); } }, op.sesion + '@' + DOM);
   const errores = [];

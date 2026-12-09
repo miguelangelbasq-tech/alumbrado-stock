@@ -1,0 +1,79 @@
+<script id="inicioFoto207">
+// v207 · El Inicio al instante (Ángel 09/12: «entrás y tarda un rato en ver todo… debería ser al instante»).
+// La página es una sola y el Inicio de Administración, Oficina y Dirección (inicio186) está casi al final: el aparato tiene
+// que leer y arrancar ≈ 440 partes antes de dibujarlo (con 250 obras y un celu lento, ≈ 9 s después de entrar).
+// Este pedacito va arriba de todo: si el aparato tiene guardada la última foto del Inicio de esta persona (la guarda
+// inicioFotoGuarda207 cada vez que el Inicio se dibuja), la pone en el Inicio apenas se entra, con su estilo, el contador
+// andando y «Actualizando…»; cuando arranca el Inicio de verdad la reemplaza en el mismo paso (inicio186 › Ea).
+// No lee nada de la base. Solo admin / oficina / dirección, la misma persona, el mismo ancho (compu / celu), ≤ 7 días.
+// Apagado con window.__v207No.
+(function () {
+  "use strict";
+  if (window.__iniFoto207) return;
+  var F = { puesta: false, sacar: function () {} };
+  window.__iniFoto207 = F;
+  try {
+    if (window.__v207No || window.__v186No) return;
+    var uid = localStorage.getItem("ema.ultimoUid") || "";
+    if (!uid) return;
+    var perf = JSON.parse(localStorage.getItem("ema.perfil." + uid) || "null");
+    if (!perf || ["admin", "oficina", "direccion"].indexOf(perf.rol) < 0 || perf.activo === false || perf.pendiente) return;
+    var f = JSON.parse(localStorage.getItem("ema.ini.foto." + uid) || "null");
+    var css = localStorage.getItem("ema.ini.fotoCss") || "";
+    if (!f || !f.html || !css || Date.now() - (f.ts || 0) > 7 * 864e5) return;
+    if ((window.innerWidth > 900) !== !!f.ancho) return;
+    var vi = document.getElementById("viewInicio");
+    if (!vi || document.getElementById("ini186")) return;
+    var st = document.createElement("style"); st.id = "iniFoto207Css"; st.textContent = css + "\n#ini186 .i6-foto207{position:relative;z-index:3;margin:8px 12px 0;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.92);color:#1E6F91;font:600 13px/1.3 system-ui,sans-serif;text-align:center}";
+    (document.head || document.documentElement).appendChild(st);
+    var d = document.createElement("div"); d.innerHTML = f.html;
+    var el = d.firstElementChild; if (!el) return;
+    el.setAttribute("data-foto", "1");
+    vi.insertBefore(el, vi.firstChild);
+    vi.classList.add("ie-on");
+    (f.html_cls || "").split(/\s+/).forEach(function (c) { c && document.documentElement.classList.add(c); });
+    if (f.hero) document.body && document.body.classList.add("ie-hero");
+    var hh = new Date(f.ts), p2 = function (n) { return (n < 10 ? "0" : "") + n; };
+    var b = document.createElement("div"); b.className = "i6-foto207"; b.setAttribute("role", "status");
+    b.textContent = "Actualizando… (lo de las " + p2(hh.getHours()) + ":" + p2(hh.getMinutes()) + ")";
+    el.insertBefore(b, el.firstChild);
+    F.puesta = true; F.ts = Date.now();
+    // el contador sigue andando (es solo la hora del aparato: no lee nada)
+    var tic = setInterval(function () {
+      if (!el.isConnected) return clearInterval(tic);
+      var s = Math.max(0, (f.fin || 0) - Date.now());
+      var put = function (k, v) { var x = el.querySelector('[data-cd="' + k + '"]'); x && x.textContent !== v && (x.textContent = v); };
+      if (f.fin) { put("d", String(Math.floor(s / 864e5))); put("h", p2(Math.floor(s / 36e5) % 24)); put("m", p2(Math.floor(s / 6e4) % 60)); put("s", p2(Math.floor(s / 1e3) % 60)); }
+    }, 1000);
+    // mientras tanto, el botón del menú de la portada abre el menú
+    el.addEventListener("click", function (ev) {
+      var m = ev.target && ev.target.closest && ev.target.closest('[data-dr="menu"]');
+      if (m && typeof window.abrirMenuLateral == "function") { ev.preventDefault(); window.abrirMenuLateral(); }
+    });
+    // la pantalla de «Entrando…» espera a que se lea toda la app: si ya se sabe que es la misma persona, se corre
+    // (no se saca: la saca la app como siempre; si sale otra persona o nadie, vuelve)
+    var pt0 = null;
+    var mirar = setInterval(function () {
+      try {
+        if (!el.isConnected || F.vigila) return clearInterval(mirar);
+        if (!(window.firebase && firebase.apps && firebase.apps.length && firebase.auth)) return;
+        clearInterval(mirar); F.vigila = true;
+        firebase.auth().onAuthStateChanged(function (u) {
+          var pt = document.getElementById("portada"); if (!pt) return;
+          if (u && u.uid === uid && el.isConnected) {
+            if (!pt0) pt0 = { v: pt.style.visibility, p: pt.style.pointerEvents, o: document.body.style.overflow };
+            pt.style.visibility = "hidden"; pt.style.pointerEvents = "none"; document.body.style.overflow = ""; F.portadaOculta = Date.now();
+          } else if (pt0) { pt.style.visibility = pt0.v; pt.style.pointerEvents = pt0.p; document.body.style.overflow = pt0.o; F.portadaOculta = 0; }
+        });
+      } catch (e) {}
+    }, 100);
+    setTimeout(function () { clearInterval(mirar); }, 60000);
+    F.sacar = function () {
+      clearInterval(tic); clearInterval(mirar);
+      try { el.remove(); } catch (e) {}
+      try { st.remove(); } catch (e) {}
+      F.puesta = false; F.sacada = Date.now();
+    };
+  } catch (e) {}
+})();
+</script>
