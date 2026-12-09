@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v208 — 09/12/2026 · Repartir más automático y notas de faltantes (sin publicar; sello `2026-12-09 09:38 · fb4214`)
+## v208 — 09/12/2026 · Repartir más automático y notas de faltantes (publicada en GitHub el 09/12 con la v206b y la v207; sello `2026-12-09 09:38 · fb4214`)
 **Pedido (Ángel, 09/12):** «cuando tengo que repartir qué cosas van a hacer cada uno… es muy tedioso, dame ideas para que sea más automático» → maquetas de 6 formas → «me gusta la 1 y la 2, pero la 4 la de pedir también está buena» · «las tareas que tengan dueño igual pueden pedir y se las apropian si quieren… en la parte de ayuda: ayudar o adueñarse» · «muchas veces se va a la obra y falta algo y dejan la obra a medias porque faltó una jabalina, un cable, pegar una tapita… cuando terminen la tarea, un cartel sí o no, en caso de sí escriban qué… esa nota en Obras y legajos, un subíndice "Notas de faltantes"… cuando cree la orden de esa plaza un recordatorio "mirá, faltó eso"… poder cerrar esas notas… "Notas cerradas"».
 **Cambios (`herramientas/v208/patch_v208.py` sobre el ORIGINAL 207, módulos `reparto208` y `faltantes208`, bandera `__v208No`):**
 - **1 · Especialidad:** cada persona con sus rubros (Pozos y hormigón · Izaje · Vínculos y luminarias · Tableros y cables · PAT · Galpón; a confirmar). Si no se cargaron, salen de lo que hizo cada uno en las órdenes de los últimos 60 días (2 veces o más). En «👥 Repartir la obra», «⚡ Repartir por especialidad» (antes «Repartir solo») da cada tarea a quien sabe, parejo en puntos; «⚙ Especialidades» para cargarlas (`configEquipo/personal.especialidades`, por la guardia de la v174).
