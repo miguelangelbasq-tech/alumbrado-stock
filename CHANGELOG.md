@@ -2,6 +2,16 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v212 — 10/12/2026 · Fotos por columna en Mis tareas (sello `2026-12-10 08:35 · 2dab1d`)
+**Pedido (Ángel, 09/12):** «a la cuadrilla le salen fotos con nombre que no pueden cambiar… renombrar tiene que salir en cada cosa de fotos, no se tienen que imponer nombres, sugerir» · «si son 12 columnas no sale indicado… columna 1, columna 2… que saquen varias fotos de esa columna y yo pueda identificar de qué columna es».
+**Cambios (`herramientas/v212/patch_v212.py` sobre el ORIGINAL 211, módulo `fotosCol212`, bandera `__v212No`; sin reglas nuevas):**
+- En la tarjeta de la tarea (Mis tareas) un cuadro por **cada** columna prevista (antes solo las primeras 4): 12 columnas = 12 cuadros «Columna 1 … Columna 12» (o los nombres del plano). Sin plano ni fotos, el nombre sugerido es «Col N» (antes «¿Cuál es?»).
+- «✎ Nombre» debajo de cada cuadro: antes de sacar, elegís otro nombre (la hoja de la v191, con lo del plano y lo último usado; escribir lo que quieras); con fotos, cambia el nombre de todas las fotos de esa columna (por «↔ Mover», solo las tuyas).
+- «📷 + foto» en cada columna con foto: suma las que quieran; el cuadro dice «N fotos». Cada foto se guarda con su columna (`num`), como siempre: la oficina la ve en el «📸 Avance», el cierre y el legajo por columna.
+**Pruebas:** `t_v212` 11/11 (celu y PC); `t_v204` 7/7 (también con `V212=1`), `t_v203` 32/32 (celu), `t_v209` 31/31 con `V212=1`.
+**Huellas:** index `6c2f2d9d337fd2f8e77dab536be81e8caa3af9d29525620d95b94fae362b3b23` · ORIGINAL 212 `dc17218e9d9ba826c536079eaab21ad8143e0fdcda5d893b2db24b1b763b6049`.
+- **A confirmar:** «Col N» como nombre sugerido cuando la obra no tiene plano (para cajas «Caja N», luminarias «Luminaria N»); cambiar el nombre de una foto ya sacada no cambia la marca quemada en la imagen (como la v191).
+
 ## v211 — 09/12/2026 · Tareas repetidas marcadas con color (sello `2026-12-09 15:21 · a322fc`)
 **Pedido (Ángel, 09/12):** «hay tareas repetidas?» · «sacá las repetidas o ponele otro color para sacarlas, que queden las que yo puse».
 **Cambios (`herramientas/v211/patch_v211.py` sobre el ORIGINAL 210, módulo `rep211`, bandera `__v211No`; sin reglas nuevas):**
