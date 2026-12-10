@@ -2,6 +2,15 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v213 — 10/12/2026 · La cámara queda abierta en la misma columna (sello `SELLO`)
+**Pedido (Ángel, 10/12):** «si en la luminaria 1 tengo que sacar más de una foto… tocar "+ foto" cada vez es muy tedioso» → «me parece mejor esa».
+**Cambios (`herramientas/v213/patch_v213.py` sobre el ORIGINAL 212, módulo `fotoSeguida213`, bandera `__v213No`; sin reglas nuevas):**
+- En Mis tareas, tocar el cuadro de una columna (o luminaria, caja…) abre la cámara de la app y **queda abierta**: cada disparo es otra foto de esa columna.
+- Abajo de la cámara, «‹ Columna 1 · 3 fotos ›» para pasar a la siguiente sin cerrar (la marca de la foto cambia sola) y «✓ Listo» para salir; la tarjeta queda con «N fotos» en cada cuadro.
+- La ayuda de la tarjeta lo dice. Con la cámara del teléfono, como antes (una foto por vez).
+**Pruebas:** `t_v213` 11/11 (celu y PC); `t_v212` 11/11 con `V213=1`; PRUEBAS_VECINAS.
+**Huellas:** HUELLAS.
+
 ## v212 — 10/12/2026 · Fotos por columna en Mis tareas (sello `2026-12-10 08:35 · 2dab1d`)
 **Pedido (Ángel, 09/12):** «a la cuadrilla le salen fotos con nombre que no pueden cambiar… renombrar tiene que salir en cada cosa de fotos, no se tienen que imponer nombres, sugerir» · «si son 12 columnas no sale indicado… columna 1, columna 2… que saquen varias fotos de esa columna y yo pueda identificar de qué columna es».
 **Cambios (`herramientas/v212/patch_v212.py` sobre el ORIGINAL 211, módulo `fotosCol212`, bandera `__v212No`; sin reglas nuevas):**
