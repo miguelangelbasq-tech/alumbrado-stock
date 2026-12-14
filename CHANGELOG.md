@@ -2,6 +2,18 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v214 — 14/12/2026 · La oficina sin tildarse (sello `2026-12-14 16:20 · 863e41`)
+**Pedido (Ángel, 14/12):** «en el tablero de OT se está tildando… revisá cada parte de la app» · «la cuadrilla también le anduvo lenta la app hoy».
+**Lo que se encontró (medido con 250 obras, 275 órdenes y la compu / el celu frenados ×4):** con la cuadrilla mandando fotos y marcas, el tablero de Órdenes quedaba congelado ≈ 10,6 s de cada 20 s. Tres causas: (1) cada cambio de una orden volvía a dibujar el historial completo de órdenes y la tabla de etapas, aunque estuvieran escondidos; (2) la búsqueda de «obras repetidas» (v180) comparaba todas las obras entre sí cada 20 s y en cualquier pantalla (≈ 1 s congelado con 250 obras); (3) la lista «Hechas» del Itemizado se armaba en la oficina aunque Avance estuviera cerrado (miles de elementos escondidos que hacen más lento todo lo demás).
+**Cambios (`herramientas/v214/patch_v214.py` sobre el ORIGINAL 213, módulo `rapido214`, bandera `__v214No`; sin reglas nuevas):**
+- El historial de órdenes y la tabla de etapas se dibujan solo si están a la vista; si no, quedan pendientes y se dibujan al abrirlos (en el mismo toque).
+- «Posibles duplicadas» se busca solo con Obras a la vista y se vuelve a calcular solo si cambiaron las obras o las órdenes (las órdenes se cuentan una vez; los nombres se normalizan una vez).
+- «Hechas» del Itemizado se arma al abrir Avance, también para la oficina (la cuadrilla ya lo tenía desde la v203).
+- Producción › Personal › «👥 Equipos habituales»: el aviso «Propuesta de Ángel sin guardar» queda a la vista (desde la v203 se escondía detrás de «Más info» junto con la ayuda larga).
+**Medido (CPU ×4):** tablero con la cuadrilla mandando cosas 10,6 s → 3,8 s congelado cada 20 s (lo que queda es casi todo de la base de prueba); Inicio quieto 4,0 s → 1,4 s cada 10 s; abrir Órdenes 8,2 s → 4,9 s; las subpestañas del tablero 1–2 s → 0,1 s.
+**Pruebas:** `t_v214` 14/14 (compu y celu). Con `V214=1`: `t_v189` 23/23, `t_v124`, `t_v180`, `t_v186`, `t_circuito`, `t_v206`, `t_v113`, `t_v119`, `t_v104`, `t_v102d`, `t_v126`, `t_v127`, `t_v153` OK en compu y celu; `t_v182` grupo 4 3/3 (con la 213 fallaba en el celu: el aviso escondido); `t_v203` grupo 2 ajustado (la oficina arma «Hechas» al abrir Avance).
+**Huellas:** index `0dfb5996f7451cdcc5172670288ed988e393b1f9b7db92ab95d2d28f46c8f8db` · ORIGINAL 214 `85fdabc66591130d2b0536701040018756d5b5c0da605029663f3667460889d0`.
+
 ## v213 — 10/12/2026 · La cámara queda abierta en la misma columna (sello `2026-12-10 15:07 · 8204f4`)
 **Pedido (Ángel, 10/12):** «si en la luminaria 1 tengo que sacar más de una foto… tocar "+ foto" cada vez es muy tedioso» → «me parece mejor esa».
 **Cambios (`herramientas/v213/patch_v213.py` sobre el ORIGINAL 212, módulo `fotoSeguida213`, bandera `__v213No`; sin reglas nuevas):**

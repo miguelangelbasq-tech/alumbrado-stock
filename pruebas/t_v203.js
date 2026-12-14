@@ -60,6 +60,8 @@ const datos = () => { const d = datos147(); d.db.herramientas = Object.assign({}
   }
   if (SOLO(2)) {
     const A = await abrir(Object.assign({ datos: datos147(), sesion: 'admin', cel, espera: 6000 }, OP)); const p = A.page;
+    // v214: la oficina también la arma recién al abrir Avance (antes, siempre)
+    if (!(await p.evaluate(() => !!window.__v214No))) { await p.evaluate(() => window.mostrarVista('avance')); await p.waitForTimeout(1200); }
     const n = await p.evaluate(() => (document.getElementById('hechasLista') || {}).childElementCount || 0);
     c(n > 0, 'la oficina tiene la lista de «Hechas» del Itemizado (' + n + ')');
     await A.browser.close();
