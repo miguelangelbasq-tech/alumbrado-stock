@@ -150,6 +150,7 @@ async function abrir(op = {}) {
   if (!op.v212 && !process.env.V212) await page.addInitScript(() => { window.__v212No = true; });   // v212: las pruebas viejas con los 4 cuadros de antes; v212:true lo prueba
   if (!op.v213 && !process.env.V213) await page.addInitScript(() => { window.__v213No = true; });   // v213: las pruebas viejas con la cámara que se cierra; v213:true lo prueba
   if (!op.v214 && !process.env.V214) await page.addInitScript(() => { window.__v214No = true; });   // v214: las pruebas viejas dibujan todo como antes; v214:true lo prueba
+  if (!op.v215 && !process.env.V215) await page.addInitScript(() => { window.__v215No = true; });   // v215: las pruebas viejas con la calculadora y sin medir trabadas como antes; v215:true lo prueba
   if (op.antes) await page.addInitScript(op.antes, op.antesArg === undefined ? null : op.antesArg);   // v109: preparar la página (p. ej. simular la app de Android)
   if (op.sesion) await page.addInitScript(e => { if (!sessionStorage.getItem('stub.sesion0')) { sessionStorage.setItem('stub.sesion', e); sessionStorage.setItem('stub.sesion0', '1'); } }, op.sesion + '@' + DOM);
   const errores = [];

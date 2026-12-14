@@ -2,6 +2,23 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v215 — 14/12/2026 · La calculadora no se olvida de las BPN ni las jabalinas + «que no vuelva a tildarse» (sello SELLO215)
+**Pedido (Ángel, 14/12):** «hicimos cálculo y faltaba BPN, la jabalina… ponía columnas metálicas y de repente no le salían las BPN ni las jabalinas… el barrio está incompleto» · «mejoras para que esas cosas no vuelvan a pasar… que sea una app profesional».
+**Lo que se encontró (probando cada combinación de «Incluir»):**
+- Plaza: la puesta a tierra entera colgaba de «Tablero»: con «Tablero» apagado (tablero comprado o ya puesto) salían **0 jabalinas**, aunque fueran 8 columnas metálicas.
+- Plaza metálica con «Columnas» apagado (las pone EPEC): salían 2 jabalinas en vez de una por columna + tablero.
+- Si el tipo de columna quedaba distinto entre Columnas y Vínculos (están en pestañas distintas desde la v185), las BPN salían con la receta del otro tipo; el aviso estaba en otra pestaña.
+- Con «Vínculos y luminarias» apagado no salen BPN, portafusibles ni fusibles (dependen de cuántas luminarias lleva cada columna) y no se avisaba.
+- Barrio: las columnas subterráneas de la plaza del barrio no llevaban caja de conexión, BPN, portafusible, fusible ni medición de PAT.
+**Cambios (`herramientas/v215/patch_v215.py` sobre el ORIGINAL 214, módulo `tildes215`, bandera `__v215No`; sin reglas nuevas):**
+- La PAT de las columnas sale aunque «Tablero» no esté incluido (sin la jabalina del tablero, y lo dice); en metálica, una jabalina por columna nueva aunque «Columnas» esté apagado (cuenta los vínculos de columna nueva).
+- Al cambiar el tipo de columna en Columnas, Vínculos y Obra civil lo siguen si estaban iguales (uno distinto a propósito no se toca).
+- Aviso en el cómputo cuando «Vínculos y luminarias» está apagado y hay columnas.
+- Barrio, columnas subterráneas: caja de conexión (1 por columna), portafusible y fusible 2 A (1 por luminaria), BPN gris y celeste (1 por luminaria) y verde (1 por columna), separador, puntera 1,5 y medición de PAT. **A confirmar** para barrio: es la receta de la columna metálica de plaza.
+- **Medidor de trabadas** (`tildes215`): cada celu y compu anota cuándo la app se queda trabada más de 0,2 s y en qué pantalla (sin leer ni escribir nada nuevo en la base: viaja en el latido de presencia). El Supervisor avisa «La app se trabó en N aparatos hoy» con la persona, el modelo, cuántas veces, el total, la peor y en qué pantalla (umbral: 30 s en el día o una de 2 s, a confirmar).
+**Pruebas:** `t_v215` 15/15 (PC y celu). PRUEBAS215
+**Huellas:** HUELLAS215
+
 ## v214 — 14/12/2026 · La oficina sin tildarse (sello `2026-12-14 16:20 · 863e41`)
 **Pedido (Ángel, 14/12):** «en el tablero de OT se está tildando… revisá cada parte de la app» · «la cuadrilla también le anduvo lenta la app hoy».
 **Lo que se encontró (medido con 250 obras, 275 órdenes y la compu / el celu frenados ×4):** con la cuadrilla mandando fotos y marcas, el tablero de Órdenes quedaba congelado ≈ 10,6 s de cada 20 s. Tres causas: (1) cada cambio de una orden volvía a dibujar el historial completo de órdenes y la tabla de etapas, aunque estuvieran escondidos; (2) la búsqueda de «obras repetidas» (v180) comparaba todas las obras entre sí cada 20 s y en cualquier pantalla (≈ 1 s congelado con 250 obras); (3) la lista «Hechas» del Itemizado se armaba en la oficina aunque Avance estuviera cerrado (miles de elementos escondidos que hacen más lento todo lo demás).
