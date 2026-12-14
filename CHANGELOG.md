@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v215 — 14/12/2026 · La calculadora no se olvida de las BPN ni las jabalinas + «que no vuelva a tildarse» (sello SELLO215)
+## v215 — 14/12/2026 · La calculadora no se olvida de las BPN ni las jabalinas + «que no vuelva a tildarse» (sello `2026-12-14 19:15 · da46d7`)
 **Pedido (Ángel, 14/12):** «hicimos cálculo y faltaba BPN, la jabalina… ponía columnas metálicas y de repente no le salían las BPN ni las jabalinas… el barrio está incompleto» · «mejoras para que esas cosas no vuelvan a pasar… que sea una app profesional».
 **Lo que se encontró (probando cada combinación de «Incluir»):**
 - Plaza: la puesta a tierra entera colgaba de «Tablero»: con «Tablero» apagado (tablero comprado o ya puesto) salían **0 jabalinas**, aunque fueran 8 columnas metálicas.
@@ -16,8 +16,8 @@ Autor: Miguel Ángel Díaz © 2026
 - Aviso en el cómputo cuando «Vínculos y luminarias» está apagado y hay columnas.
 - Barrio, columnas subterráneas: caja de conexión (1 por columna), portafusible y fusible 2 A (1 por luminaria), BPN gris y celeste (1 por luminaria) y verde (1 por columna), separador, puntera 1,5 y medición de PAT. **A confirmar** para barrio: es la receta de la columna metálica de plaza.
 - **Medidor de trabadas** (`tildes215`): cada celu y compu anota cuándo la app se queda trabada más de 0,2 s y en qué pantalla (sin leer ni escribir nada nuevo en la base: viaja en el latido de presencia). El Supervisor avisa «La app se trabó en N aparatos hoy» con la persona, el modelo, cuántas veces, el total, la peor y en qué pantalla (umbral: 30 s en el día o una de 2 s, a confirmar).
-**Pruebas:** `t_v215` 15/15 (PC y celu). PRUEBAS215
-**Huellas:** HUELLAS215
+**Pruebas:** `t_v215` 15/15 (PC y celu). Calculadora: `t_v183` 35/35, `t_v185` 57/57 · 56/56, `t_v103` 7/7, `t_v108b` 11/11, `t_v101` 10/10 · 11/11, `t_circuito` 16/16 (PC · celu), también con `V215=1`; `t_v203` 32/32 con `V215=1`. `t_v136` no termina (necesita la carpeta `guias/`, como antes).
+**Huellas:** index `319f554bc990814f89d4c5b3a9f169b1e98aa5488ae4d97054747e378f44100c` · ORIGINAL 215 `6ed9b557ecea59cdaf94c0dc829e5872bf26b168eb0f22a10d1b63ea61a51069`.
 
 ## v214 — 14/12/2026 · La oficina sin tildarse (sello `2026-12-14 16:20 · 863e41`)
 **Pedido (Ángel, 14/12):** «en el tablero de OT se está tildando… revisá cada parte de la app» · «la cuadrilla también le anduvo lenta la app hoy».
