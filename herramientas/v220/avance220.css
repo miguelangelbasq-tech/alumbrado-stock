@@ -1,0 +1,5 @@
+/* v220: «Itemizado», «Gantt» y «Certificación del mes» salen del menú (quedan adentro de «Avance de obra e itemizado») */
+html.v220m #menuItemizado186,
+html.v220m #menuGantt186,
+html.v220m #menuCert{display:none!important}
+#subtabsAvance .subtab.av220{border-style:dashed}

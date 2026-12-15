@@ -2,6 +2,12 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v220 — 15/12/2026 · «Avance de obra e itemizado» (sello SELLO220)
+**Pedido (Ángel, 15/12):** «avance de obra cambialo a avance de obra e itemizado el nombre, y luego vi que hay otro ítem de itemizado, sacalo, solo vale el que está adentro de avance de obra, y todo lo que tenga que ver con eso dejalo dentro de avance de obra». Eligió pasar también «Gantt» y «Certificación del mes».
+**Cambio (`herramientas/v220/patch_v220.py` sobre el ORIGINAL 219, módulo `avance220`, bandera `__v220No`):** el menú, el título de arriba y la pestaña de la compu dicen «Avance de obra e itemizado»; el menú ya no tiene «Itemizado», «Gantt» ni «Certificación del mes» (para quien ve Avance de obra); adentro, junto a «Avance de obra · Itemizado 2026 · Itemizado de contratista», las pestañas «📅 Gantt» y «📑 Certificación del mes» abren sus hojas de siempre (la certificación, solo para quien la veía); lo que abría la hoja «Itemizado» del menú (también desde el Inicio) lleva a «Itemizado 2026». Certificación sigue también en Informes. Nada se escribe en la base. Sin reglas nuevas.
+**Pruebas:** `t_v220` 19/19 (PC y celu). PRUEBAS220
+**Huellas:** HUELLAS220
+
 ## v219 — 15/12/2026 · La app más rápida, sobre todo el celu de la cuadrilla (sello `2026-12-15 12:15 · 303604`)
 **Pedido (Ángel, 15/12):** «hay reportes de que lo andan lento, por ejemplo a Pablo… revisá la velocidad de la app, para sacar fotos, para escribir, para que le aparezcan las cosas» → «arreglá todo».
 **Lo que se midió (celu lento simulado, CPU ×6):** escribir 30–50 ms por letra y la cámara (abrir 0,9 s la primera vez, foto al toque, a la orden en 0,3–0,7 s) ya andaban bien. Lo lento: cambiar de pantalla (la barra de abajo y el «atrás» revisaban la página entera cada 0,7 s / 1 s y varias veces por toque) y abrir la app (≈ 9,5 s hasta «Hoy»: leer 8,5 MB, armar al abrir las tablas del pañol, de precios del contratista y el calendario de Planificación aunque estuvieran escondidos).
