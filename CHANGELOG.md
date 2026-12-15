@@ -2,7 +2,7 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v219 — 15/12/2026 · La app más rápida, sobre todo el celu de la cuadrilla (sello SELLO219)
+## v219 — 15/12/2026 · La app más rápida, sobre todo el celu de la cuadrilla (sello `2026-12-15 12:15 · 303604`)
 **Pedido (Ángel, 15/12):** «hay reportes de que lo andan lento, por ejemplo a Pablo… revisá la velocidad de la app, para sacar fotos, para escribir, para que le aparezcan las cosas» → «arreglá todo».
 **Lo que se midió (celu lento simulado, CPU ×6):** escribir 30–50 ms por letra y la cámara (abrir 0,9 s la primera vez, foto al toque, a la orden en 0,3–0,7 s) ya andaban bien. Lo lento: cambiar de pantalla (la barra de abajo y el «atrás» revisaban la página entera cada 0,7 s / 1 s y varias veces por toque) y abrir la app (≈ 9,5 s hasta «Hoy»: leer 8,5 MB, armar al abrir las tablas del pañol, de precios del contratista y el calendario de Planificación aunque estuvieran escondidos).
 **Cambio (`herramientas/v219/patch_v219.py` sobre el ORIGINAL 218, módulo `liviana219`, bandera `__v219No`):**
@@ -11,8 +11,8 @@ Autor: Miguel Ángel Díaz © 2026
 - Las tablas del pañol (stock y catálogo) y la de precios del contratista no se arman al abrir con la pantalla escondida: se arman al abrirla (`__oculto219`). Planificación no dibuja su calendario escondida; el legajo plegable y el «Hechas» escondido ya no recorren ni recalculan toda la página.
 - `herramientas/compactar80.js` también compacta los `<script type="text/plain" data-l219>`.
 **Medido:** abrir la app con la cuadrilla ≈ 9,5 s → ≈ 8 s hasta «Hoy» (mediana de 6, CPU ×6); JS en 10 cambios de pantalla 15,4 s → 9,7 s («atrás» 1,1 → 0,7 s, barra 1,0 → 0,5 s).
-**Pruebas:** `t_v219` 21/21 (PC y celu). PRUEBAS219
-**Huellas:** HUELLAS219
+**Pruebas:** `t_v219` 21/21 (PC y celu). Con la cuadrilla arrancando liviana (`V219=1 L219=1`): `t_circuito` 16/16, `t_v165` 59/59, `t_v166` 38/38, `t_v171` 36/36, `t_v172` 74/74, `t_v187` 30/30, `t_v191` 112/112, `t_v193` 45/45, `t_v203` 32/32, `t_v204` 7/7, `t_v212` 11/11, `t_v213` 11/11, `t_v149b` 37/37 (celu); `t_v201`, `t_v209` y `t_v210` dan todo OK con la oficina normal (forzando liviano también a la oficina les falta lo que todavía no cargó: esperado). Con `V219=1` (PC · celu): `t_v138` 68/68 · 69/69, `t_v147` 53/53 · 118/118, `t_v148` 37/37 · 43/43 (la barra vuelve a mirar enseguida cuando cambia, si no lo que aparece y desaparece con ella no se ignoraba), `t_v189` 23/23 · 23/23, `t_v218`, `t_v217`, `t_v214`, `t_v186`, `t_v185`, `t_v180`, `t_v161`, `t_v151`, `t_v206`, `t_v124` OK. `t_v142` (guía «Cómo se hace») y `t_v164` grupo 4 (sin señal) fallan igual con la v218: no son de la v219.
+**Huellas:** index `30224d2f453bc8e37cdab78c4a31a60970104c44114b7b21873cea3942c3bd73` · ORIGINAL 219 `5428f99643bbad134ff858e137974c33b862cfa70e34732891f7752b1202cba2`.
 
 ## v218 — 15/12/2026 · «Órdenes de trabajo» ordenado (sello `2026-12-15 09:09 · c66134`)
 **Pedido (Ángel, 15/12, con captura del menú):** «el ítem Cerrar OT tiene que estar dentro de Órdenes, que haya un solo ítem… adentro uno solo para cerrar OT… todas las cosas que sean de OT dejalas dentro de este ítem… que sea más fácil y entendible». Eligió además: Pedidos de ayuda, Planificación y Día a día adentro; los demás cierres llevan a «Cerrar»; y hacer todo junto (tablero de 4 pestañas, 2 botones por orden, una sola forma de crear).
