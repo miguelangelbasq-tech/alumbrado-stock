@@ -81,7 +81,7 @@ const JPG = Buffer.from('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP/////////////////////
     await p.click('#obrasApp [data-lgtipo="todas"]'); await p.waitForTimeout(300);
     await p.click('#obrasApp [data-lgtab="term100"]'); await p.waitForTimeout(400);
     await p.fill('#lgBuscar', 'rosas'); await p.waitForTimeout(500);
-    const os = await p.evaluate(() => [...document.querySelectorAll('#obrasApp .lg-lista .dc-card')].map((e) => e.textContent.replace(/\s+/g, ' ')));
+    const os = await p.evaluate(() => [...document.querySelectorAll('#obrasApp .lg-lista .dc-card:not([hidden])')].map((e) => e.textContent.replace(/\s+/g, ' ')));
     c(os.length === 1 && /LAS ROSAS/.test(os[0]) && /Falta: PAT · Certificado/.test(os[0]), 'Obras › Terminadas con el buscador «rosas»: solo Las Rosas, «⚠ Falta: PAT · Certificado»');
     await p.fill('#lgBuscar', ''); await p.waitForTimeout(400);
     await foto(p, 'obras_terminadas', '#obrasApp');

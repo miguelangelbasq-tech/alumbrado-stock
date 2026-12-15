@@ -2,6 +2,14 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v217 — 15/12/2026 · El buscador de Obras sin tildarse (sello `2026-12-15 07:42 · d51d8a`)
+**Pedido (Ángel, 15/12, con captura del celu):** «esta parte cuando intenta escribir se tilda mucho, es muy engorroso escribir, tarda mucho, como que se mueve… revisá en las dos».
+**Qué pasaba:** cada letra rearmaba toda la pantalla de Obras —también el buscador (el teclado perdía lo que se estaba escribiendo) y el botón «Ordenar mayúsculas», que salía y volvía— y recalculaba el avance de todas las obras: ≈ 1 s por letra en el celu y ≈ 0,7 s en la compu (250 obras, CPU ×4).
+**Cambio (`herramientas/v217/patch_v217.py` sobre el ORIGINAL 216, módulo `buscarObras217`, bandera `__v217No`):** la lista se dibuja entera una vez y cada letra solo esconde las obras que no coinciden (mismo texto: nombre, barrio, ID y dirección); «Nada coincide con la búsqueda.» si no queda ninguna; las pestañas y el tipo siguen filtrando con el texto. Sin reglas nuevas.
+**Medido (`herramientas/v217/medirBuscar.js`, «Agustin» letra por letra):** celu 9,2 s → 0,34 s; compu 5,3 s → 0,34 s; el buscador ya no se rearma.
+**Pruebas:** `t_v217` 10/10 (PC y celu); `t_v151` 47/47 (PC y celu, con y sin `V217=1`; la prueba ahora cuenta solo las tarjetas visibles), `t_v180` 84/84, `t_v145` 82/82, `t_circuito` 16/16 con `V217=1`.
+**Huellas:** index `052f17d82417920d5927f764e818ba04079e40111175dceff0fc130c34050f1b` · ORIGINAL 217 `630fc785b8fc0ec64f805ca644127a3d446241a945584c3785436753a75d2840`.
+
 ## v216 — 15/12/2026 · Barrio según su pliego (sello `2026-12-15 06:26 · 04a395`)
 **Pedido (Ángel, 15/12):** «el barrio tiene sus tipos constructivos, fijate en el drive».
 **Lo que dice el pliego de barrio (LP 21478 Zona V Oeste, en el Drive):** el ítem 1.38 (luminaria con acometida subterránea en columna metálica) incluye el 3×1,5 Sintenax de la luminaria al tablero de columna, el V/A 1×10 y 1×2,5 de la PAT, terminales y herrajes; el tablero de columna se cambia solo si lo pide la Inspección, por el ítem 14.02 (planos AP-CC-014/015/016).
