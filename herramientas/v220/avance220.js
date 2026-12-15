@@ -52,7 +52,9 @@
     if (!z || z.__v220) return;
     const orig = z.abrir;
     z.abrir = function () {
-      if (window.__v220No || !veAvance() || typeof window.irAlItemizado != "function") return orig.apply(this, arguments);
+      const o = arguments[0] || {};
+      // el acta de inicio del contrato se carga en «Nuestra zona» de esa hoja: esa sigue abriéndose
+      if (window.__v220No || o.acta || !veAvance() || typeof window.irAlItemizado != "function") return orig.apply(this, arguments);
       redir++;
       try { window.cerrarMenuLateral && cerrarMenuLateral(); } catch (e) {}
       window.irAlItemizado();

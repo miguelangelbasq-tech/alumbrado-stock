@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="ema-version" content="2026-12-15 14:15 · 948147">
+<meta name="ema-version" content="2026-12-15 14:26 · 12d4d8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="relojitosAhorro">
 (function () {
@@ -11728,7 +11728,7 @@ html,body{
 <div class="header-divider"></div>
 <div class="header-text">
 <h1>Alumbrado Público</h1>
-<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-15 14:15 · 948147</span></div>
+<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-15 14:26 · 12d4d8</span></div>
 <p>Calculadora de materiales y gestión de cuadrillas · EMA Servicios</p>
 </div>
 </div>
@@ -204602,7 +204602,9 @@ html.v220m #menuCert{display:none!important}
     if (!z || z.__v220) return;
     const orig = z.abrir;
     z.abrir = function () {
-      if (window.__v220No || !veAvance() || typeof window.irAlItemizado != "function") return orig.apply(this, arguments);
+      const o = arguments[0] || {};
+      // el acta de inicio del contrato se carga en «Nuestra zona» de esa hoja: esa sigue abriéndose
+      if (window.__v220No || o.acta || !veAvance() || typeof window.irAlItemizado != "function") return orig.apply(this, arguments);
       redir++;
       try { window.cerrarMenuLateral && cerrarMenuLateral(); } catch (e) {}
       window.irAlItemizado();
