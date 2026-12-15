@@ -33,7 +33,9 @@ R('''  function s() {
       }
       ((u219 = Date.now()), (d219 = 0));
     }
+    const y0 = y;
     s0();
+    y !== y0 && (d219 = 1);   // cambió (se escondió o volvió): se vuelve a mirar en la vuelta siguiente
   }
   function s0() {
     let t = p("navN1");''')
@@ -55,6 +57,9 @@ R('''    setInterval(s, 700),
     })(),
     (window.__navN1 = { pintar: s0, tapado: () => y, lista: k }),''')
 
+# 1a2) lo que aparece y desaparece con la barra se ignora a la tercera vez en 20 s (antes 6 s: con la revisión cada 2,5 s no llegaba nunca)
+R('''if (((!o || n - o.t0 > 6e3) && ((o = { n: 0, t0: n }), h.set(t, o)), ++o.n >= 3)) {''',
+  '''if (((!o || n - o.t0 > (window.__v219No ? 6e3 : 2e4)) && ((o = { n: 0, t0: n }), h.set(t, o)), ++o.n >= 3)) {''')
 # 1b) «atrás»: las revisiones seguidas se juntan; después de un toque, una enseguida y otra a los 350 ms; quieto, cada 3 s
 R('''  function u() {
     if (!(!r.listo || window.__atrasNo) && (Y(), !S()))''',

@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="ema-version" content="2026-12-15 11:15 · e75bbb">
+<meta name="ema-version" content="2026-12-15 12:15 · 303604">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="relojitosAhorro">
 (function () {
@@ -11728,7 +11728,7 @@ html,body{
 <div class="header-divider"></div>
 <div class="header-text">
 <h1>Alumbrado Público</h1>
-<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-15 11:15 · e75bbb</span></div>
+<div class="header-sub"><span id="hdrHoja">Inicio</span> <span id="appVersion" style="font-weight:500; letter-spacing:0; text-transform:none; opacity:.7;" title="Versión de la herramienta que está cargada en este navegador">· v 2026-12-15 12:15 · 303604</span></div>
 <p>Calculadora de materiales y gestión de cuadrillas · EMA Servicios</p>
 </div>
 </div>
@@ -150692,7 +150692,7 @@ body.n1-on #avToast{
     if (S === t) return !1;
     const n = Date.now();
     let o = h.get(t);
-    if (((!o || n - o.t0 > 6e3) && ((o = { n: 0, t0: n }), h.set(t, o)), ++o.n >= 3)) {
+    if (((!o || n - o.t0 > (window.__v219No ? 6e3 : 2e4)) && ((o = { n: 0, t0: n }), h.set(t, o)), ++o.n >= 3)) {
       g.add(t);
       try {
         console.info("[navN1] se ignora (aparece y desaparece con la barra):", t.id || t.className);
@@ -150716,7 +150716,9 @@ body.n1-on #avToast{
       }
       ((u219 = Date.now()), (d219 = 0));
     }
+    const y0 = y;
     s0();
+    y !== y0 && (d219 = 1);   // cambió (se escondió o volvió): se vuelve a mirar en la vuelta siguiente
   }
   function s0() {
     let t = p("navN1");
