@@ -2,6 +2,13 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v216 — 15/12/2026 · Barrio según su pliego (sello `2026-12-15 06:26 · 04a395`)
+**Pedido (Ángel, 15/12):** «el barrio tiene sus tipos constructivos, fijate en el drive».
+**Lo que dice el pliego de barrio (LP 21478 Zona V Oeste, en el Drive):** el ítem 1.38 (luminaria con acometida subterránea en columna metálica) incluye el 3×1,5 Sintenax de la luminaria al tablero de columna, el V/A 1×10 y 1×2,5 de la PAT, terminales y herrajes; el tablero de columna se cambia solo si lo pide la Inspección, por el ítem 14.02 (planos AP-CC-014/015/016).
+**Cambio (`herramientas/v216/patch_v216.py` sobre el ORIGINAL 215; bandera la de la v215):** en «Columnas subterráneas de la plaza del barrio», casilla «Cambiar el tablero de columna» (de entrada apagada): tildada suma caja, BPN, portafusible, fusible, separador, punteras y la tarea del ítem 14.02; sin tildar, un aviso. La medición de PAT queda siempre. Sin reglas nuevas.
+**Pruebas:** `t_v215` 16/16 (PC y celu), `t_v185` 57/57 y `t_v183` 35/35 con `V215=1`.
+**Huellas:** index `9bf002875ae8bf98b5ae598be86371e25179794e26624dde9c4970f5f7d64b6f` · ORIGINAL 216 `3018f17e5d149be6119030a214b3703e1daf06838fd7b4572e4024dbdf2b0688`.
+
 ## v215 — 14/12/2026 · La calculadora no se olvida de las BPN ni las jabalinas + «que no vuelva a tildarse» (sello `2026-12-14 19:15 · da46d7`)
 **Pedido (Ángel, 14/12):** «hicimos cálculo y faltaba BPN, la jabalina… ponía columnas metálicas y de repente no le salían las BPN ni las jabalinas… el barrio está incompleto» · «mejoras para que esas cosas no vuelvan a pasar… que sea una app profesional».
 **Lo que se encontró (probando cada combinación de «Incluir»):**

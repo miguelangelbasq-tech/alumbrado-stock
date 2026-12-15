@@ -63,16 +63,19 @@ const SOLO = (x) => !process.env.SOLO || process.env.SOLO.split(',').indexOf(Str
         c(r === 'PRFV', 'un tipo distinto puesto a propósito no se pisa · ' + r);
       }
       if (SOLO(2)) {
-        const r = await p.evaluate(() => {
+        const barrio = (tab) => p.evaluate((tab) => {
           mostrarVista('calc'); try { calcModoPoner('barrio'); } catch (e) { }
           const set = (id, v) => { const e = document.getElementById(id); if (e.type === 'checkbox') e.checked = !!v; else e.value = String(v); e.dispatchEvent(new Event('change', { bubbles: true })); };
           document.getElementById('obraNombre').value = 'Barrio Prueba';
-          set('b_tgCs', true); set('b_csDob', 2); set('b_csTri', 1);
+          set('b_tgCs', true); set('b_csDob', 2); set('b_csTri', 1); set('b_csTab', tab);
           const res = calcularBarrio(); const it = []; (res && res.secciones || []).forEach((s) => (s.items || []).forEach((x) => /SUBTERR/.test(s.titulo) && it.push(x)));
           const q = (cod) => it.filter((x) => x.cod === cod).reduce((a, x) => a + (+x.cant || 0), 0);
-          return { caja: q(6002), pf: q(3053), fus: q(3017), gris: q(2009), cel: q(2008), ver: q(2010), jab: q(7015), med: it.filter((x) => /Medición de PAT/.test(x.desc || '')).length };
-        });
-        c(r.caja === 3 && r.pf === 7 && r.fus === 7 && r.gris === 7 && r.cel === 7 && r.ver === 3 && r.jab === 3 && r.med === 1, 'barrio, 3 columnas subterráneas con 7 luminarias: caja 3, portafusible y fusible 7, BPN 7/7/3, jabalina 3 y medición · ' + JSON.stringify(r));
+          return { caja: q(6002), pf: q(3053), fus: q(3017), gris: q(2009), cel: q(2008), ver: q(2010), jab: q(7015), med: it.filter((x) => /Medición de PAT/.test(x.desc || '')).length, aviso: it.some((x) => /no se cambia: el ítem 1.38/.test(x.desc || '')) };
+        }, tab);
+        let r = await barrio(true);
+        c(r.caja === 3 && r.pf === 7 && r.fus === 7 && r.gris === 7 && r.cel === 7 && r.ver === 3 && r.jab === 3 && r.med === 1, 'barrio con «Cambiar el tablero de columna» (ítem 14.02): caja 3, portafusible y fusible 7, BPN 7/7/3, jabalina 3 y medición · ' + JSON.stringify(r));
+        r = await barrio(false);
+        c(r.caja === 0 && r.gris === 0 && r.pf === 0 && r.jab === 3 && r.med === 1 && r.aviso, 'barrio sin tildar (como dice el pliego, ítem 1.38): sin tablero de columna, con jabalina, medición y el aviso · ' + JSON.stringify(r));
       }
       if (SOLO(3)) {
         await p.evaluate(() => { mostrarVista('parte'); const t0 = performance.now(); while (performance.now() - t0 < 700) { } });
