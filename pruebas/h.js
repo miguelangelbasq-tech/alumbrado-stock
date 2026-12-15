@@ -155,6 +155,7 @@ async function abrir(op = {}) {
   if (!op.v218 && !process.env.V218) await page.addInitScript(() => { window.__v218No = true; });   // v218: Órdenes como antes (menú, cierres, tablero de 7 pestañas); v218:true lo prueba
   if (!op.v219 && !process.env.V219) await page.addInitScript(() => { window.__v219No = true; });   // v219: la barra de abajo y el «atrás» revisando como antes y la cuadrilla leyendo todo al abrir; v219:true lo prueba
   if (!op.v220 && !process.env.V220) await page.addInitScript(() => { window.__v220No = true; });   // v220: «Avance de obra» con Itemizado, Gantt y Certificación en el menú, como antes; v220:true lo prueba
+  if (!op.v221 && !process.env.V221) await page.addInitScript(() => { window.__v221No = true; });   // v221: la lista común de Reservas con cada reserva desplegada, como antes; v221:true lo prueba
   if (op.l219 || process.env.L219) await page.addInitScript(() => { window.__l219Forzar = true; });   // v219: arranque liviano como en el celu de la cuadrilla (en las pruebas no hay perfil guardado de antes)
   if (op.antes) await page.addInitScript(op.antes, op.antesArg === undefined ? null : op.antesArg);   // v109: preparar la página (p. ej. simular la app de Android)
   if (op.sesion) await page.addInitScript(e => { if (!sessionStorage.getItem('stub.sesion0')) { sessionStorage.setItem('stub.sesion', e); sessionStorage.setItem('stub.sesion0', '1'); } }, op.sesion + '@' + DOM);

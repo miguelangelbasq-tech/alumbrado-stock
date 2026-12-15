@@ -2,6 +2,16 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v221 · 15/12/2026 · Reservas desplegables en todas las pestañas
+
+**Pedido (Ángel 15/12):** «en reservas creo que pusimos un botón para que cada reserva tenga la lista desplegable y no se vea todo largo… hacé a todas desplegable porque si no es muy engorroso». La v192 lo había hecho solo en «🏗 Por obra».
+
+**Cambios:** la lista común de Reservas (Por aprobar, Para preparar, Listas para retirar, Entregadas, Todas y lo que sale del buscador) muestra cada reserva en UNA línea — número · 🌳 obra · estado · cuántos materiales · para quién · para cuándo — que se abre al tocarla con los materiales y los botones de siempre (la misma pieza `__rs192` de la v192, con la obra). Lo abierto queda abierto aunque la lista se redibuje (en la sesión). Ir a una reserva (QR, avisos, asistente: `irAReservas`) la abre. «Por obra» y «Sin stock» como antes. `herramientas/v221/patch_v221.py` sobre la 220, bandera `__v221No`. Sin reglas nuevas.
+
+**Pruebas:** `t_v221` 13/13 en PC y celu. Con `V221=1`: `t_v135` 43/43 · 59/59, `t_v137` 62/62 · 63/63, `t_v169` 42/42 · 46/46, `t_v178` 86/86 · 86/86, `t_v181` 57/57, `t_v188` 32/32 · 50/50, `t_v192` 16/16 · 16/16.
+
+**Sello:** `2026-12-15 15:59 · cc30e3` · ORIGINAL `0c3397f1ae74742dd1a371eea0737fcb3eeec3b69aa0351d131485356b1b69d0` · index `d4a62fedcc1248fd9e5377c8b78976647ab80739270e537801630a19b26ee89c`
+
 ## v220 — 15/12/2026 · «Avance de obra e itemizado» (sello `2026-12-15 14:26 · 12d4d8`)
 **Pedido (Ángel, 15/12):** «avance de obra cambialo a avance de obra e itemizado el nombre, y luego vi que hay otro ítem de itemizado, sacalo, solo vale el que está adentro de avance de obra, y todo lo que tenga que ver con eso dejalo dentro de avance de obra». Eligió pasar también «Gantt» y «Certificación del mes».
 **Cambio (`herramientas/v220/patch_v220.py` sobre el ORIGINAL 219, módulo `avance220`, bandera `__v220No`):** el menú, el título de arriba y la pestaña de la compu dicen «Avance de obra e itemizado»; el menú ya no tiene «Itemizado», «Gantt» ni «Certificación del mes» (para quien ve Avance de obra); adentro, junto a «Avance de obra · Itemizado 2026 · Itemizado de contratista», las pestañas «📅 Gantt» y «📑 Certificación del mes» abren sus hojas de siempre (la certificación, solo para quien la veía); lo que abría la hoja «Itemizado» del menú (también desde el Inicio) lleva a «Itemizado 2026». Certificación sigue también en Informes. Nada se escribe en la base. Sin reglas nuevas.
