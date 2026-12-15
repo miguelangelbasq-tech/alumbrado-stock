@@ -152,6 +152,7 @@ async function abrir(op = {}) {
   if (!op.v214 && !process.env.V214) await page.addInitScript(() => { window.__v214No = true; });   // v214: las pruebas viejas dibujan todo como antes; v214:true lo prueba
   if (!op.v215 && !process.env.V215) await page.addInitScript(() => { window.__v215No = true; });   // v215: las pruebas viejas con la calculadora y sin medir trabadas como antes; v215:true lo prueba
   if (!op.v217 && !process.env.V217) await page.addInitScript(() => { window.__v217No = true; });   // v217: el buscador de Obras como antes; v217:true lo prueba
+  if (!op.v218 && !process.env.V218) await page.addInitScript(() => { window.__v218No = true; });   // v218: Órdenes como antes (menú, cierres, tablero de 7 pestañas); v218:true lo prueba
   if (op.antes) await page.addInitScript(op.antes, op.antesArg === undefined ? null : op.antesArg);   // v109: preparar la página (p. ej. simular la app de Android)
   if (op.sesion) await page.addInitScript(e => { if (!sessionStorage.getItem('stub.sesion0')) { sessionStorage.setItem('stub.sesion', e); sessionStorage.setItem('stub.sesion0', '1'); } }, op.sesion + '@' + DOM);
   const errores = [];

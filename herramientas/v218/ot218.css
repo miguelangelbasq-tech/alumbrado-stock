@@ -1,0 +1,28 @@
+/* v218 · Órdenes de trabajo ordenado */
+/* menú: lo de órdenes adentro de «Órdenes» */
+html.v218m #menuCerrar206,html.v218m #menuAyuda193,html.v218m #menuDia201,html.v218m #menuLista [data-vista="plan"]{display:none!important}
+/* un solo cierre: sin el cierre de antes ni el de voz a la vista; sin las tarjetas sueltas de arriba del tablero */
+html.v218 [data-c6="viejo"],html.v218 #ct206Tb,html.v218 #rp194Tb,html.v218 #otTablero [data-hv="cerrar"],html.v218 #iaChips [data-cv],html.v218 #otTablero [data-ota="nueva"]{display:none!important}
+/* cada orden: lo principal a la vista, lo demás en «⋯ Más» */
+html.v218 #otTablero .ot-tb-card:not(.ot218-ver) > .acc > :not(.ot218-v):not(.ot218-mas){display:none!important}
+html.v218 #otTablero .ot-tb-card:not(.ot218-ver) .hv-acc{display:none!important}
+@media (max-width:640px){html.v218 #otTablero .ot-tb-card > .acc > .ot218-v,html.v218 #otTablero .ot-tb-card > .acc > .ot218-mas{min-height:44px!important}}
+html.v218 #otTablero .ot218-mas{font-weight:700}
+html.v218 #otTablero .ot-tb-card.ot218-ver > .acc{flex-wrap:wrap}
+/* tablero: mañana, días anteriores, anuladas, historial */
+#otTablero .ot218-man,#otTablero .ot218-anul{margin:10px 0 14px;border-radius:16px;background:#ffffffb3;border:1px solid #d7deea;padding:4px 12px}
+#otTablero .ot218-man > summary,#otTablero .ot218-anul > summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:var(--navy,#28285E)}
+#otTablero .ot218-atras{margin-top:16px;color:var(--danger,#FF3B30)}
+#otTablero .ot218-hist{margin:12px 0 4px;min-height:44px}
+/* «＋ Nueva orden» */
+#on218Ov .on218-cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#on218Ov .on218-cab b{font-size:18px}
+#on218Ov .on218-x{min-width:44px;min-height:44px}
+#on218Ov .on218-sub{margin:4px 0 12px;color:var(--text-soft,#475569)}
+#on218Ov .on218-op{display:grid;grid-template-columns:40px 1fr;align-items:center;width:100%;text-align:left;margin:0 0 10px;padding:14px;border-radius:18px;border:1px solid #d7deea;background:#fff;min-height:64px;cursor:pointer;font:inherit;color:inherit}
+#on218Ov .on218-op > span:first-child{font-size:26px}
+#on218Ov .on218-op b{display:block;font-size:15.5px;color:var(--navy,#28285E)}
+#on218Ov .on218-op small{display:block;color:var(--text-soft,#475569);margin-top:2px}
+#on218Ov .on218-op:hover,#on218Ov .on218-op:focus-visible{border-color:var(--navy-2,#1F5F86);box-shadow:0 0 0 3px #1f5f8626}
+/* Planificación: volver a Órdenes */
+#pl218{margin:0 0 10px;min-height:44px}

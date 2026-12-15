@@ -2,6 +2,12 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v218 — 15/12/2026 · «Órdenes de trabajo» ordenado (sello `2026-12-15 09:09 · c66134`)
+**Pedido (Ángel, 15/12, con captura del menú):** «el ítem Cerrar OT tiene que estar dentro de Órdenes, que haya un solo ítem… adentro uno solo para cerrar OT… todas las cosas que sean de OT dejalas dentro de este ítem… que sea más fácil y entendible». Eligió además: Pedidos de ayuda, Planificación y Día a día adentro; los demás cierres llevan a «Cerrar»; y hacer todo junto (tablero de 4 pestañas, 2 botones por orden, una sola forma de crear).
+**Cambio (`herramientas/v218/patch_v218.py` sobre el ORIGINAL 217, módulo `ot218`, bandera `__v218No`):** menú con una sola «Órdenes de trabajo»; pestañas Tablero · ✅ Cerrar · ＋ Nueva orden · Seguimiento · Planificación · Día a día · Ayuda; todo lo que abría el cierre de antes abre «Cerrar por tarea» (que guarda por adentro con el cierre de siempre); sin «Abrir el cierre de antes» ni «Cerrar el día por voz»; tablero Hoy · Para cerrar (con lo de días anteriores) · Próximas (con la sugerida de mañana) · Cerradas (con anuladas e historial); cada orden con «✅ Cerrar» y «📸 Avance» y lo demás en «⋯ Más»; «＋ Nueva orden» pregunta Orden de una obra / Repartir por persona / Traer la sugerida. Nada se escribe en la base. Sin reglas nuevas.
+**Pruebas:** `t_v218` 41/41 (PC) · 42/42 (celu), igual con `REGLAS=1`; `t_v206` 43/43 · 45/45, `t_v124` 10/10 · 11/11, `t_v189` 23/23 en modo de antes. Con `V218=1`, `t_v194` marca «Repartir la obra arriba» (se movió adentro de «＋ Nueva orden»: esperado).
+**Huellas:** index `f19b9b56bb4b4eccbb47b0137ec6ac5c3dce62207ee1f63aadccc73ee3c17f0e` · ORIGINAL 218 `5c1051e4ce3f632cb05611b2b4cdb235ca8df9c3dc2e0de879fe169167d876f3`.
+
 ## v217 — 15/12/2026 · El buscador de Obras sin tildarse (sello `2026-12-15 07:42 · d51d8a`)
 **Pedido (Ángel, 15/12, con captura del celu):** «esta parte cuando intenta escribir se tilda mucho, es muy engorroso escribir, tarda mucho, como que se mueve… revisá en las dos».
 **Qué pasaba:** cada letra rearmaba toda la pantalla de Obras —también el buscador (el teclado perdía lo que se estaba escribiendo) y el botón «Ordenar mayúsculas», que salía y volvía— y recalculaba el avance de todas las obras: ≈ 1 s por letra en el celu y ≈ 0,7 s en la compu (250 obras, CPU ×4).
