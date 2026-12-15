@@ -2,11 +2,11 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
-## v220 — 15/12/2026 · «Avance de obra e itemizado» (sello SELLO220)
+## v220 — 15/12/2026 · «Avance de obra e itemizado» (sello `2026-12-15 14:26 · 12d4d8`)
 **Pedido (Ángel, 15/12):** «avance de obra cambialo a avance de obra e itemizado el nombre, y luego vi que hay otro ítem de itemizado, sacalo, solo vale el que está adentro de avance de obra, y todo lo que tenga que ver con eso dejalo dentro de avance de obra». Eligió pasar también «Gantt» y «Certificación del mes».
 **Cambio (`herramientas/v220/patch_v220.py` sobre el ORIGINAL 219, módulo `avance220`, bandera `__v220No`):** el menú, el título de arriba y la pestaña de la compu dicen «Avance de obra e itemizado»; el menú ya no tiene «Itemizado», «Gantt» ni «Certificación del mes» (para quien ve Avance de obra); adentro, junto a «Avance de obra · Itemizado 2026 · Itemizado de contratista», las pestañas «📅 Gantt» y «📑 Certificación del mes» abren sus hojas de siempre (la certificación, solo para quien la veía); lo que abría la hoja «Itemizado» del menú (también desde el Inicio) lleva a «Itemizado 2026». Certificación sigue también en Informes. Nada se escribe en la base. Sin reglas nuevas.
-**Pruebas:** `t_v220` 19/19 (PC y celu). PRUEBAS220
-**Huellas:** HUELLAS220
+**Pruebas:** `t_v220` 19/19 (PC y celu). Con `V220=1` (PC · celu): `t_v145` 82/82 · 82/82, `t_v158` 72/72 · 72/72, `t_v189` 23/23 · 23/23, `t_v200` 9/9 · 9/9, `t_v218` 41/41 · 42/42. `t_v186` 67/67 · 70/70 en modo de antes; con `V220=1` marca «el menú tiene Itemizado y Gantt» (es lo pedido). El botón «cargá el acta de inicio» del Inicio sigue abriendo «Nuestra zona».
+**Huellas:** index `342eff4d8a9c8138c8b1b79c2c3941576866faa51d7396ad49f63f73ce440e90` · ORIGINAL 220 `da9cb3cb6458e04f21bb49b7ec719ff41123e56e141899ef5209639449ac0ef5`.
 
 ## v219 — 15/12/2026 · La app más rápida, sobre todo el celu de la cuadrilla (sello `2026-12-15 12:15 · 303604`)
 **Pedido (Ángel, 15/12):** «hay reportes de que lo andan lento, por ejemplo a Pablo… revisá la velocidad de la app, para sacar fotos, para escribir, para que le aparezcan las cosas» → «arreglá todo».
