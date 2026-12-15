@@ -21,7 +21,8 @@ function bloques(h) {   // <script>/<style> de primer nivel, saltando comentario
     const tag = m[0].slice(1).toLowerCase(), oe = h.indexOf('>', m.index), open = h.slice(m.index, oe + 1);
     const ce = low.indexOf('</' + tag, oe + 1); if (ce < 0) throw new Error('sin cierre: ' + open.slice(0, 80));
     const tipo = (open.match(/\btype\s*=\s*["']([^"']*)["']/i) || [])[1] || '';
-    const salta = /\bsrc\s*=/i.test(open) || (tag === 'script' && tipo && !/^(text|application)\/(java|ecma)script$|^module$/i.test(tipo));
+    // v219: los <script type="text/plain" data-l219> son código que la cuadrilla lee después: se compactan igual que los demás
+    const salta = /\bsrc\s*=/i.test(open) || (tag === 'script' && tipo && !/\bdata-l219\b/.test(open) && !/^(text|application)\/(java|ecma)script$|^module$/i.test(tipo));
     out.push({ tag, open, start: oe + 1, end: ce, salta, id: (open.match(/\bid="([^"]*)"/) || [])[1] || '' });
     i = h.indexOf('>', ce) + 1;
   }

@@ -65,7 +65,7 @@ async function abrir(op = {}) {
     }, [datos.db, datos.cuentas]);
   }
   const page = await ctx.newPage();
-  if (process.env.CPU) { const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.CPU }); page.__cdp = cdp; if (process.env.PERFIL) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); await cdp.send('Profiler.start'); } }
+  if (process.env.CPU) { const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.CPU }); page.__cdp = cdp; if (process.env.PERFIL) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); await cdp.send('Profiler.start'); } if (process.env.TRAZA) await cdp.send('Tracing.start', { categories: 'devtools.timeline,v8,disabled-by-default-v8.compile,blink', transferMode: 'ReturnAsStream' }); }
   if (op.deny) await page.addInitScript(d => { window.__stubDeny = d; }, op.deny);
   if (op.demora) await page.addInitScript(d => { window.__stubDemora = d; }, op.demora);   // v078: demoras de la base por colección/doc
   if (!op.mtNuevo) await page.addInitScript(() => { window.__mtVistaTodas = true; });
@@ -153,6 +153,8 @@ async function abrir(op = {}) {
   if (!op.v215 && !process.env.V215) await page.addInitScript(() => { window.__v215No = true; });   // v215: las pruebas viejas con la calculadora y sin medir trabadas como antes; v215:true lo prueba
   if (!op.v217 && !process.env.V217) await page.addInitScript(() => { window.__v217No = true; });   // v217: el buscador de Obras como antes; v217:true lo prueba
   if (!op.v218 && !process.env.V218) await page.addInitScript(() => { window.__v218No = true; });   // v218: Órdenes como antes (menú, cierres, tablero de 7 pestañas); v218:true lo prueba
+  if (!op.v219 && !process.env.V219) await page.addInitScript(() => { window.__v219No = true; });   // v219: la barra de abajo y el «atrás» revisando como antes y la cuadrilla leyendo todo al abrir; v219:true lo prueba
+  if (op.l219 || process.env.L219) await page.addInitScript(() => { window.__l219Forzar = true; });   // v219: arranque liviano como en el celu de la cuadrilla (en las pruebas no hay perfil guardado de antes)
   if (op.antes) await page.addInitScript(op.antes, op.antesArg === undefined ? null : op.antesArg);   // v109: preparar la página (p. ej. simular la app de Android)
   if (op.sesion) await page.addInitScript(e => { if (!sessionStorage.getItem('stub.sesion0')) { sessionStorage.setItem('stub.sesion', e); sessionStorage.setItem('stub.sesion0', '1'); } }, op.sesion + '@' + DOM);
   const errores = [];
