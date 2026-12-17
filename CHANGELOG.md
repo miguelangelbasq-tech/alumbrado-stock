@@ -2,6 +2,17 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v222 · 17/12/2026 · «🗂 Historial» como pestaña de Órdenes
+
+**Pedido (Ángel 17/12):** «me preguntaste si en la OT uso mucho el historial: si lo uso, ponelo arriba… entrás adentro de Órdenes y tenés varios subíndices: uno de esos tiene que ser el historial».
+
+**Cambios:** desde la v218 el historial de órdenes solo se abría desde Cerradas › «Buscar en el historial completo»; ahora es la segunda pestaña de Órdenes (Tablero · 🗂 Historial · Cerrar · Nueva orden · …), también para Dirección. El botón de Cerradas sigue. `herramientas/v222/patch_v222.py` sobre la 221 (una línea en `__ot218Tabs`), bandera `__v222No`. Sin reglas nuevas.
+
+**Pruebas:** `t_v222` 11/11 en PC y celu. Con `V222=1`: `t_v214` 14/14 · 14/14, `t_circuito` 16/16 · 16/16; `t_v218` 40/41 · 41/42 (solo la lista exacta de pestañas, que ahora tiene «Historial»: es lo pedido).
+
+**Sello:** `2026-12-17 08:43 · ef1e4f
+([^` · ORIGINAL `ac3da8df9dea09cc1d7f95abe0e7333e33923bfc4f573cfe9fa219250bdd3893` · index `f581b534ed8321388734c5846645839eb5be5fa4739b0fa6cf60cf411f34b875`
+
 ## v221 · 15/12/2026 · Reservas desplegables en todas las pestañas
 
 **Pedido (Ángel 15/12):** «en reservas creo que pusimos un botón para que cada reserva tenga la lista desplegable y no se vea todo largo… hacé a todas desplegable porque si no es muy engorroso». La v192 lo había hecho solo en «🏗 Por obra».
