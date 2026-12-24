@@ -2,6 +2,31 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v223 · 24/12/2026 · Precios desde foto, PDF o Excel
+
+**Pedido (Ángel 24/12):** «en el pañol, la entrada con fotos: hay que agregar que se pueda poner Excel u orden de compra y otras que tengan precios; tienen que aceptar PDF, Excel, fotos, todo… solo para los precios, no para la entrada de materiales: para la entrada tienen que ser facturas o remitos… y aparte del ítem de entrada también tienen que estar en el ítem de Precios; en Precios poné solo la entrada de precios… avisame si ves una mejor solución».
+
+**Cambios:**
+- Pañol › Precios: «📷 Cargar precios: foto, PDF o Excel» y «📜 Listas y remitos cargados» arriba de la tabla. Abre la carga de la IA fija en «💲 Solo precios», sin el botón de «Cargar entrada».
+- En «💲 Solo precios» (desde Precios o desde la entrada) se aceptan también planillas .xlsx, .xlsm y .csv.
+  - Si la planilla tiene títulos «Descripción» y «Precio», la app la lee sola: sin la IA, al toque, aunque sea larga. Muestra solo los renglones que se parecen a un producto del pañol («3 de 5… los otros 2 no se muestran»). Detecta «c/IVA», «s/IVA» y U$S en los títulos.
+  - Si no tiene esos títulos, la pasa a texto (hasta 300 filas) y la lee la IA.
+  - La IA ahora también transcribe listas de precios, cotizaciones y órdenes de compra.
+  - Un .xls viejo dice cómo guardarlo como .xlsx o CSV.
+  - En Chrome viejo (80–102) el Excel se abre igual: la descompresión se arma como gzip con el CRC del ZIP.
+- «📦 Cargar entrada» sigue con foto o PDF del remito o la factura. Un Excel ahí avisa que es solo para precios.
+- El precio queda con su fuente («lista Electro Norte lista.xlsx») y la carga queda en «Listas y remitos cargados».
+- La planilla en sí no se guarda en la app; queda el resumen.
+
+Módulo nuevo `planilla223` + reemplazos en `remitoFoto`. Bandera `__v223No`. Sin reglas nuevas. `herramientas/v223/patch_v223.py` sobre el ORIGINAL 222; las planillas de prueba salen de `pruebas/v223/armar_planillas.py`.
+
+**Pruebas:**
+- `t_v223`: 26/26 en PC y celu.
+- Con `V223=1`, todas OK: `t_v138` 68/68 · 69/69, `t_v140` 39/39 · 41/41, `t_v199` 26/26 · 26/26, `t_circuito` 16/16 · 16/16, `t_v222` 11/11 · 11/11, `t_v137` celu 63/63.
+- `t_v137` PC 61/62: la onda del micrófono. Falla igual con la v222 publicada en esta máquina.
+
+**Sello:** `SELLO_V223` · ORIGINAL `HASH_ORI` · index `HASH_IDX`
+
 ## v222 · 17/12/2026 · «🗂 Historial» como pestaña de Órdenes
 
 **Pedido (Ángel 17/12):** «me preguntaste si en la OT uso mucho el historial: si lo uso, ponelo arriba… entrás adentro de Órdenes y tenés varios subíndices: uno de esos tiene que ser el historial».
@@ -10,8 +35,7 @@ Autor: Miguel Ángel Díaz © 2026
 
 **Pruebas:** `t_v222` 11/11 en PC y celu. Con `V222=1`: `t_v214` 14/14 · 14/14, `t_circuito` 16/16 · 16/16; `t_v218` 40/41 · 41/42 (solo la lista exacta de pestañas, que ahora tiene «Historial»: es lo pedido).
 
-**Sello:** `2026-12-17 08:43 · ef1e4f
-([^` · ORIGINAL `ac3da8df9dea09cc1d7f95abe0e7333e33923bfc4f573cfe9fa219250bdd3893` · index `f581b534ed8321388734c5846645839eb5be5fa4739b0fa6cf60cf411f34b875`
+**Sello:** `2026-12-17 08:43 · ef1e4f` · ORIGINAL `ac3da8df9dea09cc1d7f95abe0e7333e33923bfc4f573cfe9fa219250bdd3893` · index `f581b534ed8321388734c5846645839eb5be5fa4739b0fa6cf60cf411f34b875`
 
 ## v221 · 15/12/2026 · Reservas desplegables en todas las pestañas
 
