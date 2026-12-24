@@ -159,6 +159,7 @@ async function abrir(op = {}) {
   if (!op.v222 && !process.env.V222) await page.addInitScript(() => { window.__v222No = true; });   // v222: Órdenes sin la pestaña Historial (como la v218); v222:true lo prueba
   if (!op.v223 && !process.env.V223) await page.addInitScript(() => { window.__v223No = true; });   // v223: «Solo precios» sin Excel ni el botón de Pañol › Precios (como la v222); v223:true lo prueba
   if (!op.v224 && !process.env.V224) await page.addInitScript(() => { window.__v224No = true; });   // v224: «Solo precios» con las 🟡 tildadas y sin separar proveedores (como la v223); v224:true lo prueba
+  if (!op.v225 && !process.env.V225) await page.addInitScript(() => { window.__v225No = true; });   // v225: «Solo precios» sin «por unidad / total» (como la v224); v225:true lo prueba
   if (op.l219 || process.env.L219) await page.addInitScript(() => { window.__l219Forzar = true; });   // v219: arranque liviano como en el celu de la cuadrilla (en las pruebas no hay perfil guardado de antes)
   if (op.antes) await page.addInitScript(op.antes, op.antesArg === undefined ? null : op.antesArg);   // v109: preparar la página (p. ej. simular la app de Android)
   if (op.sesion) await page.addInitScript(e => { if (!sessionStorage.getItem('stub.sesion0')) { sessionStorage.setItem('stub.sesion', e); sessionStorage.setItem('stub.sesion0', '1'); } }, op.sesion + '@' + DOM);
