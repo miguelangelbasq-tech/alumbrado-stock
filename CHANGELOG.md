@@ -2,6 +2,33 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v226 · 24/12/2026 · La moneda de los precios, bien averiguada
+
+**Pedido (Ángel 24/12):** «en factura la mayoría te dice si es dólar o peso, eso está fácil, pero si te mandan un Excel como este no lo detecta bien; en ese caso tendría que preguntar si está en pesos o dólares, pero una vez que haya investigado bien».
+
+**Lo que pasaba con su planilla «Precios de materiales»:** arriba dice «Dólar para convertir ($ por USD)» y la app tomaba toda la lista en dólares, aunque la columna «Último precio $ sin IVA» ya está en pesos (habría multiplicado cada precio por el dólar). Además leía la hoja «Historial»: el mismo material repetido con precios viejos (313 renglones en vez de 141).
+
+**Cambios:**
+- La moneda sale, en este orden:
+  1. el título de la columna del precio ($ / pesos → pesos; USD / U$S / dólares → dólares; si al lado hay otra columna «Precio USD», la neutra es en pesos);
+  2. la columna «Moneda» de cada renglón;
+  3. el texto de la celda («U$S 12,50»);
+  4. el formato de moneda de la celda del Excel;
+  5. una frase arriba que diga «precios en dólares / en pesos».
+- «Dólar para convertir», «cotización» o «tipo de cambio» ya no cambian la moneda.
+- Pesos y dólares mezclados (columna «Moneda") → se cargan por separado, como los proveedores.
+- Si no se puede saber, la tarjeta **pregunta «¿Los precios están en pesos o en dólares?»** con dos botones y no deja guardar hasta elegir. Muestra una pista comparando con lo que cuesta hoy en el pañol («parecen pesos / parecen dólares», con un ejemplo).
+- Lo mismo con una foto o PDF que no diga la moneda: la IA marca `monedaLeida: false` (también en la entrada de material).
+- No se leen las hojas de búsqueda, comparación, comprobantes, resumen…; el mismo material repetido queda con el precio más nuevo (columna «Fecha»), y la tarjeta lo dice.
+
+Reemplazos en `planilla223` y `remitoFoto`. Bandera `__v226No`. Sin reglas nuevas. `herramientas/v226/patch_v226.py` sobre el ORIGINAL 225; planillas de prueba en `pruebas/v226/armar_planillas.py`.
+
+**Pruebas:**
+- `t_v226`: 20/20 en PC y celu. `t_v223` 26/26, `t_v224` 21/21, `t_v225` 14/14 (PC y celu).
+- Con `V226=1`: `t_v138` 68/68 · 69/69, `t_v140` 39/39 · 41/41, `t_v199` 26/26 · 26/26, `t_circuito` 16/16 · 16/16. `t_v224` falla solo su «apagado»; `t_v225` falla en guardar porque su planilla no dice la moneda y ahora la app pregunta (es lo pedido).
+
+**Sello:** `2026-12-24 10:56 · c2b9d0` · ORIGINAL `ccf5a7b36a8f446b2e63b87cccb7bd5b92705411566bb79cfe5dd51e697034dd` · index `db8696ba0014ac025e92d6a61208dab60db5b8a6e97310a8cad3eac54d6957db`
+
 ## v225 · 24/12/2026 · Precio por unidad o total
 
 **Pedido (Ángel 24/12):** «en la lista de precios está bueno diferenciar por la cantidad total y por unidad el precio, o metros totales y por metro, y kg, todas esas cosas hay que diferenciar».
