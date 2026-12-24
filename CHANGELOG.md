@@ -2,6 +2,28 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v225 · 24/12/2026 · Precio por unidad o total
+
+**Pedido (Ángel 24/12):** «en la lista de precios está bueno diferenciar por la cantidad total y por unidad el precio, o metros totales y por metro, y kg, todas esas cosas hay que diferenciar».
+
+**Cambios:**
+- En «💲 Solo precios», cada renglón dice qué es el precio de la lista: «por cada m / kg / Un. / rollo…» (la unidad de la lista) o «total de N …».
+- Se ve la cuenta: «= $ 90,00 por Un.» y, si el pañol cuenta en otra unidad (rollo ↔ m), también en esa.
+- Al cambiar la cantidad del total, el precio se actualiza mientras se escribe.
+- Si, comparado con lo que costaba antes, el precio parece el otro caso, la app avisa: «Antes costaba $ 90: parece el total de 20 Un. (quedaría $ 90)», con «Cambiar».
+- Sale solo:
+  - la planilla con columna «Total» o «Importe» y columna de cantidad se toma como total;
+  - la IA marca `precioEs: "total"` cuando el papel trae solo el importe del renglón.
+
+Reemplazos en `remitoFoto` y `planilla223`. Bandera `__v225No`. Sin reglas nuevas. `herramientas/v225/patch_v225.py` sobre el ORIGINAL 224; las planillas de prueba salen de `pruebas/v225/armar_planillas.py`.
+
+**Pruebas:**
+- `t_v225`: 14/14 en PC y celu.
+- Con `V223=1 V224=1 V225=1`, todas OK: `t_v138` 68/68 · 69/69, `t_v140` 39/39 · 41/41, `t_v199` 26/26 · 26/26, `t_circuito` 16/16 · 16/16.
+- `t_v223` y `t_v224` fallan solo su prueba del «apagado», que no se puede hacer con las versiones forzadas.
+
+**Sello:** `2026-12-24 09:38 · 385d64` · ORIGINAL `6db83a912fa2310eafd1ada33af20cd29c273237e2bd6031dfede49ebbb8319c` · index `44daf0970f6c3ec94d89cc1a645dec3409b811ccc3ed2185ad4d5813fe3ddebe`
+
 ## v224 · 24/12/2026 · Cargar precios: solo las 🟢 y varios proveedores separados
 
 **Pedido (Ángel 24/12):** «estaría bueno poder poner solo las de verde y las amarillas dejarlas para revisar y decidir si subirlas o no; y si se subió un Excel con varios proveedores, que distinga y separe por proveedor».
