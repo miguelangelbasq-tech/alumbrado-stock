@@ -25,7 +25,7 @@ Módulo nuevo `planilla223` + reemplazos en `remitoFoto`. Bandera `__v223No`. Si
 - Con `V223=1`, todas OK: `t_v138` 68/68 · 69/69, `t_v140` 39/39 · 41/41, `t_v199` 26/26 · 26/26, `t_circuito` 16/16 · 16/16, `t_v222` 11/11 · 11/11, `t_v137` celu 63/63.
 - `t_v137` PC 61/62: la onda del micrófono. Falla igual con la v222 publicada en esta máquina.
 
-**Sello:** `SELLO_V223` · ORIGINAL `HASH_ORI` · index `HASH_IDX`
+**Sello:** `2026-12-24 08:55 · 82ce7c` · ORIGINAL `54f4458f381fb80077f8b8943f36eb3ae386406a4846cea0bc1afa00d3cb8344` · index `947e833ce9801120888a5bdc16daca8192ef77ca4599fd2f5e27a6a08be386c8`
 
 ## v222 · 17/12/2026 · «🗂 Historial» como pestaña de Órdenes
 
