@@ -49,7 +49,7 @@ const db = (p) => p.evaluate(() => window.__stubDB());
     // ====== 1) Excel con títulos: lo lee la app sola, solo los productos del pañol
     await p.setInputFiles('#rfFotoGal', PL('lista.xlsx'));
     await esperar(p, () => !!document.querySelector('#rfFilas'));
-    const nf = await p.evaluate(() => document.querySelectorAll('#rfFilas > *').length);
+    const nf = await p.evaluate(() => document.querySelectorAll('#rfFilas .rf-ren').length);
     const nota = await p.evaluate(() => [...document.querySelectorAll('#rfOv .rf-ayuda')].map((x) => x.textContent).join(' '));
     c(pedidos.length === 0, 'el Excel con títulos no gasta la IA (' + pedidos.length + ' pedidos)');
     c(nf === 3 && /3 de 5/.test(nota) && /2 no se muestran/.test(nota), 'muestra los 3 renglones que son del pañol (de 5) · ' + nf + ' · ' + nota.slice(0, 120));

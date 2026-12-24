@@ -2,6 +2,28 @@
 
 Autor: Miguel Ángel Díaz © 2026
 
+## v224 · 24/12/2026 · Cargar precios: solo las 🟢 y varios proveedores separados
+
+**Pedido (Ángel 24/12):** «estaría bueno poder poner solo las de verde y las amarillas dejarlas para revisar y decidir si subirlas o no; y si se subió un Excel con varios proveedores, que distinga y separe por proveedor».
+
+**Cambios:**
+- En «💲 Solo precios» las 🟢 Seguras vienen tildadas y las 🟡 Parecidas no.
+- La tarjeta agrupa los renglones en 🟡 Para revisar (abierto), 🟢 Seguras y 🔴 Sin producto del pañol, con «Tildar todas» y «Destildar».
+- Varios proveedores (columna «Proveedor», una hoja por proveedor, o la IA que marca el proveedor de cada renglón): se carga uno por vez.
+  - Chips «Proveedor · N renglones» arriba de la tarjeta.
+  - Al terminar uno, «Seguir con …».
+  - Cada proveedor queda como su propia carga: fuente del precio y «Listas y remitos cargados».
+- Moneda: la planilla queda en dólares solo si el título del precio (o las filas de arriba de los títulos) lo dice. Antes alcanzaba con que otra columna dijera USD.
+- La entrada de un remito no cambia.
+
+Reemplazos en `remitoFoto` y en `planilla223`. Bandera `__v224No`. Sin reglas nuevas. `herramientas/v224/patch_v224.py` sobre el ORIGINAL 223; las planillas de prueba salen de `pruebas/v224/armar_planillas.py`.
+
+**Pruebas:**
+- `t_v224`: 21/21 en PC y celu.
+- Con `V224=1`, todas OK: `t_v223` 26/26 · 26/26 (se ajustó la cuenta de renglones, que ahora van dentro de los grupos), `t_v138` 68/68 · 69/69, `t_v140` 39/39 · 41/41, `t_v199` 26/26 · 26/26, `t_circuito` 16/16 · 16/16.
+
+**Sello:** `2026-12-24 09:27 · ee97eb` · ORIGINAL `8cbaf34da18b7dc5fd92edb23758fc6279267e76c23c76d78eb01aea2e4ec3f4` · index `5fc95f75b03123d4ae7fe72afe567688d7e4cba373df1da69383146d92d7f2c1`
+
 ## v223 · 24/12/2026 · Precios desde foto, PDF o Excel
 
 **Pedido (Ángel 24/12):** «en el pañol, la entrada con fotos: hay que agregar que se pueda poner Excel u orden de compra y otras que tengan precios; tienen que aceptar PDF, Excel, fotos, todo… solo para los precios, no para la entrada de materiales: para la entrada tienen que ser facturas o remitos… y aparte del ítem de entrada también tienen que estar en el ítem de Precios; en Precios poné solo la entrada de precios… avisame si ves una mejor solución».
